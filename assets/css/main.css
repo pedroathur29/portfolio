@@ -351,7 +351,7 @@ ul,ol{padding:0;list-style:none}
 .section-head .eyebrow{margin-bottom:clamp(14px,2vw,22px)}
 .section-title{font-size:clamp(2.4rem,6.4vw,5.2rem);font-weight:700;letter-spacing:-.03em;line-height:.95}
 .count{
-  font-family:var(--font-mono);font-size:.24em;font-weight:500;letter-spacing:.04em;color:var(--fg-dim);
+  font-family:var(--font-mono);font-size:max(12px,.24em);font-weight:500;letter-spacing:.04em;color:var(--fg-dim);
   vertical-align:top;margin-left:.4em;
 }
 .section-note{
@@ -469,7 +469,7 @@ ul,ol{padding:0;list-style:none}
 .cover svg :is(rect,circle,path,line){fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cover .fill-soft{fill:currentColor;fill-opacity:.14;stroke:none}
 .cover .fill{fill:currentColor;stroke:none}
-.cover .svg-label{fill:var(--fg-dim);stroke:none;font-family:var(--font-mono);font-size:13px;letter-spacing:.12em}
+.cover .svg-label{fill:var(--fg-dim);stroke:none;font-family:var(--font-mono);font-size:15px;letter-spacing:.1em}
 .cover .svg-mono{fill:var(--fg);stroke:none;font-family:var(--font-display);font-weight:800;font-size:76px}
 
 .draw-ready [data-draw]{
