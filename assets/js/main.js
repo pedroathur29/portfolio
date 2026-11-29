@@ -300,6 +300,15 @@
     panels.forEach((p) => p.classList.add('is-seen'));
   }
 
+  // Keyboard focus inside an off-screen panel scrolls the page to that panel.
+  panels.forEach((panel) => panel.addEventListener('focusin', (e) => {
+    if (!travel || !e.target.matches(':focus-visible')) return;
+    $('.work-pin').scrollLeft = 0;
+    const x = clamp(panel.offsetLeft - (root.clientWidth - panel.offsetWidth) / 2, 0, travel);
+    const top = work.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + (x / travel) * (work.offsetHeight - innerHeight), behavior: 'auto' });
+  }));
+
   $$('[data-open]').forEach((a) => a.addEventListener('click', (e) => {
     const panel = $(`.panel[data-id="${a.dataset.open}"]`);
     if (!panel || !travel) return;

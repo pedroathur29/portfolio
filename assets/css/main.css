@@ -435,6 +435,10 @@ ul,ol{padding:0;list-style:none}
 .work.is-horizontal .work-bar{display:block;position:absolute;left:var(--gutter-l);right:var(--gutter-r);bottom:3vh;height:3px;background:var(--line)}
 .work-bar span{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
 
+.btn-visit{align-self:flex-start;flex:none;min-height:48px;background:var(--tone-ink);color:var(--tone)}
+.panel .btn-visit:focus-visible{outline:2px solid var(--tone-ink);outline-offset:3px}
+.work.is-horizontal .panel-text{gap:16px}
+
 /* ---------- covers (inline SVG drawings) ---------- */
 .cover{
   aspect-ratio:4/3;max-width:100%;overflow:hidden;min-height:0;
