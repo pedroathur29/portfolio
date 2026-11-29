@@ -321,6 +321,7 @@ ul,ol{padding:0;list-style:none}
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:56px;
   font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-dim);
 }
+.hero-bar .container>span,.scroll-cue{white-space:nowrap}
 .hero-bar time,.coords span{color:var(--fg);font-variant-numeric:tabular-nums}
 .scroll-cue{justify-self:center;display:inline-flex;align-items:center;gap:12px;text-decoration:none;padding:8px 0}
 .scroll-cue:hover{color:var(--fg)}
