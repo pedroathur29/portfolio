@@ -1,0 +1,474 @@
+<title>Arthur Souza</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  /* Layout concept: asymmetric poster — oversized name bleeding to the left edge,
+     a rotated meta label running the right edge, a floating nav pill top-left,
+     a live São Paulo readout anchoring the bottom. Single committed dark world. */
+  :root{
+    --bg: #15110D;
+    --bg-raised: #1D1812;
+    --fg: #EDE6D8;
+    --fg-dim: #A79C86;
+    --accent: var(--fg);
+    --accent-glow: rgba(237,230,216,0.05);
+    --line: rgba(237,230,216,0.14);
+    color-scheme: dark;
+
+    --font-kicker: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    --font-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  /* accent variants — swapped live by the swatch picker in the nav; neutral (monochrome) is the chosen default */
+  body[data-accent="teal"]{ --accent:#2E9C92; --accent-glow:rgba(46,156,146,0.14); }
+  body[data-accent="wine"]{ --accent:#8C2A3A; --accent-glow:rgba(140,42,58,0.14); }
+  body[data-accent="periwinkle"]{ --accent:#7B86E0; --accent-glow:rgba(123,134,224,0.14); }
+
+  *{box-sizing:border-box}
+
+  body{ background: var(--bg); }
+
+  .stage{
+    position:relative;
+    min-height:100vh;
+    min-height:100dvh;
+    overflow:hidden;
+    background: var(--bg);
+    color: var(--fg);
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
+    padding-bottom: 2rem;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    display:flex;
+    flex-direction:column;
+    isolation:isolate;
+  }
+
+  /* subtle grain so the flat dark ground reads as made, not generated */
+  .grain{
+    position:absolute; inset:0; pointer-events:none; z-index:0;
+    opacity:0.5; mix-blend-mode:overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/></svg>");
+  }
+
+  .vignette{
+    position:absolute; inset:0; pointer-events:none; z-index:0;
+    background: radial-gradient(120% 90% at 18% 15%, var(--accent-glow), transparent 55%),
+                radial-gradient(90% 70% at 100% 100%, rgba(0,0,0,0.55), transparent 60%);
+    transition: background .4s ease;
+  }
+
+  /* ---------- nav ---------- */
+  nav.pill{
+    position:relative; z-index:3;
+    display:flex; align-items:center; gap:clamp(10px,2vw,22px);
+    width:fit-content; max-width:100%;
+    padding:10px 10px 10px 16px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background: color-mix(in srgb, var(--bg-raised) 88%, transparent);
+    backdrop-filter: blur(6px);
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.04em;
+    animation: reveal-up .7s cubic-bezier(.2,.8,.2,1) both;
+    animation-delay:.05s;
+    flex-wrap:wrap;
+    row-gap:8px;
+  }
+  .pill .mark{
+    font-weight:600; color:var(--fg);
+    padding-right:clamp(8px,1.6vw,16px);
+    border-right:1px solid var(--line);
+    white-space:nowrap;
+  }
+  .pill .links{ display:flex; gap:clamp(10px,1.8vw,18px); flex-wrap:wrap; }
+  .pill a{ color:var(--fg-dim); text-decoration:none; text-transform:uppercase; }
+  .pill a:hover, .pill a:focus-visible{ color:var(--fg); }
+  .pill a:focus-visible{ outline:1px solid var(--accent); outline-offset:3px; border-radius:2px; }
+
+  .pill .controls{ display:flex; align-items:center; gap:10px; margin-left:auto; }
+
+  .lang{ display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+  .lang button{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:.04em;
+    background:transparent; border:0; color:var(--fg-dim);
+    padding:6px 10px; cursor:pointer;
+  }
+  .lang button[aria-pressed="true"]{ background:var(--accent); color:var(--bg); }
+  .lang button:focus-visible{ outline:1px solid var(--accent); outline-offset:-2px; }
+
+  .cursor-toggle{
+    display:flex; align-items:center; gap:6px;
+    background:transparent; border:1px solid var(--line); border-radius:999px;
+    color:var(--fg-dim); font-family:var(--font-mono); font-size:11px;
+    padding:6px 10px 6px 8px; cursor:pointer;
+  }
+  .cursor-toggle .dot{ width:7px; height:7px; border-radius:50%; background:var(--fg-dim); transition:background .2s, box-shadow .2s; }
+  .cursor-toggle[aria-pressed="true"] .dot{ background:var(--accent); box-shadow:0 0 8px color-mix(in srgb, var(--accent) 70%, transparent); }
+  .cursor-toggle:focus-visible{ outline:1px solid var(--accent); outline-offset:2px; }
+
+  .swatches{ display:flex; align-items:center; gap:7px; padding:0 4px; }
+  .swatches button{
+    width:16px; height:16px; border-radius:50%; padding:0; cursor:pointer;
+    border:1px solid var(--line); background:var(--sw); position:relative;
+  }
+  .swatches button[data-sw="neutral"]{ background:var(--fg); }
+  .swatches button[aria-pressed="true"]::after{
+    content:""; position:absolute; inset:-4px; border-radius:50%; border:1px solid var(--fg-dim);
+  }
+  .swatches button:focus-visible{ outline:1px solid var(--accent); outline-offset:3px; }
+
+  /* ---------- main ---------- */
+  main{
+    position:relative; z-index:2;
+    flex:1;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:clamp(28px,8vh,72px);
+    padding-bottom:clamp(28px,8vh,72px);
+    max-width:1100px;
+  }
+
+  .kicker{
+    font-family:var(--font-kicker); font-style:italic; font-weight:400;
+    font-size:clamp(17px,2.4vw,24px);
+    color:var(--fg-dim);
+    margin:0 0 clamp(6px,1.4vw,14px) 0;
+    animation: reveal-up .8s cubic-bezier(.2,.8,.2,1) both; animation-delay:.22s;
+  }
+
+  h1{
+    margin:0;
+    font-family:var(--font-display);
+    font-optical-sizing:auto;
+    font-weight:700;
+    font-size:clamp(3.1rem, 11.5vw, 8.4rem);
+    line-height:.92;
+    letter-spacing:-0.01em;
+    text-wrap:balance;
+  }
+  h1 .line{ display:block; overflow:hidden; }
+  h1 .line span{
+    display:block;
+    animation: reveal-up .85s cubic-bezier(.2,.8,.2,1) both;
+  }
+  h1 .line:nth-child(1) span{ animation-delay:.34s; }
+  h1 .line:nth-child(2) span{ animation-delay:.46s; color:var(--accent); }
+
+  .tagline{
+    max-width:40ch;
+    font-family:var(--font-display);
+    font-weight:300;
+    font-size:clamp(15px,2vw,19px);
+    line-height:1.55;
+    color:var(--fg-dim);
+    margin:clamp(20px,4vw,34px) 0 0 0;
+    animation: reveal-up .8s cubic-bezier(.2,.8,.2,1) both; animation-delay:.6s;
+  }
+
+  .cta{
+    display:inline-flex; align-items:center; gap:10px;
+    margin-top:clamp(24px,5vw,40px);
+    width:fit-content;
+    font-family:var(--font-mono); font-size:13px; letter-spacing:.03em; text-transform:uppercase;
+    color:var(--fg); text-decoration:none;
+    padding-bottom:3px;
+    border-bottom:1px solid var(--fg-dim);
+    animation: reveal-up .8s cubic-bezier(.2,.8,.2,1) both; animation-delay:.74s;
+    transition: border-color .25s, color .25s, gap .25s;
+  }
+  .cta:hover, .cta:focus-visible{ border-color:var(--accent); color:var(--accent); gap:16px; }
+  .cta:focus-visible{ outline:1px solid var(--accent); outline-offset:4px; }
+  .cta svg{ width:14px; height:14px; flex:none; }
+
+  /* ---------- edge label ---------- */
+  .edge-label{
+    position:absolute; z-index:2;
+    top:50%; right:max(14px, env(safe-area-inset-right, 0px));
+    transform:translateY(-50%) rotate(180deg);
+    writing-mode:vertical-rl;
+    font-family:var(--font-mono); font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--fg-dim);
+    display:flex; align-items:center; gap:10px;
+    animation: reveal-up 1s cubic-bezier(.2,.8,.2,1) both; animation-delay:.9s;
+  }
+  .edge-label::after{ content:""; width:1px; height:34px; background:var(--line); }
+
+  /* ---------- clock readout ---------- */
+  .readout{
+    position:relative; z-index:2;
+    display:flex; align-items:baseline; gap:10px;
+    font-family:var(--font-mono); font-size:11px; letter-spacing:.06em;
+    color:var(--fg-dim);
+    animation: reveal-up .8s cubic-bezier(.2,.8,.2,1) both; animation-delay:1.02s;
+  }
+  .readout .city{ text-transform:uppercase; }
+  .readout .time{ color:var(--fg); font-variant-numeric:tabular-nums; }
+  .readout .time .colon{ animation: blink 1.6s steps(1) infinite; }
+
+  @keyframes blink{ 50%{ opacity:.15 } }
+  @keyframes reveal-up{ from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:translateY(0)} }
+
+  /* ---------- custom cursor ---------- */
+  .cursor-dot, .cursor-ring{
+    position:fixed; top:0; left:0; z-index:50;
+    pointer-events:none;
+    border-radius:50%;
+    transform:translate3d(-50%,-50%,0);
+    opacity:0;
+    transition:opacity .2s;
+  }
+  .cursor-dot{ width:6px; height:6px; background:var(--accent); }
+  .cursor-ring{ width:34px; height:34px; border:1px solid var(--accent); transition:opacity .2s, width .25s, height .25s, border-color .25s; }
+  body.cursor-on .cursor-dot, body.cursor-on .cursor-ring{ opacity:1; }
+  body.cursor-on .stage, body.cursor-on .stage *{ cursor:none; }
+  .cursor-ring.is-active{ width:52px; height:52px; border-color: var(--fg); background:color-mix(in srgb, var(--accent) 16%, transparent); }
+
+  @media (hover:none), (pointer:coarse){
+    .cursor-toggle{ display:none; }
+  }
+
+  @media (max-width:640px){
+    .edge-label{ display:none; }
+    nav.pill{ padding:8px 8px 8px 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .kicker, h1 .line span, .tagline, .cta, nav.pill, .edge-label, .readout{
+      animation:none !important; opacity:1 !important; transform:none !important;
+    }
+    .readout .time .colon{ animation:none !important; }
+    .cursor-toggle{ display:none; }
+  }
+
+  /* ---------- section shell ---------- */
+  .section{
+    position:relative;
+    max-width:1100px;
+    margin:0 auto;
+    padding-top:clamp(56px,10vh,110px);
+    padding-bottom:clamp(56px,10vh,110px);
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    border-top:1px solid var(--line);
+  }
+  .eyebrow{
+    display:block; font-family:var(--font-mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--fg-dim); margin-bottom:clamp(20px,4vw,36px);
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(28px,5vw,64px); align-items:start; }
+  @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
+
+  .about-lede{
+    margin:0; font-family:var(--font-kicker); font-style:italic; font-weight:400;
+    font-size:clamp(1.6rem,3.4vw,2.6rem); line-height:1.25; color:var(--fg); text-wrap:balance;
+  }
+  .about-body p{
+    margin:0; font-family:var(--font-display); font-weight:300;
+    font-size:clamp(15px,1.7vw,17px); line-height:1.65; color:var(--fg-dim); max-width:46ch;
+  }
+  .focus-tags{
+    list-style:none; margin:clamp(22px,4vw,32px) 0 0 0; padding:0;
+    display:flex; flex-wrap:wrap; gap:10px;
+  }
+  .focus-tags li{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--fg-dim); border:1px solid var(--line); border-radius:999px; padding:7px 13px;
+  }
+
+  /* ---------- scroll reveal ---------- */
+  /* text stays fully readable at rest (a thumbnail or shared link shows it
+     with no scroll); only position settles in as each piece enters view */
+  .reveal{
+    transform:translateY(22px);
+    transition: transform .7s cubic-bezier(.2,.8,.2,1);
+    transition-delay: calc(var(--d, 0) * 90ms);
+  }
+  .reveal.in-view{ transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
+  }
+</style>
+
+<div class="stage" id="stage" lang="pt">
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <nav class="pill" aria-label="Navegação principal">
+    <span class="mark">AS</span>
+    <div class="links">
+      <a href="#projetos">
+        <span data-pt="Projetos" data-en="Work">Projetos</span>
+      </a>
+      <a href="#sobre">
+        <span data-pt="Sobre" data-en="About">Sobre</span>
+      </a>
+      <a href="#contato">
+        <span data-pt="Contato" data-en="Contact">Contato</span>
+      </a>
+    </div>
+    <div class="controls">
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="cursor-toggle" id="cursorToggle" aria-pressed="false">
+        <span class="dot"></span>
+        <span data-pt="cursor" data-en="cursor">cursor</span>
+      </button>
+      <div class="swatches" role="group" aria-label="Cor de destaque">
+        <button type="button" data-sw="teal" style="--sw:#2E9C92" aria-pressed="false" aria-label="Petróleo"></button>
+        <button type="button" data-sw="wine" style="--sw:#8C2A3A" aria-pressed="false" aria-label="Vinho"></button>
+        <button type="button" data-sw="periwinkle" style="--sw:#7B86E0" aria-pressed="false" aria-label="Periwinkle"></button>
+        <button type="button" data-sw="neutral" aria-pressed="true" aria-label="Sem cor de destaque"></button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <p class="kicker">
+      <span data-pt="Desenvolvedor front-end —" data-en="Front-end developer —">Desenvolvedor front-end —</span>
+    </p>
+    <h1>
+      <span class="line"><span>Arthur</span></span>
+      <span class="line"><span>Souza</span></span>
+    </h1>
+    <p class="tagline" data-pt="Construo sites que carregam rápido, se movem com intenção e não se parecem com o site de mais ninguém." data-en="I build sites that load fast, move with intention, and don't look like anyone else's.">
+      Construo sites que carregam rápido, se movem com intenção e não se parecem com o site de mais ninguém.
+    </p>
+    <a class="cta" href="#projetos">
+      <span data-pt="Ver projetos" data-en="See the work">Ver projetos</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </main>
+
+  <div class="edge-label">
+    <span data-pt="Front-end · Brasil" data-en="Front-end · Brazil">Front-end · Brasil</span>
+  </div>
+
+  <div class="readout">
+    <span class="city" data-pt="São Paulo" data-en="São Paulo">São Paulo</span>
+    <span class="time" id="clock">00<span class="colon">:</span>00</span>
+  </div>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+</div>
+
+<section id="sobre" class="section">
+  <span class="eyebrow">02 — <span data-pt="Sobre" data-en="About">Sobre</span></span>
+  <div class="about-grid">
+    <p class="about-lede reveal" data-pt="Acredito que um site bom se sente antes de ser lido." data-en="I believe a good site is felt before it's read.">
+      Acredito que um site bom se sente antes de ser lido.
+    </p>
+    <div class="about-body">
+      <p class="reveal" style="--d:1" data-pt="Trabalho na fronteira entre design e desenvolvimento: construo interfaces que respondem ao toque, ao scroll e ao tempo — sem nunca pesar a mão na performance. Gosto de projetos onde a interação é parte da mensagem, não só decoração por cima dela." data-en="I work at the edge of design and development: interfaces that respond to touch, scroll and time — without ever going heavy on performance. I like projects where interaction carries part of the message, not decoration on top of it.">
+        Trabalho na fronteira entre design e desenvolvimento: construo interfaces que respondem ao toque, ao scroll e ao tempo — sem nunca pesar a mão na performance. Gosto de projetos onde a interação é parte da mensagem, não só decoração por cima dela.
+      </p>
+      <ul class="focus-tags reveal" style="--d:2">
+        <li data-pt="Interação &amp; motion" data-en="Interaction &amp; motion">Interação &amp; motion</li>
+        <li data-pt="Performance" data-en="Performance">Performance</li>
+        <li data-pt="Sistemas de design" data-en="Design systems">Sistemas de design</li>
+        <li data-pt="3D no navegador" data-en="3D in the browser">3D no navegador</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+  var stage = document.getElementById("stage");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var coarse = window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches;
+
+  /* live São Paulo clock */
+  function tick(){
+    try{
+      var parts = new Intl.DateTimeFormat("pt-BR", {
+        timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", hour12: false
+      }).formatToParts(new Date());
+      var hh = "00", mm = "00";
+      parts.forEach(function(p){ if(p.type === "hour") hh = p.value; if(p.type === "minute") mm = p.value; });
+      document.getElementById("clock").innerHTML = hh + "<span class='colon'>:</span>" + mm;
+    }catch(e){ /* Intl/time zone unsupported: leave placeholder */ }
+  }
+  tick();
+  setInterval(tick, 15000);
+
+  /* language toggle */
+  var langButtons = document.querySelectorAll(".lang button");
+  langButtons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var lang = btn.getAttribute("data-lang");
+      langButtons.forEach(function(b){ b.setAttribute("aria-pressed", String(b === btn)); });
+      stage.setAttribute("lang", lang);
+      document.querySelectorAll("[data-" + lang + "]").forEach(function(el){
+        el.textContent = el.getAttribute("data-" + lang);
+      });
+    });
+  });
+
+  /* scroll-in settle for sections below the hero */
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window && revealEls.length){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add("in-view"); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in-view"); });
+  }
+
+  /* accent swatch picker */
+  var swatchButtons = document.querySelectorAll(".swatches button");
+  swatchButtons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var sw = btn.getAttribute("data-sw");
+      swatchButtons.forEach(function(b){ b.setAttribute("aria-pressed", String(b === btn)); });
+      if(sw === "neutral"){ document.body.removeAttribute("data-accent"); }
+      else{ document.body.setAttribute("data-accent", sw); }
+    });
+  });
+
+  /* custom cursor: optional, off by default, never blocks clicks */
+  if(!coarse && !reduced){
+    var toggle = document.getElementById("cursorToggle");
+    var dot = document.getElementById("cursorDot");
+    var ring = document.getElementById("cursorRing");
+    var on = false, raf = null;
+    var mx = 0, my = 0, rx = 0, ry = 0;
+
+    function loop(){
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0) translate(-50%,-50%)";
+      dot.style.transform = "translate3d(" + mx + "px," + my + "px,0) translate(-50%,-50%)";
+      raf = requestAnimationFrame(loop);
+    }
+    function onMove(e){ mx = e.clientX; my = e.clientY; }
+    function setActive(e){
+      var isInteractive = e.target.closest("a, button");
+      ring.classList.toggle("is-active", !!isInteractive);
+    }
+    toggle.addEventListener("click", function(){
+      on = !on;
+      toggle.setAttribute("aria-pressed", String(on));
+      document.body.classList.toggle("cursor-on", on);
+      if(on && !raf){ loop(); }
+      if(!on && raf){ cancelAnimationFrame(raf); raf = null; }
+    });
+    document.addEventListener("mousemove", onMove);
+    document.addEventListener("mousemove", setActive);
+  }
+})();
+</script>
