@@ -1,6 +1,6 @@
 # Portfólio — Arthur Souza
 
-Site pessoal de página única, bilíngue (PT/EN), feito à mão com HTML, CSS e JavaScript — sem framework e sem dependências.
+Site pessoal de página única, bilíngue (PT/EN), com HTML, CSS e JavaScript — sem framework e sem dependências.
 
 **Ao vivo:** https://pedroathur29.github.io/portfolio/
 

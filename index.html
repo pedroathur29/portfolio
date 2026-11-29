@@ -34,7 +34,7 @@
       <span class="brand-mark" aria-hidden="true">AS</span>
       <span class="brand-name">Arthur Souza</span>
     </a>
-    <nav class="site-nav" aria-label="Principal">
+    <nav class="site-nav" aria-label="Principal" data-pt-label="Principal" data-en-label="Main">
       <ul role="list">
         <li><a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a></li>
         <li><a href="#projetos" data-pt="Projetos" data-en="Work">Projetos</a></li>
@@ -151,6 +151,7 @@
     </div>
   </section>
 
+  <div class="marquee-wrap">
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
       <div class="marquee-group">
@@ -160,6 +161,12 @@
         <span class="marquee-item" data-pt="Acessibilidade" data-en="Accessibility">Acessibilidade</span><span class="marquee-sep"></span>
         <span class="marquee-item" data-pt="3D no navegador" data-en="3D in the browser">3D no navegador</span><span class="marquee-sep"></span>
         <span class="marquee-item">Front-end</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Interfaces</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Motion</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Performance</span><span class="marquee-sep"></span>
+        <span class="marquee-item" data-pt="Acessibilidade" data-en="Accessibility">Acessibilidade</span><span class="marquee-sep"></span>
+        <span class="marquee-item" data-pt="3D no navegador" data-en="3D in the browser">3D no navegador</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Front-end</span><span class="marquee-sep"></span>
       </div>
       <div class="marquee-group">
         <span class="marquee-item">Interfaces</span><span class="marquee-sep"></span>
@@ -168,8 +175,16 @@
         <span class="marquee-item" data-pt="Acessibilidade" data-en="Accessibility">Acessibilidade</span><span class="marquee-sep"></span>
         <span class="marquee-item" data-pt="3D no navegador" data-en="3D in the browser">3D no navegador</span><span class="marquee-sep"></span>
         <span class="marquee-item">Front-end</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Interfaces</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Motion</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Performance</span><span class="marquee-sep"></span>
+        <span class="marquee-item" data-pt="Acessibilidade" data-en="Accessibility">Acessibilidade</span><span class="marquee-sep"></span>
+        <span class="marquee-item" data-pt="3D no navegador" data-en="3D in the browser">3D no navegador</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Front-end</span><span class="marquee-sep"></span>
       </div>
     </div>
+  </div>
+    <button type="button" class="motion-toggle" aria-pressed="false" aria-label="Pausar animações" data-pt-label="Pausar animações" data-en-label="Pause animations"></button>
   </div>
 
   <!-- 02 — Sobre -->
@@ -180,7 +195,7 @@
           <span class="eyebrow" data-reveal>02 — <span data-pt="Sobre" data-en="About">Sobre</span></span>
           <h2 class="sr-only" id="about-title" data-pt="Sobre mim" data-en="About me">Sobre mim</h2>
         </div>
-        <p class="section-note" data-reveal style="--d:1" data-pt="Quem está construindo" data-en="Who's building">Quem está construindo</p>
+        <p class="section-note" data-reveal style="--d:1" data-pt="Quem está por trás" data-en="Who's behind it">Quem está por trás</p>
       </header>
 
       <p class="statement" data-fill
@@ -217,9 +232,9 @@
           <p class="section-note" data-pt="Continue rolando — cinco projetos" data-en="Keep scrolling — five projects">Continue rolando — cinco projetos</p>
         </header>
 
-        <article class="panel" id="proj-estadio" data-id="estadio" style="--tone:#35C477" aria-labelledby="name-estadio">
+        <article class="panel" id="proj-estadio" data-id="estadio" tabindex="-1" style="--tone:#35C477" aria-labelledby="name-estadio">
           <header class="panel-head">
-            <p class="panel-top"><span>01 / 05</span><span data-pt="3D interativo" data-en="Interactive 3D">3D interativo</span></p>
+            <p class="panel-top"><span>01 / 05</span><span data-pt="Ingressos (demo)" data-en="Ticketing (demo)">Ingressos (demo)</span></p>
             <h3 class="panel-name" id="name-estadio">Estádio</h3>
           </header>
           <div class="panel-body">
@@ -238,11 +253,11 @@
                   </svg>
             </div>
             <div class="panel-text">
-              <p class="panel-desc" data-pt="Um estádio em 3D para explorar direto no navegador — girar, aproximar e navegar pela cena." data-en="A 3D stadium to explore right in the browser — orbit, zoom and move through the scene.">Um estádio em 3D para explorar direto no navegador — girar, aproximar e navegar pela cena.</p>
+              <p class="panel-desc" data-pt="Arena Pass: demonstração de venda de ingressos com estádio 3D. Escolha o setor, veja do assento e simule a compra. Sem vendas reais." data-en="Arena Pass: a ticketing demo with a 3D stadium. Pick a section, see the view from your seat and simulate a purchase. No real sales.">Arena Pass: demonstração de venda de ingressos com estádio 3D. Escolha o setor, veja do assento e simule a compra. Sem vendas reais.</p>
               <dl class="panel-meta">
-                    <dt data-pt="Tipo" data-en="Type">Tipo</dt><dd data-pt="Experiência 3D" data-en="3D experience">Experiência 3D</dd>
+                    <dt data-pt="Tipo" data-en="Type">Tipo</dt><dd data-pt="Demonstração de ingressos" data-en="Ticketing demo">Demonstração de ingressos</dd>
                     <dt data-pt="Status" data-en="Status">Status</dt><dd><span class="status status--live"><span data-pt="No ar" data-en="Live">No ar</span></span></dd>
-                    <dt data-pt="Tecnologia" data-en="Tech">Tecnologia</dt><dd>Three.js · WebGL</dd>
+                    <dt data-pt="Tecnologia" data-en="Tech">Tecnologia</dt><dd>React · Three.js</dd>
                   </dl>
               <a class="btn btn-visit" href="https://pedroathur29.github.io/Estadio/" target="_blank" rel="noopener"><span class="roll"><span data-pt="Visitar o site" data-en="Visit the site">Visitar o site</span></span><span aria-hidden="true">↗</span><span class="sr-only"> — Estádio</span></a>
             </div>
@@ -250,7 +265,7 @@
           <span class="p-letter" aria-hidden="true">E</span>
         </article>
 
-        <article class="panel" id="proj-dgl" data-id="dgl" style="--tone:#FF7448" aria-labelledby="name-dgl">
+        <article class="panel" id="proj-dgl" data-id="dgl" tabindex="-1" style="--tone:#FF7448" aria-labelledby="name-dgl">
           <header class="panel-head">
             <p class="panel-top"><span>02 / 05</span><span data-pt="Site institucional" data-en="Business website">Site institucional</span></p>
             <h3 class="panel-name" id="name-dgl">DGL Telhadista</h3>
@@ -276,6 +291,7 @@
               <dl class="panel-meta">
                     <dt data-pt="Tipo" data-en="Type">Tipo</dt><dd data-pt="Site institucional" data-en="Business website">Site institucional</dd>
                     <dt data-pt="Status" data-en="Status">Status</dt><dd><span class="status status--live"><span data-pt="No ar" data-en="Live">No ar</span></span></dd>
+                    <dt data-pt="Tecnologia" data-en="Tech">Tecnologia</dt><dd>Three.js · GSAP</dd>
                   </dl>
               <a class="btn btn-visit" href="https://pedroathur29.github.io/DGL-Telhadista/" target="_blank" rel="noopener"><span class="roll"><span data-pt="Visitar o site" data-en="Visit the site">Visitar o site</span></span><span aria-hidden="true">↗</span><span class="sr-only"> — DGL Telhadista</span></a>
             </div>
@@ -283,7 +299,7 @@
           <span class="p-letter" aria-hidden="true">D</span>
         </article>
 
-        <article class="panel" id="proj-ella" data-id="ella" style="--tone:#D9B8F0" aria-labelledby="name-ella">
+        <article class="panel" id="proj-ella" data-id="ella" tabindex="-1" style="--tone:#D9B8F0" aria-labelledby="name-ella">
           <header class="panel-head">
             <p class="panel-top"><span>03 / 05</span><span data-pt="Boutique virtual" data-en="Online boutique">Boutique virtual</span></p>
             <h3 class="panel-name" id="name-ella">Ella's &amp; Co.</h3>
@@ -300,7 +316,7 @@
               </svg>
             </div>
             <div class="panel-text">
-              <p class="panel-desc" data-pt="Vitrine de uma boutique feminina de Nova Odessa: apresenta as peças e leva a cliente ao WhatsApp." data-en="Showcase for a women's boutique in Nova Odessa: presents the pieces and takes the customer to WhatsApp.">Vitrine de uma boutique feminina de Nova Odessa: apresenta as peças e leva a cliente ao WhatsApp.</p>
+              <p class="panel-desc" data-pt="Vitrine de uma boutique feminina de Nova Odessa: apresenta as peças e leva a cliente ao WhatsApp." data-en="An online showcase for a women's boutique in Nova Odessa: displays the pieces and sends customers to WhatsApp.">Vitrine de uma boutique feminina de Nova Odessa: apresenta as peças e leva a cliente ao WhatsApp.</p>
               <dl class="panel-meta">
                     <dt data-pt="Tipo" data-en="Type">Tipo</dt><dd data-pt="Protótipo de vitrine" data-en="Showcase prototype">Protótipo de vitrine</dd>
                     <dt data-pt="Status" data-en="Status">Status</dt><dd><span class="status status--live"><span data-pt="No ar" data-en="Live">No ar</span></span></dd>
@@ -312,7 +328,7 @@
           <span class="p-letter" aria-hidden="true">E</span>
         </article>
 
-        <article class="panel" id="proj-aurelle" data-id="aurelle" style="--tone:#FFB0C8" aria-labelledby="name-aurelle">
+        <article class="panel" id="proj-aurelle" data-id="aurelle" tabindex="0" style="--tone:#FFB0C8" aria-labelledby="name-aurelle">
           <header class="panel-head">
             <p class="panel-top"><span>04 / 05</span><span data-pt="Loja virtual" data-en="Online store">Loja virtual</span></p>
             <h3 class="panel-name" id="name-aurelle">AURELLE</h3>
@@ -330,7 +346,7 @@
                   </svg>
             </div>
             <div class="panel-text">
-              <p class="panel-desc" data-pt="Loja virtual em planejamento: identidade visual, vitrine de produtos e uma compra sem atrito." data-en="An online store in planning: visual identity, product showcase and a frictionless checkout.">Loja virtual em planejamento: identidade visual, vitrine de produtos e uma compra sem atrito.</p>
+              <p class="panel-desc" data-pt="Loja virtual em planejamento: identidade visual, vitrine de produtos e uma compra sem atrito." data-en="An online store in the planning stage: visual identity, product showcase and a frictionless checkout.">Loja virtual em planejamento: identidade visual, vitrine de produtos e uma compra sem atrito.</p>
               <dl class="panel-meta">
                     <dt data-pt="Tipo" data-en="Type">Tipo</dt><dd>E-commerce</dd>
                     <dt data-pt="Status" data-en="Status">Status</dt><dd><span class="status"><span data-pt="Em planejamento" data-en="Planned">Em planejamento</span></span></dd>
@@ -340,7 +356,7 @@
           <span class="p-letter" aria-hidden="true">A</span>
         </article>
 
-        <article class="panel" id="proj-verita" data-id="verita" style="--tone:#F4E3B8" aria-labelledby="name-verita">
+        <article class="panel" id="proj-verita" data-id="verita" tabindex="0" style="--tone:#F4E3B8" aria-labelledby="name-verita">
           <header class="panel-head">
             <p class="panel-top"><span>05 / 05</span><span data-pt="Restaurante" data-en="Restaurant">Restaurante</span></p>
             <h3 class="panel-name" id="name-verita">VÉRITÀ</h3>
@@ -357,7 +373,7 @@
                   </svg>
             </div>
             <div class="panel-text">
-              <p class="panel-desc" data-pt="Site de restaurante em planejamento: cardápio, atmosfera da casa e reservas em poucos toques." data-en="A restaurant website in planning: menu, the room's atmosphere and reservations in a few taps.">Site de restaurante em planejamento: cardápio, atmosfera da casa e reservas em poucos toques.</p>
+              <p class="panel-desc" data-pt="Site de restaurante em planejamento: cardápio, atmosfera da casa e reservas em poucos toques." data-en="A planned restaurant website: menu, ambience and reservations in a few taps.">Site de restaurante em planejamento: cardápio, atmosfera da casa e reservas em poucos toques.</p>
               <dl class="panel-meta">
                     <dt data-pt="Tipo" data-en="Type">Tipo</dt><dd data-pt="Site de restaurante" data-en="Restaurant website">Site de restaurante</dd>
                     <dt data-pt="Status" data-en="Status">Status</dt><dd><span class="status"><span data-pt="Em planejamento" data-en="Planned">Em planejamento</span></span></dd>
@@ -454,7 +470,7 @@
 <footer class="site-footer">
   <div class="container">
     <span>© 2026 Arthur Souza</span>
-    <span data-pt="Feito à mão — HTML, CSS e JavaScript, sem template" data-en="Handmade — HTML, CSS and JavaScript, no template">Feito à mão — HTML, CSS e JavaScript, sem template</span>
+    <span data-pt="HTML, CSS e JavaScript — sem framework" data-en="HTML, CSS and JavaScript — no framework">HTML, CSS e JavaScript — sem framework</span>
     <a href="https://github.com/pedroathur29/portfolio" target="_blank" rel="noopener" data-pt="Código no GitHub ↗" data-en="Source on GitHub ↗">Código no GitHub ↗</a>
   </div>
 </footer>

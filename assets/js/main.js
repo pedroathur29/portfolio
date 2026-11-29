@@ -12,6 +12,8 @@
 
   let lang = 'pt';
   let menuOpen = false;
+  const scrambleStops = new Set();
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => location.reload());
 
   /* One rAF loop shared by every smoothed effect; it sleeps once nothing moves. */
   const tickers = new Set();
@@ -67,6 +69,7 @@
     lang = l === 'en' ? 'en' : 'pt';
     root.lang = lang === 'pt' ? 'pt-BR' : 'en';
     document.title = TITLES[lang];
+    scrambleStops.forEach((stop) => stop());
     $$('[data-pt]').forEach((el) => {
       if (el.hasAttribute('data-fill')) return;
       const v = el.getAttribute('data-' + lang);
@@ -108,31 +111,63 @@
   const wideMq = matchMedia('(min-width: 901px) and (min-height: 560px)');
   let travel = 0;
 
+  const pin = $('.work-pin');
+  const viewH = () => pin.offsetHeight;
+  let lastPanel = null;
+
+  function panelTop(panel) {
+    const x = clamp(panel.offsetLeft - (root.clientWidth - panel.offsetWidth) / 2, 0, travel);
+    return work.getBoundingClientRect().top + scrollY + (x / travel) * (work.offsetHeight - viewH());
+  }
+  function goToPanel(panel, behavior) {
+    pin.scrollLeft = 0;
+    scrollTo({ top: panelTop(panel), behavior });
+  }
+
   function layoutWork() {
     if (!work) return;
     const on = wideMq.matches && !reduced;
+    const keep = on !== work.classList.contains('is-horizontal') ? lastPanel : null;
     work.classList.toggle('is-horizontal', on);
     if (!on) {
       travel = 0;
       work.style.removeProperty('--work-h');
       workTrack.style.transform = '';
+      panels.forEach((p) => p.style.removeProperty('--lx'));
+      if (keep) keep.scrollIntoView({ behavior: 'auto' });
       return;
     }
     travel = Math.max(0, workTrack.scrollWidth - root.clientWidth);
-    work.style.setProperty('--work-h', travel + innerHeight + 'px');
+    work.style.setProperty('--work-h', travel + viewH() + 'px');
+    if (keep) goToPanel(keep, 'auto');
     updateWork();
   }
   function updateWork() {
-    if (!travel) return;
     const r = work.getBoundingClientRect();
-    const p = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
-    workTrack.style.transform = `translate3d(${(-p * travel).toFixed(1)}px,0,0)`;
-    if (workBar) workBar.style.transform = `scaleX(${p.toFixed(4)})`;
+    const inView = r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5;
+    if (travel) {
+      const p = clamp(-r.top / Math.max(1, r.height - viewH()), 0, 1);
+      workTrack.style.transform = `translate3d(${(-p * travel).toFixed(1)}px,0,0)`;
+      if (workBar) workBar.style.transform = `scaleX(${p.toFixed(4)})`;
+    }
+    if (!inView) { lastPanel = null; return; }
+    let best = Infinity;
     panels.forEach((panel) => {
       const b = panel.getBoundingClientRect();
-      if (b.right < 0 || b.left > innerWidth) return;
-      panel.style.setProperty('--lx', ((b.left + b.width / 2 - innerWidth / 2) * 0.18).toFixed(1) + 'px');
+      const d = Math.hypot(b.left + b.width / 2 - innerWidth / 2, b.top + b.height / 2 - innerHeight / 2);
+      if (d < best) { best = d; lastPanel = panel; }
+      if (travel && b.right > 0 && b.left < innerWidth) {
+        panel.style.setProperty('--lx', ((b.left + b.width / 2 - innerWidth / 2) * 0.18).toFixed(1) + 'px');
+      }
     });
+  }
+
+  // Anchors point at vertical positions; inside the pinned section they must become horizontal progress.
+  function goToHash() {
+    const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+    if (!target) return;
+    if (travel && target.classList.contains('panel')) goToPanel(target, 'auto');
+    else target.scrollIntoView({ behavior: 'auto' });
   }
 
   function onScrollFrame() {
@@ -166,7 +201,7 @@
   if (track && !reduced && track.getAnimations) {
     mAnim = track.getAnimations()[0] || null;
     // Start deep into the timeline so a negative playbackRate never hits the start and stops.
-    if (mAnim) mAnim.currentTime = 40000 * 500;
+    if (mAnim) mAnim.currentTime = 80000 * 500;
   }
   function marqueeKick(dy) {
     if (!mAnim) return;
@@ -300,23 +335,35 @@
     panels.forEach((p) => p.classList.add('is-seen'));
   }
 
-  // Keyboard focus inside an off-screen panel scrolls the page to that panel.
+  // Keyboard focus on or inside a panel scrolls the page to that panel.
   panels.forEach((panel) => panel.addEventListener('focusin', (e) => {
-    if (!travel || !e.target.matches(':focus-visible')) return;
-    $('.work-pin').scrollLeft = 0;
-    const x = clamp(panel.offsetLeft - (root.clientWidth - panel.offsetWidth) / 2, 0, travel);
-    const top = work.getBoundingClientRect().top + scrollY;
-    scrollTo({ top: top + (x / travel) * (work.offsetHeight - innerHeight), behavior: 'auto' });
+    if (travel && e.target.matches(':focus-visible')) goToPanel(panel, 'auto');
   }));
 
   $$('[data-open]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const panel = $(`.panel[data-id="${a.dataset.open}"]`);
-    if (!panel || !travel) return;
-    e.preventDefault();
-    const x = clamp(panel.offsetLeft - (root.clientWidth - panel.offsetWidth) / 2, 0, travel);
-    const top = work.getBoundingClientRect().top + scrollY;
-    scrollTo({ top: top + (x / travel) * (work.offsetHeight - innerHeight), behavior: 'smooth' });
+    if (!panel) return;
+    if (travel) { e.preventDefault(); goToPanel(panel, 'smooth'); }
+    // Keyboard activation (detail 0) moves focus along, so Tab continues from the panel.
+    if (e.detail === 0) setTimeout(() => panel.focus({ preventScroll: !!travel }), 0);
   }));
+  addEventListener('hashchange', goToHash);
+
+  /* ---------- infinite animations rest when off screen, or on request ---------- */
+  if ('IntersectionObserver' in window) {
+    const rest = new IntersectionObserver((entries) => {
+      entries.forEach((en) => en.target.classList.toggle('is-offscreen', !en.isIntersecting));
+    });
+    $$('.hero, .marquee, .panel').forEach((el) => rest.observe(el));
+  }
+  const motionBtn = $('.motion-toggle');
+  if (motionBtn) {
+    motionBtn.addEventListener('click', () => {
+      const paused = root.classList.toggle('motion-paused');
+      motionBtn.setAttribute('aria-pressed', String(paused));
+    });
+  }
 
   /* ---------- magnetic buttons ---------- */
   if (finePointer && !reduced) {
@@ -344,9 +391,16 @@
     $$('[data-scramble]').forEach((el) => {
       el.dataset.text = el.textContent;
       let raf = 0;
-      el.addEventListener('pointerenter', () => {
-        const text = el.getAttribute('data-' + lang) || el.dataset.text;
+      const stop = () => {
         cancelAnimationFrame(raf);
+        el.classList.remove('is-scrambling');
+        scrambleStops.delete(stop);
+      };
+      el.addEventListener('pointerenter', () => {
+        stop();
+        const text = el.getAttribute('data-' + lang) || el.dataset.text;
+        el.classList.add('is-scrambling');
+        scrambleStops.add(stop);
         let f = 0;
         const total = text.length * 2 + 8;
         const run = () => {
@@ -357,7 +411,7 @@
             out += ch === ' ' || f > i * 2 + 6 ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
           }
           el.textContent = out;
-          if (f < total) raf = requestAnimationFrame(run); else el.textContent = text;
+          if (f < total) raf = requestAnimationFrame(run); else { el.textContent = text; stop(); }
         };
         run();
       });
@@ -370,21 +424,21 @@
   const ring = $('.cursor-ring');
   if (cursorToggle && dot && ring && finePointer && !reduced) {
     let on = false; let mx = 0; let my = 0; let rx = 0; let ry = 0;
-    cursorToggle.addEventListener('click', () => {
-      on = !on;
+    const setCursor = (value) => {
+      on = value;
       cursorToggle.setAttribute('aria-pressed', String(on));
       document.body.classList.toggle('cursor-on', on);
       rx = mx; ry = my;
       wake();
-    });
+    };
+    cursorToggle.addEventListener('click', () => setCursor(!on));
+    // The toggle disappears on narrow windows, so the cursor must not stay on.
+    matchMedia('(max-width: 900px)').addEventListener('change', (e) => { if (e.matches && on) setCursor(false); });
     addEventListener('pointermove', (e) => {
       mx = e.clientX; my = e.clientY;
       if (!on) return;
       const t = e.target;
-      const light = !!(t.closest && t.closest('.contact, .marquee, .panel'));
       ring.classList.toggle('is-active', !!(t.closest && t.closest('a, button, [data-scramble]')));
-      ring.classList.toggle('on-light', light);
-      dot.classList.toggle('on-light', light);
       wake();
     }, { passive: true });
     tickers.add(() => {
@@ -436,6 +490,7 @@
     menuOpen = open;
     menuBtn.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('menu-open', open);
+    $$('main, .site-footer, .skip').forEach((el) => { el.inert = open; });
     if (open) {
       menu.hidden = false;
       if (header) header.classList.remove('is-hidden');
@@ -449,6 +504,7 @@
   }
   if (menuBtn && menu) {
     menuBtn.addEventListener('click', () => setMenu(!menuOpen));
+    $('.brand').addEventListener('click', () => { if (menuOpen) setMenu(false); });
     menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && menuOpen) { setMenu(false); menuBtn.focus(); }
@@ -462,6 +518,7 @@
     let x = innerWidth * 0.28; let y = innerHeight * 0.32; let tx = x; let ty = y;
     addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; wake(); }, { passive: true });
     tickers.add(() => {
+      if (root.getAttribute('data-palette') !== 'noite') return false;
       x = lerp(x, tx, 0.1);
       y = lerp(y, ty, 0.1);
       spot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
@@ -505,6 +562,9 @@
       if (e.key === 'Escape' && !paletteMenu.hidden) { setPaletteMenu(false); paletteBtn.focus(); }
     });
     addEventListener('scroll', () => { if (!paletteMenu.hidden) setPaletteMenu(false); }, { passive: true });
+    $('.palette').addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setPaletteMenu(false);
+    });
     applyPalette(root.getAttribute('data-palette') || 'noite');
   }
 
@@ -515,7 +575,12 @@
   onScrollFrame();
   wideMq.addEventListener('change', layoutWork);
   addEventListener('resize', layoutWork, { passive: true });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutWork);
+  // Re-apply an incoming anchor once fonts and images have settled the layout.
+  const fontsDone = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  const loaded = new Promise((done) => {
+    if (document.readyState === 'complete') done(); else addEventListener('load', done, { once: true });
+  });
+  Promise.all([fontsDone, loaded]).then(() => { layoutWork(); requestAnimationFrame(goToHash); });
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll, { passive: true });
 })();
