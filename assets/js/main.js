@@ -272,35 +272,6 @@
     }, { passive: true });
   }
 
-  const title = $('.hero-title');
-  const dimValue = $('.dim-value');
-  const specSize = $('.spec-size');
-  let counting = false;
-  function measure(countUp) {
-    if (!title) return;
-    const w = Math.round(title.getBoundingClientRect().width);
-    if (specSize) specSize.textContent = Math.round(parseFloat(getComputedStyle(title).fontSize)) + 'px';
-    if (!dimValue) return;
-    if (!countUp || reduced) { if (!counting) dimValue.textContent = w; return; }
-    counting = true;
-    const start = performance.now() + 700;
-    const dur = 1100;
-    const step = (now) => {
-      const t = clamp((now - start) / dur, 0, 1);
-      dimValue.textContent = Math.round(w * (1 - Math.pow(1 - t, 4)));
-      if (t < 1) requestAnimationFrame(step);
-      else { counting = false; measure(false); }
-    };
-    requestAnimationFrame(step);
-  }
-  if (title) {
-    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    fontsReady.then(() => {
-      measure(true);
-      if ('ResizeObserver' in window) new ResizeObserver(() => measure(false)).observe(title);
-    });
-  }
-
   const clock = $('#clock');
   if (clock) {
     let fmt = null;
