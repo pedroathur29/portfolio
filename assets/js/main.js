@@ -510,8 +510,7 @@
 
   /* ---------- init ---------- */
   const saved = readLang();
-  const browserPt = (navigator.language || 'pt').toLowerCase().startsWith('pt');
-  applyLang(saved || (browserPt ? 'pt' : 'en'));
+  applyLang(saved || 'pt');
   layoutWork();
   onScrollFrame();
   wideMq.addEventListener('change', layoutWork);
