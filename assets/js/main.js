@@ -59,8 +59,8 @@
 
   /* ---------- i18n ---------- */
   const TITLES = {
-    pt: 'Arthur Souza — Desenvolvedor front-end',
-    en: 'Arthur Souza — Front-end developer',
+    pt: 'Arthur Souza — Sites sob medida',
+    en: 'Arthur Souza — Custom websites',
   };
   const readLang = () => { try { return localStorage.getItem('lang'); } catch (e) { return null; } };
   const saveLang = (l) => { try { localStorage.setItem('lang', l); } catch (e) { /* storage blocked */ } };
