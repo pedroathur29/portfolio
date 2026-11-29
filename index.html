@@ -5,25 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arthur Souza — Desenvolvedor front-end</title>
 <meta name="description" content="Arthur Souza, desenvolvedor front-end. Sites rápidos, acessíveis e com movimento — do layout à animação.">
-<meta name="theme-color" content="#0E0E0C">
+<meta name="theme-color" content="#0F1626">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Arthur Souza — Desenvolvedor front-end">
 <meta property="og:description" content="Sites rápidos, acessíveis e com movimento — do layout à animação.">
 <meta property="og:url" content="https://pedroathur29.github.io/portfolio/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFD43B'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%230E0E0C'%3EAS%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236EE7C8'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%230F1626'%3EAS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/css/main.css">
 <script>
   document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
-  try { var p = localStorage.getItem('palette'); if (p) document.documentElement.setAttribute('data-palette', p); } catch (e) {}
+  try { var p = localStorage.getItem('palette2'); if (p) document.documentElement.setAttribute('data-palette', p); } catch (e) {}
   setTimeout(function () { if (!window.__mainReady) document.documentElement.classList.add('reveal-all'); }, 2500);
 </script>
 <script src="assets/js/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<div class="spotlight" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span></span></div>
 
 <header class="site-header">
@@ -48,7 +49,8 @@
       <div class="palette">
         <button type="button" class="palette-toggle" aria-expanded="false" aria-controls="palette-menu" aria-label="Cores do site" data-pt-label="Cores do site" data-en-label="Site colours"><span aria-hidden="true"></span></button>
         <div class="palette-menu" id="palette-menu" role="group" aria-label="Cores" data-pt-label="Cores" data-en-label="Colours" hidden>
-          <button type="button" data-set-palette="amarelo" aria-pressed="true"><span class="swatch" style="--s1:#0E0E0C;--s2:#FFD43B" aria-hidden="true"></span><span data-pt="Amarelo" data-en="Yellow">Amarelo</span></button>
+          <button type="button" data-set-palette="noite" aria-pressed="true"><span class="swatch" style="--s1:#0F1626;--s2:#6EE7C8" aria-hidden="true"></span><span data-pt="Noite" data-en="Night">Noite</span></button>
+          <button type="button" data-set-palette="amarelo" aria-pressed="false"><span class="swatch" style="--s1:#0E0E0C;--s2:#FFD43B" aria-hidden="true"></span><span data-pt="Amarelo" data-en="Yellow">Amarelo</span></button>
           <button type="button" data-set-palette="laranja" aria-pressed="false"><span class="swatch" style="--s1:#110D0A;--s2:#FF7A33" aria-hidden="true"></span><span data-pt="Laranja" data-en="Orange">Laranja</span></button>
           <button type="button" data-set-palette="verde" aria-pressed="false"><span class="swatch" style="--s1:#0A100C;--s2:#55D98D" aria-hidden="true"></span><span data-pt="Verde" data-en="Green">Verde</span></button>
           <button type="button" data-set-palette="azul" aria-pressed="false"><span class="swatch" style="--s1:#0A0E13;--s2:#5CB2FF" aria-hidden="true"></span><span data-pt="Azul" data-en="Blue">Azul</span></button>

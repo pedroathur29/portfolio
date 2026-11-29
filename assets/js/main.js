@@ -447,6 +447,19 @@
     matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches && menuOpen) setMenu(false); });
   }
 
+  /* ---------- spotlight follows the pointer ---------- */
+  const spot = $('.spotlight');
+  if (spot && finePointer && !reduced) {
+    let x = innerWidth * 0.28; let y = innerHeight * 0.32; let tx = x; let ty = y;
+    addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; wake(); }, { passive: true });
+    tickers.add(() => {
+      x = lerp(x, tx, 0.1);
+      y = lerp(y, ty, 0.1);
+      spot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      return Math.abs(x - tx) > 0.3 || Math.abs(y - ty) > 0.3;
+    });
+  }
+
   /* ---------- colour palettes ---------- */
   const paletteBtn = $('.palette-toggle');
   const paletteMenu = $('#palette-menu');
@@ -454,7 +467,7 @@
   const themeMeta = $('meta[name="theme-color"]');
 
   function applyPalette(name) {
-    if (!paletteOptions.some((o) => o.dataset.setPalette === name)) name = 'amarelo';
+    if (!paletteOptions.some((o) => o.dataset.setPalette === name)) name = 'noite';
     root.setAttribute('data-palette', name);
     paletteOptions.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.setPalette === name)));
     if (themeMeta) themeMeta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
@@ -474,7 +487,7 @@
       paletteBtn.focus({ preventScroll: true });
       if (document.startViewTransition && !reduced) document.startViewTransition(() => applyPalette(name));
       else applyPalette(name);
-      try { localStorage.setItem('palette', name); } catch (e) { /* storage blocked */ }
+      try { localStorage.setItem('palette2', name); } catch (e) { /* storage blocked */ }
     }));
     document.addEventListener('pointerdown', (e) => {
       if (!paletteMenu.hidden && !e.target.closest('.palette')) setPaletteMenu(false);
@@ -483,7 +496,7 @@
       if (e.key === 'Escape' && !paletteMenu.hidden) { setPaletteMenu(false); paletteBtn.focus(); }
     });
     addEventListener('scroll', () => { if (!paletteMenu.hidden) setPaletteMenu(false); }, { passive: true });
-    applyPalette(root.getAttribute('data-palette') || 'amarelo');
+    applyPalette(root.getAttribute('data-palette') || 'noite');
   }
 
   /* ---------- init ---------- */
