@@ -624,6 +624,7 @@ html[data-palette]:not([data-palette="noite"]) .spotlight{display:none}
 .hero-ctas .btn{padding:0 19px;gap:8px}
 .hero-ctas .btn,.hero-ctas .link-u{font-size:15px}
 .roll{text-align:center}
+.ix-type,.panel-top span:last-child{text-align:right}
 
 /* ---------- touch targets ---------- */
 @media (max-width:900px){
