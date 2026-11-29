@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="assets/css/main.css">
 <script>
   document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+  try { var p = localStorage.getItem('palette'); if (p) document.documentElement.setAttribute('data-palette', p); } catch (e) {}
   setTimeout(function () { if (!window.__mainReady) document.documentElement.classList.add('reveal-all'); }, 2500);
 </script>
 <script src="assets/js/main.js" defer></script>
@@ -43,6 +44,17 @@
       <div class="lang" role="group" aria-label="Idioma / Language">
         <button type="button" data-lang="pt" aria-pressed="true">PT</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="palette">
+        <button type="button" class="palette-toggle" aria-expanded="false" aria-controls="palette-menu" aria-label="Cores do site" data-pt-label="Cores do site" data-en-label="Site colours"><span aria-hidden="true"></span></button>
+        <div class="palette-menu" id="palette-menu" role="group" aria-label="Cores" data-pt-label="Cores" data-en-label="Colours" hidden>
+          <button type="button" data-set-palette="amarelo" aria-pressed="true"><span class="swatch" style="--s1:#0E0E0C;--s2:#FFD43B" aria-hidden="true"></span><span data-pt="Amarelo" data-en="Yellow">Amarelo</span></button>
+          <button type="button" data-set-palette="laranja" aria-pressed="false"><span class="swatch" style="--s1:#110D0A;--s2:#FF7A33" aria-hidden="true"></span><span data-pt="Laranja" data-en="Orange">Laranja</span></button>
+          <button type="button" data-set-palette="verde" aria-pressed="false"><span class="swatch" style="--s1:#0A100C;--s2:#55D98D" aria-hidden="true"></span><span data-pt="Verde" data-en="Green">Verde</span></button>
+          <button type="button" data-set-palette="azul" aria-pressed="false"><span class="swatch" style="--s1:#0A0E13;--s2:#5CB2FF" aria-hidden="true"></span><span data-pt="Azul" data-en="Blue">Azul</span></button>
+          <button type="button" data-set-palette="rosa" aria-pressed="false"><span class="swatch" style="--s1:#120C0F;--s2:#FF7DAE" aria-hidden="true"></span><span data-pt="Rosa" data-en="Pink">Rosa</span></button>
+          <button type="button" data-set-palette="claro" aria-pressed="false"><span class="swatch" style="--s1:#F2F0E9;--s2:#2447E8" aria-hidden="true"></span><span data-pt="Claro" data-en="Light">Claro</span></button>
+        </div>
       </div>
       <button type="button" class="cursor-toggle" aria-pressed="false">
         <span class="dot" aria-hidden="true"></span>

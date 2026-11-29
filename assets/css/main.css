@@ -11,6 +11,7 @@
   --line-2:rgba(238,236,229,.24);
   --accent:#FFD43B;
   --ink:#0E0E0C;
+  --tone-ink:#0E0E0C; /* text on project colours, same in every palette */
 
   --font-display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -424,18 +425,18 @@ ul,ol{padding:0;list-style:none}
 }
 
 .project.is-open .project-row::before{transform:scaleY(1)}
-.project.is-open :is(.p-index,.p-name,.p-meta,.p-icon){color:var(--ink)}
-.project.is-open .p-icon{transform:rotate(45deg);border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
-.project.is-open .p-letter{color:color-mix(in srgb,var(--ink) 16%,transparent)}
-.project.is-open .status::before{box-shadow:0 0 0 1.5px var(--ink)}
+.project.is-open :is(.p-index,.p-name,.p-meta,.p-icon){color:var(--tone-ink)}
+.project.is-open .p-icon{transform:rotate(45deg);border-color:color-mix(in srgb,var(--tone-ink) 40%,transparent)}
+.project.is-open .p-letter{color:color-mix(in srgb,var(--tone-ink) 16%,transparent)}
+.project.is-open .status::before{box-shadow:0 0 0 1.5px var(--tone-ink)}
 
 @media (hover:hover){
   .project-row:hover::before{transform:scaleY(1)}
   .project-row:hover .p-name{transform:translateX(clamp(8px,1.4vw,20px))}
-  .project-row:hover :is(.p-index,.p-name,.p-meta,.p-icon){color:var(--ink)}
-  .project-row:hover .p-icon{border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
-  .project-row:hover .p-letter{color:color-mix(in srgb,var(--ink) 16%,transparent)}
-  .project-row:hover .status::before{box-shadow:0 0 0 1.5px var(--ink)}
+  .project-row:hover :is(.p-index,.p-name,.p-meta,.p-icon){color:var(--tone-ink)}
+  .project-row:hover .p-icon{border-color:color-mix(in srgb,var(--tone-ink) 40%,transparent)}
+  .project-row:hover .p-letter{color:color-mix(in srgb,var(--tone-ink) 16%,transparent)}
+  .project-row:hover .status::before{box-shadow:0 0 0 1.5px var(--tone-ink)}
 }
 
 @media (max-width:1000px){ .p-type{display:none} }
@@ -581,6 +582,46 @@ body.cursor-on,body.cursor-on *{cursor:none}
   45%{transform:scaleX(0);transform-origin:100% 50%}
   46%{transform:scaleX(0);transform-origin:0 50%}
   100%{transform:scaleX(1);transform-origin:0 50%}
+}
+
+/* ---------- palettes (default "amarelo" lives in :root) ---------- */
+html[data-palette="laranja"]{--bg:#110D0A;--bg-2:#1B1511;--accent:#FF7A33;--ink:#110D0A}
+html[data-palette="verde"]{--bg:#0A100C;--bg-2:#121A15;--accent:#55D98D;--ink:#0A100C}
+html[data-palette="azul"]{--bg:#0A0E13;--bg-2:#121821;--accent:#5CB2FF;--ink:#0A0E13}
+html[data-palette="rosa"]{--bg:#120C0F;--bg-2:#1C1318;--accent:#FF7DAE;--ink:#120C0F}
+html[data-palette="claro"]{
+  --bg:#F2F0E9;--bg-2:#E7E4DA;--fg:#141412;--fg-dim:#5A5850;
+  --line:rgba(20,20,18,.14);--line-2:rgba(20,20,18,.3);
+  --accent:#2447E8;--ink:#FFFFFF;color-scheme:light;
+}
+
+.palette{position:relative}
+.palette-toggle{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line-2);border-radius:50%;transition:border-color .2s}
+.palette-toggle:hover{border-color:var(--fg-dim)}
+.palette-toggle span{width:16px;height:16px;border-radius:50%;background:var(--accent);transition:transform .5s var(--ease-expo)}
+.palette-toggle:hover span,.palette-toggle[aria-expanded="true"] span{transform:scale(1.25)}
+.palette-menu{
+  position:absolute;top:calc(100% + 12px);right:0;z-index:5;width:196px;padding:8px;
+  background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;
+  box-shadow:0 24px 48px -20px rgba(0,0,0,.55);animation:rise .4s var(--ease-expo);
+}
+.palette-menu button{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 10px;border-radius:8px;
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-dim);
+}
+.palette-menu button:hover,.palette-menu button[aria-pressed="true"]{color:var(--fg);background:var(--line)}
+.swatch{
+  width:20px;height:20px;border-radius:50%;flex:none;border:1px solid var(--line-2);
+  background:linear-gradient(135deg,var(--s1) 0 50%,var(--s2) 50% 100%);
+}
+@media (max-width:440px){ .brand-name{display:none} .header-tools{gap:8px} }
+
+/* circular wipe when the palette changes (View Transitions) */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:palette-wipe .7s var(--ease-expo)}
+@keyframes palette-wipe{
+  from{clip-path:circle(0 at var(--vx,50%) var(--vy,0))}
+  to{clip-path:circle(150vmax at var(--vx,50%) var(--vy,0))}
 }
 
 /* ---------- reduced motion ---------- */

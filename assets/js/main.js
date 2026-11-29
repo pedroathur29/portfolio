@@ -484,6 +484,45 @@
     matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches && menuOpen) setMenu(false); });
   }
 
+  /* ---------- colour palettes ---------- */
+  const paletteBtn = $('.palette-toggle');
+  const paletteMenu = $('#palette-menu');
+  const paletteOptions = $$('[data-set-palette]');
+  const themeMeta = $('meta[name="theme-color"]');
+
+  function applyPalette(name) {
+    if (!paletteOptions.some((o) => o.dataset.setPalette === name)) name = 'amarelo';
+    root.setAttribute('data-palette', name);
+    paletteOptions.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.setPalette === name)));
+    if (themeMeta) themeMeta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  }
+  function setPaletteMenu(open) {
+    paletteMenu.hidden = !open;
+    paletteBtn.setAttribute('aria-expanded', String(open));
+  }
+  if (paletteBtn && paletteMenu) {
+    paletteBtn.addEventListener('click', () => setPaletteMenu(paletteMenu.hidden));
+    paletteOptions.forEach((o) => o.addEventListener('click', () => {
+      const name = o.dataset.setPalette;
+      const r = paletteBtn.getBoundingClientRect();
+      root.style.setProperty('--vx', r.left + r.width / 2 + 'px');
+      root.style.setProperty('--vy', r.top + r.height / 2 + 'px');
+      setPaletteMenu(false);
+      paletteBtn.focus({ preventScroll: true });
+      if (document.startViewTransition && !reduced) document.startViewTransition(() => applyPalette(name));
+      else applyPalette(name);
+      try { localStorage.setItem('palette', name); } catch (e) { /* storage blocked */ }
+    }));
+    document.addEventListener('pointerdown', (e) => {
+      if (!paletteMenu.hidden && !e.target.closest('.palette')) setPaletteMenu(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !paletteMenu.hidden) { setPaletteMenu(false); paletteBtn.focus(); }
+    });
+    addEventListener('scroll', () => { if (!paletteMenu.hidden) setPaletteMenu(false); }, { passive: true });
+    applyPalette(root.getAttribute('data-palette') || 'amarelo');
+  }
+
   /* ---------- init ---------- */
   const saved = readLang();
   const browserPt = (navigator.language || 'pt').toLowerCase().startsWith('pt');

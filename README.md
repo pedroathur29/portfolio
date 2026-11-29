@@ -16,6 +16,7 @@ assets/js/main.js     interações (scroll, cursor, idioma, projetos)
 
 - **Textos:** cada texto traduzível tem os atributos `data-pt` e `data-en` no `index.html`.
 - **E-mail de contato:** preencha `data-email` no botão `#copy-email` — o link e o botão de copiar aparecem sozinhos.
+- **Paletas:** blocos `html[data-palette]` no CSS e botões `data-set-palette` no `index.html`.
 - **Cores:** variáveis no topo de `assets/css/main.css` (`--accent` é a cor de marca; cada projeto tem sua `--tone`).
 
 ## Acessibilidade e desempenho
