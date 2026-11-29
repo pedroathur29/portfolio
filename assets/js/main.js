@@ -60,14 +60,16 @@
   /* ---------- both languages reserve the same space, so switching moves nothing ---------- */
   function lockLangSizes() {
     const items = $$('[data-pt]').filter((el) => !el.closest('.marquee, .mobile-menu, .palette-menu'));
-    // Inline labels reserve width on their box; blocks reserve height.
     const boxes = items.map((el) => {
-      const roll = el.parentElement.classList.contains('roll') ? el.parentElement : null;
-      const box = roll || el;
-      const inline = !!roll || getComputedStyle(el).display === 'inline';
-      return { el, box, inline, w: 0, h: 0 };
+      const box = el.parentElement.classList.contains('roll') ? el.parentElement : el;
+      return { el, box, w: 0, h: 0 };
     });
-    boxes.forEach((b) => { b.box.style.minWidth = ''; b.box.style.minHeight = ''; if (b.inline) b.box.style.display = 'inline-block'; });
+    // min-width/height are ignored by plain inline boxes.
+    boxes.forEach((b) => {
+      b.box.style.minWidth = '';
+      b.box.style.minHeight = '';
+      if (getComputedStyle(b.box).display === 'inline') b.box.style.display = 'inline-block';
+    });
     ['pt', 'en'].forEach((l) => {
       boxes.forEach((b) => { const v = b.el.getAttribute('data-' + l); if (v != null) b.el.textContent = v.replace(/\*/g, ''); });
       boxes.forEach((b) => { b.w = Math.max(b.w, b.box.offsetWidth); b.h = Math.max(b.h, b.box.offsetHeight); });
@@ -75,8 +77,8 @@
     boxes.forEach((b) => {
       const v = b.el.getAttribute('data-' + lang);
       if (v != null && !b.el.hasAttribute('data-fill')) b.el.textContent = v;
-      if (b.inline) b.box.style.minWidth = b.w ? b.w + 'px' : '';
-      else b.box.style.minHeight = b.h ? b.h + 'px' : '';
+      if (b.w) b.box.style.minWidth = b.w + 'px';
+      if (b.h) b.box.style.minHeight = b.h + 'px';
     });
     buildStatement();
   }

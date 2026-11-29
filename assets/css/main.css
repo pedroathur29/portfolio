@@ -620,9 +620,9 @@ html[data-palette]:not([data-palette="noite"]) .spotlight{display:none}
 @media (hover:none),(pointer:coarse){ .spotlight{mix-blend-mode:normal} }
 
 /* the two hero actions share one row in either language */
-.hero-ctas{gap:12px 18px}
-.hero-ctas .btn{padding:0 22px;gap:10px}
-.hero-ctas .btn,.hero-ctas .link-u{font-size:16px}
+.hero-ctas{gap:12px 14px}
+.hero-ctas .btn{padding:0 19px;gap:8px}
+.hero-ctas .btn,.hero-ctas .link-u{font-size:15px}
 .roll{text-align:center}
 
 /* ---------- touch targets ---------- */
