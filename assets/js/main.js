@@ -263,28 +263,6 @@
     });
   }
 
-  const cx = $('#cx');
-  const cy = $('#cy');
-  if (cx && cy && finePointer) {
-    addEventListener('pointermove', (e) => {
-      cx.textContent = String(Math.max(0, Math.round(e.clientX))).padStart(4, '0');
-      cy.textContent = String(Math.max(0, Math.round(e.clientY))).padStart(4, '0');
-    }, { passive: true });
-  }
-
-  const clock = $('#clock');
-  if (clock) {
-    let fmt = null;
-    try {
-      fmt = new Intl.DateTimeFormat('pt-BR', {
-        timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
-      });
-    } catch (e) { /* time zone data unavailable */ }
-    const tickClock = () => { if (fmt) clock.textContent = fmt.format(new Date()); };
-    tickClock();
-    setInterval(tickClock, 1000);
-  }
-
   /* ---------- reveal on scroll + nav scrollspy ---------- */
   const revealTargets = $$('[data-reveal], [data-inview]');
   if ('IntersectionObserver' in window) {
@@ -337,14 +315,6 @@
     if (travel && e.target.matches(':focus-visible')) goToPanel(panel, 'auto');
   }));
 
-  $$('[data-open]').forEach((a) => a.addEventListener('click', (e) => {
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const panel = $(`.panel[data-id="${a.dataset.open}"]`);
-    if (!panel) return;
-    if (travel) { e.preventDefault(); goToPanel(panel, 'smooth'); }
-    // Keyboard activation (detail 0) moves focus along, so Tab continues from the panel.
-    if (e.detail === 0) setTimeout(() => panel.focus({ preventScroll: !!travel }), 0);
-  }));
   addEventListener('hashchange', goToHash);
 
   /* ---------- infinite animations rest when off screen, or on request ---------- */
