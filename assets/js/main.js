@@ -309,200 +309,6 @@
     scrollTo({ top: top + (x / travel) * (work.offsetHeight - innerHeight), behavior: 'smooth' });
   }));
 
-  /* ---------- hero playground: tiny physics for blocks and title letters ---------- */
-  const yard = $('.playground');
-  const demolishBtn = $('.demolish');
-  if (hero && yard && !reduced) {
-    const heroBar = $('.hero-bar');
-    const bodies = [];
-    let held = null;
-    let loose = false;
-    const floorY = () => hero.clientHeight - (heroBar ? heroBar.offsetHeight : 0);
-    const local = (e) => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-
-    function paint(b) {
-      b.el.style.transform = `translate3d(${(b.x - b.ox).toFixed(1)}px, ${(b.y - b.oy).toFixed(1)}px, 0) rotate(${b.a.toFixed(2)}deg)`;
-    }
-
-    function addPieces() {
-      const small = innerWidth < 640;
-      const set = small
-        ? [['HTML', ''], ['CSS', 'piece-alt'], ['JS', 'piece-line'], ['', 'piece-ball']]
-        : [['HTML', ''], ['CSS', 'piece-alt'], ['JavaScript', 'piece-line'], ['React', ''], ['3D', 'piece-alt'],
-          ['Motion', 'piece-line'], ['', 'piece-ball'], ['</>', ''], ['', 'piece-ball piece-alt']];
-      set.forEach(([label, cls], i) => {
-        const el = document.createElement('div');
-        el.className = 'piece ' + cls;
-        el.textContent = label;
-        yard.appendChild(el);
-        const w = el.offsetWidth;
-        const h = el.offsetHeight;
-        const slot = (hero.clientWidth - w) / set.length;
-        const b = { el, w, h, ox: 0, oy: 0, x: slot * i + Math.random() * slot, y: -h - i * 90, vx: (Math.random() - 0.5) * 3, vy: 0, a: 0, mode: 'free', char: false };
-        bodies.push(b);
-        paint(b);
-        grab(b);
-      });
-      wake();
-    }
-
-    function grab(b) {
-      b.el.addEventListener('pointerdown', (e) => {
-        if (b.char && e.pointerType !== 'mouse') return;
-        e.preventDefault();
-        if (b.char) loosen(b);
-        const p = local(e);
-        held = { b, dx: p.x - b.x, dy: p.y - b.y, id: e.pointerId };
-        b.mode = 'drag';
-        b.vx = 0; b.vy = 0;
-        b.el.classList.add('is-held');
-        b.el.setPointerCapture(e.pointerId);
-        wake();
-      });
-      b.el.addEventListener('pointermove', (e) => {
-        if (!held || held.b !== b || held.id !== e.pointerId) return;
-        const p = local(e);
-        const x = clamp(p.x - held.dx, 0, hero.clientWidth - b.w);
-        const y = Math.min(p.y - held.dy, floorY() - b.h);
-        b.vx = clamp((x - b.x) * 0.8, -30, 30);
-        b.vy = clamp((y - b.y) * 0.8, -30, 30);
-        b.x = x; b.y = y;
-        wake();
-      });
-      const drop = () => {
-        if (!held || held.b !== b) return;
-        held = null;
-        b.mode = 'free';
-        b.el.classList.remove('is-held');
-        wake();
-      };
-      b.el.addEventListener('pointerup', drop);
-      b.el.addEventListener('pointercancel', drop);
-    }
-
-    // Title letters only become bodies once touched, measured from their resting place.
-    const chars = $$('.hero-title .char').map((el) => ({ el, w: 0, h: 0, ox: 0, oy: 0, x: 0, y: 0, vx: 0, vy: 0, a: 0, mode: 'home', char: true }));
-    chars.forEach(grab);
-
-    function loosen(b) {
-      if (b.mode !== 'home') return;
-      b.el.style.animation = 'none';
-      b.el.style.transform = '';
-      hero.classList.add('is-loose');
-      const r = b.el.getBoundingClientRect();
-      const h = hero.getBoundingClientRect();
-      // The line box is taller than the glyph; trim it so letters rest on the floor.
-      const trim = r.height * 0.14;
-      b.w = r.width; b.h = r.height - trim * 2;
-      b.ox = b.x = r.left - h.left;
-      b.oy = b.y = r.top - h.top + trim;
-      b.mode = 'free';
-      if (!bodies.includes(b)) bodies.push(b);
-      setLoose(true);
-    }
-
-    function setLoose(v) {
-      loose = v;
-      if (!demolishBtn) return;
-      demolishBtn.setAttribute('aria-pressed', String(v));
-      demolishBtn.setAttribute('data-pt', v ? 'Reconstruir' : 'Derrubar tudo');
-      demolishBtn.setAttribute('data-en', v ? 'Rebuild' : 'Knock it down');
-      demolishBtn.textContent = demolishBtn.getAttribute('data-' + lang);
-    }
-
-    if (demolishBtn) {
-      demolishBtn.addEventListener('click', () => {
-        if (!loose) {
-          // Measure every letter before moving any of them.
-          chars.forEach(loosen);
-          chars.forEach((b) => { b.vx = (Math.random() - 0.5) * 14; b.vy = -Math.random() * 12; });
-          bodies.filter((b) => !b.char).forEach((b) => { b.vx = (Math.random() - 0.5) * 18; b.vy = -8 - Math.random() * 12; b.mode = 'free'; });
-        } else {
-          chars.forEach((b) => { if (b.mode !== 'home') b.mode = 'return'; });
-          setLoose(false);
-        }
-        wake();
-      });
-    }
-
-    function collide(a, b) {
-      const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
-      const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
-      if (ox <= 0 || oy <= 0) return;
-      const wa = a.mode === 'drag' ? 0 : b.mode === 'drag' ? 1 : 0.5;
-      const wb = 1 - wa;
-      if (ox < oy) {
-        const s = a.x < b.x ? -1 : 1;
-        a.x += s * ox * wa; b.x -= s * ox * wb;
-        const v = (a.vx + b.vx) / 2;
-        const d = (a.vx - b.vx) * 0.3;
-        a.vx = v - d; b.vx = v + d;
-      } else {
-        const s = a.y < b.y ? -1 : 1;
-        a.y += s * oy * wa; b.y -= s * oy * wb;
-        const v = (a.vy + b.vy) / 2;
-        a.vy = v * 0.5; b.vy = v * 0.5;
-        a.vx *= 0.96; b.vx *= 0.96;
-      }
-    }
-
-    let calm = 0;
-    tickers.add(() => {
-      if (scrollY > hero.offsetHeight || !bodies.length) return false;
-      const floor = floorY();
-      const width = hero.clientWidth;
-      const before = bodies.map((b) => [b.x, b.y]);
-      bodies.forEach((b) => {
-        if (b.mode === 'free') {
-          b.vy += 0.75; b.vx *= 0.995;
-          b.x += b.vx; b.y += b.vy;
-          b.a = lerp(b.a, clamp(b.vx * 2.2, -24, 24), 0.12);
-        } else if (b.mode === 'return') {
-          b.x = lerp(b.x, b.ox, 0.14); b.y = lerp(b.y, b.oy, 0.14); b.a = lerp(b.a, 0, 0.18);
-          if (Math.abs(b.x - b.ox) < 0.5 && Math.abs(b.y - b.oy) < 0.5) { b.x = b.ox; b.y = b.oy; b.a = 0; b.mode = 'home'; }
-        }
-      });
-      for (let pass = 0; pass < 4; pass++) {
-        const solid = bodies.filter((b) => b.mode === 'free' || b.mode === 'drag');
-        for (let i = 0; i < solid.length; i++) for (let j = i + 1; j < solid.length; j++) collide(solid[i], solid[j]);
-        solid.forEach((b) => {
-          if (b.mode !== 'free') return;
-          if (b.x < 0) { b.x = 0; b.vx = Math.abs(b.vx) * 0.55; }
-          if (b.x > width - b.w) { b.x = width - b.w; b.vx = -Math.abs(b.vx) * 0.55; }
-          if (b.y > floor - b.h) { b.y = floor - b.h; b.vy = b.vy > 2 ? -b.vy * 0.32 : 0; b.vx *= 0.9; }
-        });
-      }
-      let moved = 0;
-      bodies.forEach((b, i) => {
-        moved = Math.max(moved, Math.abs(b.x - before[i][0]), Math.abs(b.y - before[i][1]));
-        paint(b);
-      });
-      // Once every letter is home again, hand the title back to CSS.
-      if (hero.classList.contains('is-loose') && chars.every((b) => b.mode === 'home')) {
-        chars.forEach((b) => { b.el.style.transform = ''; const k = bodies.indexOf(b); if (k > -1) bodies.splice(k, 1); });
-        hero.classList.remove('is-loose');
-        setLoose(false);
-      }
-      calm = moved < 0.2 && !held ? calm + 1 : 0;
-      return calm < 30;
-    });
-
-    let width = innerWidth;
-    addEventListener('resize', () => {
-      if (innerWidth === width) return;
-      width = innerWidth;
-      held = null;
-      bodies.length = 0;
-      yard.textContent = '';
-      chars.forEach((b) => { b.mode = 'home'; b.a = 0; b.el.style.transform = ''; });
-      hero.classList.remove('is-loose');
-      setLoose(false);
-      addPieces();
-    });
-    addEventListener('scroll', () => { if (scrollY < hero.offsetHeight) wake(); }, { passive: true });
-    setTimeout(addPieces, 1500);
-  }
-
   /* ---------- magnetic buttons ---------- */
   if (finePointer && !reduced) {
     $$('.magnetic').forEach((el) => {
@@ -648,7 +454,7 @@
   const themeMeta = $('meta[name="theme-color"]');
 
   function applyPalette(name) {
-    if (!paletteOptions.some((o) => o.dataset.setPalette === name)) name = 'cobalto';
+    if (!paletteOptions.some((o) => o.dataset.setPalette === name)) name = 'amarelo';
     root.setAttribute('data-palette', name);
     paletteOptions.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.setPalette === name)));
     if (themeMeta) themeMeta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
@@ -677,7 +483,7 @@
       if (e.key === 'Escape' && !paletteMenu.hidden) { setPaletteMenu(false); paletteBtn.focus(); }
     });
     addEventListener('scroll', () => { if (!paletteMenu.hidden) setPaletteMenu(false); }, { passive: true });
-    applyPalette(root.getAttribute('data-palette') || 'cobalto');
+    applyPalette(root.getAttribute('data-palette') || 'amarelo');
   }
 
   /* ---------- init ---------- */
