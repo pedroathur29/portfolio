@@ -426,7 +426,10 @@ ul,ol{padding:0;list-style:none}
 .work.is-horizontal .work-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
 .work.is-horizontal .work-track{flex-direction:row;align-items:stretch;gap:28px;width:max-content;
   height:min(80vh,780px);margin-top:36px;padding-right:8vw;will-change:transform}
-.work.is-horizontal .work-intro{width:min(34vw,520px);padding:0 24px 0 0}
+/* the intro is as wide as the longest title word, so it never slides under a panel */
+.work.is-horizontal .work-intro{flex:none;padding:0 clamp(24px,3vw,56px) 0 0}
+.work.is-horizontal .work-intro .section-title{width:min-content;max-width:none;font-size:min(6vw,13vh,6.4rem)}
+.work.is-horizontal .work-intro .section-note{max-width:28ch}
 .work.is-horizontal .panel{width:min(76vw,1120px);flex:none}
 .work.is-horizontal .panel-name{font-size:min(7.6vw,14vh,8rem);white-space:nowrap}
 .work.is-horizontal .panel-body{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:minmax(0,1fr)}
