@@ -19,6 +19,15 @@
 <script>
   document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
   try { var p = localStorage.getItem('palette2'); if (p) document.documentElement.setAttribute('data-palette', p); } catch (e) {}
+  // A refresh always starts at the top; links shared with #section still open there.
+  try {
+    history.scrollRestoration = 'manual';
+    var nav = performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type === 'reload') {
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      scrollTo(0, 0);
+    }
+  } catch (e) {}
   setTimeout(function () { if (!window.__mainReady) document.documentElement.classList.add('reveal-all'); }, 2500);
 </script>
 <script src="assets/js/main.js" defer></script>
