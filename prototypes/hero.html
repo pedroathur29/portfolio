@@ -295,6 +295,57 @@
   @media (prefers-reduced-motion: reduce){
     .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
   }
+
+  /* ---------- projects ---------- */
+  .project-list{ list-style:none; margin:0; padding:0; border-bottom:1px solid var(--line); }
+
+  .project-row{
+    width:100%; display:flex; align-items:baseline; gap:clamp(12px,3vw,24px);
+    background:none; border:0; border-top:1px solid var(--line);
+    padding:clamp(16px,3vw,22px) 0; margin:0; cursor:pointer; text-align:left;
+    font:inherit; color:inherit;
+  }
+  .project-row:focus-visible{ outline:1px solid var(--accent); outline-offset:-2px; }
+  .project-index{ font-family:var(--font-mono); font-size:12px; color:var(--fg-dim); flex:none; }
+  .project-name{
+    font-family:var(--font-display); font-weight:700; font-optical-sizing:auto;
+    font-size:clamp(1.7rem,4.6vw,3rem); line-height:1; flex:1; min-width:0;
+    transition:color .3s ease;
+  }
+  .project:hover .project-name, .project:focus-within .project-name{ color:var(--tone, var(--accent)); }
+  .project-status{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--fg-dim); flex:none; white-space:nowrap;
+  }
+
+  .project-panel{ max-height:0; overflow:hidden; transition:max-height .5s cubic-bezier(.2,.8,.2,1); }
+  .project:hover .project-panel, .project:focus-within .project-panel, .project.is-open .project-panel{ max-height:280px; }
+  .project.is-open .project-name{ color:var(--tone, var(--accent)); }
+
+  .project-panel-inner{
+    display:flex; gap:clamp(16px,3vw,28px); align-items:flex-start;
+    padding:4px 0 clamp(24px,4vw,34px) 0;
+  }
+  .project-plate{
+    width:60px; height:60px; border-radius:14px; flex:none;
+    background:var(--tone, var(--accent)); color:var(--bg);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-weight:700; font-size:26px;
+  }
+  .project-panel p{
+    margin:0; font-family:var(--font-display); font-weight:300;
+    font-size:clamp(14px,1.6vw,16px); line-height:1.6; color:var(--fg-dim); max-width:52ch;
+  }
+  .project-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; padding:0; list-style:none; }
+  .project-tags li{
+    font-family:var(--font-mono); font-size:10px; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--fg-dim); border:1px solid var(--line); border-radius:999px; padding:5px 11px;
+  }
+
+  @media (max-width:560px){
+    .project-status{ display:none; }
+    .project-panel-inner{ flex-direction:column; }
+  }
 </style>
 
 <div class="stage" id="stage" lang="pt">
@@ -382,6 +433,98 @@
   </div>
 </section>
 
+<section id="projetos" class="section">
+  <span class="eyebrow">03 — <span data-pt="Projetos" data-en="Work">Projetos</span></span>
+  <ul class="project-list">
+
+    <li class="project reveal" style="--tone:#3FA66B">
+      <button class="project-row" aria-expanded="false" aria-controls="panel-estadio">
+        <span class="project-index">01</span>
+        <span class="project-name">Estádio</span>
+        <span class="project-status" data-pt="Em desenvolvimento" data-en="In progress">Em desenvolvimento</span>
+      </button>
+      <div class="project-panel" id="panel-estadio">
+        <div class="project-panel-inner">
+          <div class="project-plate" aria-hidden="true">E</div>
+          <div>
+            <p data-pt="Projeto interativo com um estádio em 3D navegável direto no navegador." data-en="An interactive project with a navigable 3D stadium, right in the browser.">
+              Projeto interativo com um estádio em 3D navegável direto no navegador.
+            </p>
+            <ul class="project-tags">
+              <li>Three.js</li>
+              <li>WebGL</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="project reveal" style="--d:1; --tone:#B5542A">
+      <button class="project-row" aria-expanded="false" aria-controls="panel-dgl">
+        <span class="project-index">02</span>
+        <span class="project-name">DGL Telhadista</span>
+        <span class="project-status" data-pt="No ar" data-en="Live">No ar</span>
+      </button>
+      <div class="project-panel" id="panel-dgl">
+        <div class="project-panel-inner">
+          <div class="project-plate" aria-hidden="true">D</div>
+          <div>
+            <p data-pt="Site institucional para uma empresa real de telhados — apresentação de serviços e contato." data-en="Institutional site for a real roofing company — services and contact.">
+              Site institucional para uma empresa real de telhados — apresentação de serviços e contato.
+            </p>
+            <ul class="project-tags">
+              <li data-pt="Site institucional" data-en="Business site">Site institucional</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="project reveal" style="--d:2; --tone:#C98BA0">
+      <button class="project-row" aria-expanded="false" aria-controls="panel-aurelle">
+        <span class="project-index">03</span>
+        <span class="project-name">AURELLE</span>
+        <span class="project-status" data-pt="Em planejamento" data-en="Planned">Em planejamento</span>
+      </button>
+      <div class="project-panel" id="panel-aurelle">
+        <div class="project-panel-inner">
+          <div class="project-plate" aria-hidden="true">A</div>
+          <div>
+            <p data-pt="Futura loja virtual — identidade visual e vitrine de produtos." data-en="A future online store — visual identity and product showcase.">
+              Futura loja virtual — identidade visual e vitrine de produtos.
+            </p>
+            <ul class="project-tags">
+              <li data-pt="E-commerce" data-en="E-commerce">E-commerce</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="project reveal" style="--d:3; --tone:#5B3A52">
+      <button class="project-row" aria-expanded="false" aria-controls="panel-verita">
+        <span class="project-index">04</span>
+        <span class="project-name">VÉRITÀ</span>
+        <span class="project-status" data-pt="Em planejamento" data-en="Planned">Em planejamento</span>
+      </button>
+      <div class="project-panel" id="panel-verita">
+        <div class="project-panel-inner">
+          <div class="project-plate" aria-hidden="true">V</div>
+          <div>
+            <p data-pt="Futuro site de restaurante — cardápio, atmosfera e reservas." data-en="A future restaurant site — menu, atmosphere and reservations.">
+              Futuro site de restaurante — cardápio, atmosfera e reservas.
+            </p>
+            <ul class="project-tags">
+              <li data-pt="Restaurante" data-en="Restaurant">Restaurante</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </li>
+
+  </ul>
+</section>
+
 <script>
 (function(){
   "use strict";
@@ -428,6 +571,16 @@
   } else {
     revealEls.forEach(function(el){ el.classList.add("in-view"); });
   }
+
+  /* project rows: click toggles open (needed on touch, where hover/focus-within don't apply) */
+  document.querySelectorAll(".project-row").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var li = btn.closest(".project");
+      var open = !li.classList.contains("is-open");
+      li.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
 
   /* accent swatch picker */
   var swatchButtons = document.querySelectorAll(".swatches button");
