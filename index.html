@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arthur Souza — Desenvolvedor front-end</title>
 <meta name="description" content="Arthur Souza, desenvolvedor front-end. Sites rápidos, acessíveis e com movimento — do layout à animação.">
-<meta name="theme-color" content="#0E0E0C">
+<meta name="theme-color" content="#1530C4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Arthur Souza — Desenvolvedor front-end">
 <meta property="og:description" content="Sites rápidos, acessíveis e com movimento — do layout à animação.">
 <meta property="og:url" content="https://pedroathur29.github.io/portfolio/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFD43B'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%230E0E0C'%3EAS%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF8A1F'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%230E0E0C'%3EAS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -48,11 +48,10 @@
       <div class="palette">
         <button type="button" class="palette-toggle" aria-expanded="false" aria-controls="palette-menu" aria-label="Cores do site" data-pt-label="Cores do site" data-en-label="Site colours"><span aria-hidden="true"></span></button>
         <div class="palette-menu" id="palette-menu" role="group" aria-label="Cores" data-pt-label="Cores" data-en-label="Colours" hidden>
-          <button type="button" data-set-palette="amarelo" aria-pressed="true"><span class="swatch" style="--s1:#0E0E0C;--s2:#FFD43B" aria-hidden="true"></span><span data-pt="Amarelo" data-en="Yellow">Amarelo</span></button>
-          <button type="button" data-set-palette="laranja" aria-pressed="false"><span class="swatch" style="--s1:#110D0A;--s2:#FF7A33" aria-hidden="true"></span><span data-pt="Laranja" data-en="Orange">Laranja</span></button>
-          <button type="button" data-set-palette="verde" aria-pressed="false"><span class="swatch" style="--s1:#0A100C;--s2:#55D98D" aria-hidden="true"></span><span data-pt="Verde" data-en="Green">Verde</span></button>
-          <button type="button" data-set-palette="azul" aria-pressed="false"><span class="swatch" style="--s1:#0A0E13;--s2:#5CB2FF" aria-hidden="true"></span><span data-pt="Azul" data-en="Blue">Azul</span></button>
-          <button type="button" data-set-palette="rosa" aria-pressed="false"><span class="swatch" style="--s1:#120C0F;--s2:#FF7DAE" aria-hidden="true"></span><span data-pt="Rosa" data-en="Pink">Rosa</span></button>
+          <button type="button" data-set-palette="cobalto" aria-pressed="true"><span class="swatch" style="--s1:#1530C4;--s2:#FF8A1F" aria-hidden="true"></span><span data-pt="Cobalto" data-en="Cobalt">Cobalto</span></button>
+          <button type="button" data-set-palette="obra" aria-pressed="false"><span class="swatch" style="--s1:#0E0E0C;--s2:#FFD43B" aria-hidden="true"></span><span data-pt="Obra" data-en="Worksite">Obra</span></button>
+          <button type="button" data-set-palette="pimenta" aria-pressed="false"><span class="swatch" style="--s1:#BC1A14;--s2:#FFB3CF" aria-hidden="true"></span><span data-pt="Pimenta" data-en="Chili">Pimenta</span></button>
+          <button type="button" data-set-palette="mata" aria-pressed="false"><span class="swatch" style="--s1:#0B3D2E;--s2:#FF86C8" aria-hidden="true"></span><span data-pt="Mata" data-en="Forest">Mata</span></button>
           <button type="button" data-set-palette="claro" aria-pressed="false"><span class="swatch" style="--s1:#F2F0E9;--s2:#2447E8" aria-hidden="true"></span><span data-pt="Claro" data-en="Light">Claro</span></button>
         </div>
       </div>
@@ -133,15 +132,17 @@
             <span class="roll"><span data-pt="Ver projetos" data-en="See the work">Ver projetos</span></span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
-          <a class="link-u" href="#contato"><span class="roll"><span data-pt="Entrar em contato" data-en="Get in touch">Entrar em contato</span></span></a>
+          <button type="button" class="link-u demolish" aria-pressed="false" data-pt="Derrubar tudo" data-en="Knock it down">Derrubar tudo</button>
         </div>
       </div>
     </div>
 
+    <div class="playground" aria-hidden="true"></div>
+
     <div class="hero-bar">
       <div class="container">
         <span>São Paulo <time id="clock">--:--:--</time></span>
-        <a class="scroll-cue" href="#sobre"><span data-pt="Role" data-en="Scroll">Role</span><span class="cue-line" aria-hidden="true"></span></a>
+        <a class="scroll-cue" href="#sobre"><span data-pt="Arraste os blocos · role" data-en="Drag the blocks · scroll">Arraste os blocos · role</span><span class="cue-line" aria-hidden="true"></span></a>
         <span class="coords" aria-hidden="true">X <span id="cx">0000</span> · Y <span id="cy">0000</span></span>
       </div>
     </div>
@@ -204,34 +205,23 @@
   </section>
 
   <!-- 03 — Projetos -->
-  <section class="section" id="projetos" aria-labelledby="work-title">
-    <div class="container">
-      <header class="section-head">
-        <div>
-          <span class="eyebrow" data-reveal>03 — <span data-pt="Projetos" data-en="Work">Projetos</span></span>
-          <h2 class="section-title" id="work-title" data-inview><span class="mask"><span data-pt="Trabalhos selecionados" data-en="Selected work">Trabalhos selecionados</span></span><span class="count">(04)</span></h2>
-        </div>
-        <p class="section-note" data-reveal style="--d:1" data-pt="Clique em um projeto para ver os detalhes" data-en="Click a project to see the details">Clique em um projeto para ver os detalhes</p>
-      </header>
+  <section class="work" id="projetos" aria-labelledby="work-title">
+    <div class="work-pin">
+      <div class="work-track">
+        <header class="work-intro">
+          <span class="eyebrow">03 — <span data-pt="Projetos" data-en="Work">Projetos</span></span>
+          <h2 class="section-title" id="work-title" data-pt="Trabalhos selecionados" data-en="Selected work">Trabalhos selecionados</h2>
+          <p class="section-note" data-pt="Continue rolando — quatro projetos" data-en="Keep scrolling — four projects">Continue rolando — quatro projetos</p>
+        </header>
 
-      <ul class="projects" role="list">
-
-        <li class="project" id="proj-estadio" data-id="estadio" data-reveal style="--tone:#3FA66B;--d:0">
-          <button class="project-row" type="button" aria-expanded="false" aria-controls="panel-estadio">
-            <span class="p-index">01</span>
-            <span class="p-name">Estádio</span>
-            <span class="p-meta">
-              <span class="p-type" data-pt="3D interativo" data-en="Interactive 3D">3D interativo</span>
-              <span class="status status--wip"><span data-pt="Em desenvolvimento" data-en="In progress">Em desenvolvimento</span></span>
-            </span>
-            <span class="p-icon" aria-hidden="true"></span>
-            <span class="p-letter" aria-hidden="true">E</span>
-          </button>
-          <div class="project-panel" id="panel-estadio">
-            <div class="panel-clip">
-              <div class="panel-inner">
-                <div class="cover">
-                  <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração: estádio visto de cima" data-pt-label="Ilustração: estádio visto de cima" data-en-label="Illustration: stadium seen from above">
+        <article class="panel" id="proj-estadio" data-id="estadio" style="--tone:#35C477" aria-labelledby="name-estadio">
+          <header class="panel-head">
+            <p class="panel-top"><span>01 / 04</span><span data-pt="3D interativo" data-en="Interactive 3D">3D interativo</span></p>
+            <h3 class="panel-name" id="name-estadio">Estádio</h3>
+          </header>
+          <div class="panel-body">
+            <div class="cover">
+              <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração: estádio visto de cima" data-pt-label="Ilustração: estádio visto de cima" data-en-label="Illustration: stadium seen from above">
                     <rect class="fill-soft" data-fade x="110" y="90" width="180" height="120"/>
                     <rect data-draw x="40" y="30" width="320" height="240" rx="118"/>
                     <rect data-draw x="72" y="60" width="256" height="180" rx="88"/>
@@ -243,36 +233,27 @@
                     <circle class="fill" data-fade cx="200" cy="150" r="3"/>
                     <text class="svg-label" x="20" y="288">01 — ESTÁDIO</text>
                   </svg>
-                </div>
-                <div class="panel-text">
-                  <p class="panel-desc" data-pt="Um estádio em 3D para explorar direto no navegador — girar, aproximar e navegar pela cena." data-en="A 3D stadium to explore right in the browser — orbit, zoom and move through the scene.">Um estádio em 3D para explorar direto no navegador — girar, aproximar e navegar pela cena.</p>
-                  <dl class="panel-meta">
+            </div>
+            <div class="panel-text">
+              <p class="panel-desc" data-pt="Um estádio em 3D para explorar direto no navegador — girar, aproximar e navegar pela cena." data-en="A 3D stadium to explore right in the browser — orbit, zoom and move through the scene.">Um estádio em 3D para explorar direto no navegador — girar, aproximar e navegar pela cena.</p>
+              <dl class="panel-meta">
                     <dt data-pt="Tipo" data-en="Type">Tipo</dt><dd data-pt="Experiência 3D" data-en="3D experience">Experiência 3D</dd>
                     <dt data-pt="Status" data-en="Status">Status</dt><dd><span class="status status--wip"><span data-pt="Em desenvolvimento" data-en="In progress">Em desenvolvimento</span></span></dd>
                     <dt data-pt="Tecnologia" data-en="Tech">Tecnologia</dt><dd>Three.js · WebGL</dd>
                   </dl>
-                </div>
-              </div>
             </div>
           </div>
-        </li>
+          <span class="p-letter" aria-hidden="true">E</span>
+        </article>
 
-        <li class="project" id="proj-dgl" data-id="dgl" data-reveal style="--tone:#C4572B;--d:1">
-          <button class="project-row" type="button" aria-expanded="false" aria-controls="panel-dgl">
-            <span class="p-index">02</span>
-            <span class="p-name">DGL Telhadista</span>
-            <span class="p-meta">
-              <span class="p-type" data-pt="Site institucional" data-en="Business website">Site institucional</span>
-              <span class="status status--live"><span data-pt="No ar" data-en="Live">No ar</span></span>
-            </span>
-            <span class="p-icon" aria-hidden="true"></span>
-            <span class="p-letter" aria-hidden="true">D</span>
-          </button>
-          <div class="project-panel" id="panel-dgl">
-            <div class="panel-clip">
-              <div class="panel-inner">
-                <div class="cover">
-                  <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração: telhado de uma casa" data-pt-label="Ilustração: telhado de uma casa" data-en-label="Illustration: the roof of a house">
+        <article class="panel" id="proj-dgl" data-id="dgl" style="--tone:#FF7448" aria-labelledby="name-dgl">
+          <header class="panel-head">
+            <p class="panel-top"><span>02 / 04</span><span data-pt="Site institucional" data-en="Business website">Site institucional</span></p>
+            <h3 class="panel-name" id="name-dgl">DGL Telhadista</h3>
+          </header>
+          <div class="panel-body">
+            <div class="cover">
+              <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração: telhado de uma casa" data-pt-label="Ilustração: telhado de uma casa" data-en-label="Illustration: the roof of a house">
                     <path data-draw d="M60 186 L200 66 L340 186"/>
                     <path data-draw d="M262 119 V86 H290 V143"/>
                     <path data-draw d="M170 110 q10 12 20 0 q10 12 20 0 q10 12 20 0"/>
@@ -285,35 +266,26 @@
                     <line data-draw x1="36" y1="250" x2="364" y2="250"/>
                     <text class="svg-label" x="20" y="288">02 — DGL TELHADISTA</text>
                   </svg>
-                </div>
-                <div class="panel-text">
-                  <p class="panel-desc" data-pt="Site de uma empresa real de telhados: apresenta os serviços com clareza e leva o visitante até o contato." data-en="Website for a real roofing company: presents the services clearly and leads visitors to get in touch.">Site de uma empresa real de telhados: apresenta os serviços com clareza e leva o visitante até o contato.</p>
-                  <dl class="panel-meta">
+            </div>
+            <div class="panel-text">
+              <p class="panel-desc" data-pt="Site de uma empresa real de telhados: apresenta os serviços com clareza e leva o visitante até o contato." data-en="Website for a real roofing company: presents the services clearly and leads visitors to get in touch.">Site de uma empresa real de telhados: apresenta os serviços com clareza e leva o visitante até o contato.</p>
+              <dl class="panel-meta">
                     <dt data-pt="Tipo" data-en="Type">Tipo</dt><dd data-pt="Site institucional" data-en="Business website">Site institucional</dd>
                     <dt data-pt="Status" data-en="Status">Status</dt><dd><span class="status status--live"><span data-pt="No ar" data-en="Live">No ar</span></span></dd>
                   </dl>
-                </div>
-              </div>
             </div>
           </div>
-        </li>
+          <span class="p-letter" aria-hidden="true">D</span>
+        </article>
 
-        <li class="project" id="proj-aurelle" data-id="aurelle" data-reveal style="--tone:#D69AAE;--d:2">
-          <button class="project-row" type="button" aria-expanded="false" aria-controls="panel-aurelle">
-            <span class="p-index">03</span>
-            <span class="p-name">AURELLE</span>
-            <span class="p-meta">
-              <span class="p-type" data-pt="Loja virtual" data-en="Online store">Loja virtual</span>
-              <span class="status"><span data-pt="Em planejamento" data-en="Planned">Em planejamento</span></span>
-            </span>
-            <span class="p-icon" aria-hidden="true"></span>
-            <span class="p-letter" aria-hidden="true">A</span>
-          </button>
-          <div class="project-panel" id="panel-aurelle">
-            <div class="panel-clip">
-              <div class="panel-inner">
-                <div class="cover">
-                  <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração: sacola de compras com monograma" data-pt-label="Ilustração: sacola de compras com monograma" data-en-label="Illustration: shopping bag with a monogram">
+        <article class="panel" id="proj-aurelle" data-id="aurelle" style="--tone:#FFB0C8" aria-labelledby="name-aurelle">
+          <header class="panel-head">
+            <p class="panel-top"><span>03 / 04</span><span data-pt="Loja virtual" data-en="Online store">Loja virtual</span></p>
+            <h3 class="panel-name" id="name-aurelle">AURELLE</h3>
+          </header>
+          <div class="panel-body">
+            <div class="cover">
+              <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração: sacola de compras com monograma" data-pt-label="Ilustração: sacola de compras com monograma" data-en-label="Illustration: shopping bag with a monogram">
                     <path data-draw d="M138 108 H262 L276 252 H124 Z"/>
                     <path data-draw d="M172 108 V96 a28 28 0 0 1 56 0 V108"/>
                     <text class="svg-mono" data-fade x="200" y="212" text-anchor="middle">A</text>
@@ -322,35 +294,26 @@
                     <line data-draw x1="60" y1="252" x2="340" y2="252"/>
                     <text class="svg-label" x="20" y="288">03 — AURELLE</text>
                   </svg>
-                </div>
-                <div class="panel-text">
-                  <p class="panel-desc" data-pt="Loja virtual em planejamento: identidade visual, vitrine de produtos e uma compra sem atrito." data-en="An online store in planning: visual identity, product showcase and a frictionless checkout.">Loja virtual em planejamento: identidade visual, vitrine de produtos e uma compra sem atrito.</p>
-                  <dl class="panel-meta">
+            </div>
+            <div class="panel-text">
+              <p class="panel-desc" data-pt="Loja virtual em planejamento: identidade visual, vitrine de produtos e uma compra sem atrito." data-en="An online store in planning: visual identity, product showcase and a frictionless checkout.">Loja virtual em planejamento: identidade visual, vitrine de produtos e uma compra sem atrito.</p>
+              <dl class="panel-meta">
                     <dt data-pt="Tipo" data-en="Type">Tipo</dt><dd>E-commerce</dd>
                     <dt data-pt="Status" data-en="Status">Status</dt><dd><span class="status"><span data-pt="Em planejamento" data-en="Planned">Em planejamento</span></span></dd>
                   </dl>
-                </div>
-              </div>
             </div>
           </div>
-        </li>
+          <span class="p-letter" aria-hidden="true">A</span>
+        </article>
 
-        <li class="project" id="proj-verita" data-id="verita" data-reveal style="--tone:#B07AA1;--d:3">
-          <button class="project-row" type="button" aria-expanded="false" aria-controls="panel-verita">
-            <span class="p-index">04</span>
-            <span class="p-name">VÉRITÀ</span>
-            <span class="p-meta">
-              <span class="p-type" data-pt="Restaurante" data-en="Restaurant">Restaurante</span>
-              <span class="status"><span data-pt="Em planejamento" data-en="Planned">Em planejamento</span></span>
-            </span>
-            <span class="p-icon" aria-hidden="true"></span>
-            <span class="p-letter" aria-hidden="true">V</span>
-          </button>
-          <div class="project-panel" id="panel-verita">
-            <div class="panel-clip">
-              <div class="panel-inner">
-                <div class="cover">
-                  <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração: prato com garfo e faca" data-pt-label="Ilustração: prato com garfo e faca" data-en-label="Illustration: plate with fork and knife">
+        <article class="panel" id="proj-verita" data-id="verita" style="--tone:#F4E3B8" aria-labelledby="name-verita">
+          <header class="panel-head">
+            <p class="panel-top"><span>04 / 04</span><span data-pt="Restaurante" data-en="Restaurant">Restaurante</span></p>
+            <h3 class="panel-name" id="name-verita">VÉRITÀ</h3>
+          </header>
+          <div class="panel-body">
+            <div class="cover">
+              <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração: prato com garfo e faca" data-pt-label="Ilustração: prato com garfo e faca" data-en-label="Illustration: plate with fork and knife">
                     <circle class="fill-soft" data-fade cx="200" cy="146" r="64"/>
                     <circle data-draw cx="200" cy="146" r="92"/>
                     <circle data-draw cx="200" cy="146" r="64"/>
@@ -358,20 +321,20 @@
                     <path data-draw d="M316 70 C334 96 334 130 324 150 H316 Z M320 150 V228"/>
                     <text class="svg-label" x="20" y="288">04 — VÉRITÀ</text>
                   </svg>
-                </div>
-                <div class="panel-text">
-                  <p class="panel-desc" data-pt="Site de restaurante em planejamento: cardápio, atmosfera da casa e reservas em poucos toques." data-en="A restaurant website in planning: menu, the room's atmosphere and reservations in a few taps.">Site de restaurante em planejamento: cardápio, atmosfera da casa e reservas em poucos toques.</p>
-                  <dl class="panel-meta">
+            </div>
+            <div class="panel-text">
+              <p class="panel-desc" data-pt="Site de restaurante em planejamento: cardápio, atmosfera da casa e reservas em poucos toques." data-en="A restaurant website in planning: menu, the room's atmosphere and reservations in a few taps.">Site de restaurante em planejamento: cardápio, atmosfera da casa e reservas em poucos toques.</p>
+              <dl class="panel-meta">
                     <dt data-pt="Tipo" data-en="Type">Tipo</dt><dd data-pt="Site de restaurante" data-en="Restaurant website">Site de restaurante</dd>
                     <dt data-pt="Status" data-en="Status">Status</dt><dd><span class="status"><span data-pt="Em planejamento" data-en="Planned">Em planejamento</span></span></dd>
                   </dl>
-                </div>
-              </div>
             </div>
           </div>
-        </li>
+          <span class="p-letter" aria-hidden="true">V</span>
+        </article>
 
-      </ul>
+      </div>
+      <div class="work-bar" aria-hidden="true"><span></span></div>
     </div>
   </section>
 
@@ -462,7 +425,6 @@
   </div>
 </footer>
 
-<div class="preview" aria-hidden="true"></div>
 <div class="cursor-dot" aria-hidden="true"></div>
 <div class="cursor-ring" aria-hidden="true"></div>
 </body>

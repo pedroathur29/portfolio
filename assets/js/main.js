@@ -12,7 +12,6 @@
 
   let lang = 'pt';
   let menuOpen = false;
-  let previewApi = null;
 
   /* One rAF loop shared by every smoothed effect; it sleeps once nothing moves. */
   const tickers = new Set();
@@ -81,13 +80,13 @@
   $$('.lang button').forEach((b) => b.addEventListener('click', () => {
     applyLang(b.dataset.lang);
     saveLang(lang);
+    layoutWork();
   }));
 
   /* ---------- header, progress bar and every scroll-linked effect ---------- */
   const header = $('.site-header');
   const bar = $('.progress span');
   const contact = $('.contact');
-  const letters = $$('.p-letter');
   let lastY = scrollY;
   let dir = 1;
   let scrollQueued = false;
@@ -101,13 +100,38 @@
     contact.style.setProperty('--cr', ((1 - e) * 36).toFixed(1) + 'px');
   }
 
-  function updateLetters() {
-    if (reduced) return;
-    const vh = innerHeight;
-    letters.forEach((l) => {
-      const r = l.parentElement.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) return;
-      l.style.setProperty('--ly', ((r.top + r.height / 2 - vh / 2) * -0.12).toFixed(1) + 'px');
+  /* ---------- projects: pinned horizontal scroll on large screens ---------- */
+  const work = $('.work');
+  const workTrack = $('.work-track');
+  const workBar = $('.work-bar span');
+  const panels = $$('.panel');
+  const wideMq = matchMedia('(min-width: 901px) and (min-height: 560px)');
+  let travel = 0;
+
+  function layoutWork() {
+    if (!work) return;
+    const on = wideMq.matches && !reduced;
+    work.classList.toggle('is-horizontal', on);
+    if (!on) {
+      travel = 0;
+      work.style.removeProperty('--work-h');
+      workTrack.style.transform = '';
+      return;
+    }
+    travel = Math.max(0, workTrack.scrollWidth - root.clientWidth);
+    work.style.setProperty('--work-h', travel + innerHeight + 'px');
+    updateWork();
+  }
+  function updateWork() {
+    if (!travel) return;
+    const r = work.getBoundingClientRect();
+    const p = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
+    workTrack.style.transform = `translate3d(${(-p * travel).toFixed(1)}px,0,0)`;
+    if (workBar) workBar.style.transform = `scaleX(${p.toFixed(4)})`;
+    panels.forEach((panel) => {
+      const b = panel.getBoundingClientRect();
+      if (b.right < 0 || b.left > innerWidth) return;
+      panel.style.setProperty('--lx', ((b.left + b.width / 2 - innerWidth / 2) * 0.18).toFixed(1) + 'px');
     });
   }
 
@@ -128,7 +152,7 @@
     if (dy !== 0) { dir = dy > 0 ? 1 : -1; marqueeKick(dy); }
     updateFill();
     updateContact();
-    updateLetters();
+    updateWork();
   }
   const onScroll = () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScrollFrame); } };
 
@@ -255,7 +279,7 @@
     revealTargets.forEach((el) => el.classList.add('is-in'));
   }
 
-  /* ---------- project covers: measure strokes so they can draw themselves in ---------- */
+  /* ---------- project covers: strokes draw themselves when a panel is seen ---------- */
   $$('.cover svg').forEach((svg) => {
     let i = 0;
     $$('[data-draw]', svg).forEach((el) => {
@@ -265,85 +289,218 @@
     });
     svg.classList.add('draw-ready');
   });
-
-  /* ---------- project accordion ---------- */
-  const projects = $$('.project');
-  function setProject(p, open) {
-    const btn = $('.project-row', p);
-    const panel = $('.project-panel', p);
-    p.classList.toggle('is-open', open);
-    btn.setAttribute('aria-expanded', String(open));
-    if ('inert' in panel) panel.inert = !open;
-    if (open && previewApi) previewApi.hide();
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('is-seen'); seen.unobserve(en.target); }
+      });
+    }, { threshold: 0.35 });
+    panels.forEach((p) => seen.observe(p));
+  } else {
+    panels.forEach((p) => p.classList.add('is-seen'));
   }
-  projects.forEach((p) => {
-    const btn = $('.project-row', p);
-    const panel = $('.project-panel', p);
-    if ('inert' in panel) panel.inert = true;
-    btn.addEventListener('click', () => setProject(p, !p.classList.contains('is-open')));
-    // The colour flood grows from whichever edge the pointer came in through.
-    const setOrigin = (e) => {
-      const r = btn.getBoundingClientRect();
-      btn.style.setProperty('--origin', e.clientY < r.top + r.height / 2 ? '0%' : '100%');
-    };
-    btn.addEventListener('pointerenter', setOrigin);
-    btn.addEventListener('pointerleave', setOrigin);
-  });
-  $$('[data-open]').forEach((a) => a.addEventListener('click', () => {
-    const p = $(`.project[data-id="${a.dataset.open}"]`);
-    if (p && !p.classList.contains('is-open')) setTimeout(() => setProject(p, true), reduced ? 0 : 650);
+
+  $$('[data-open]').forEach((a) => a.addEventListener('click', (e) => {
+    const panel = $(`.panel[data-id="${a.dataset.open}"]`);
+    if (!panel || !travel) return;
+    e.preventDefault();
+    const x = clamp(panel.offsetLeft - (root.clientWidth - panel.offsetWidth) / 2, 0, travel);
+    const top = work.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + (x / travel) * (work.offsetHeight - innerHeight), behavior: 'smooth' });
   }));
 
-  /* ---------- cursor-following project preview ---------- */
-  const preview = $('.preview');
-  const list = $('.projects');
-  if (preview && list && finePointer && !reduced) {
-    const items = projects.map((p) => {
-      const item = document.createElement('div');
-      item.className = 'preview-item';
-      item.style.setProperty('--tone', p.style.getPropertyValue('--tone'));
-      const cover = $('.cover', p).cloneNode(true);
-      const svg = $('svg', cover);
-      if (svg) { svg.removeAttribute('role'); svg.setAttribute('aria-hidden', 'true'); }
-      item.appendChild(cover);
-      preview.appendChild(item);
-      return item;
-    });
-    let x = 0; let y = 0; let tx = 0; let ty = 0; let ox = 28;
-    let visible = false;
-    const hide = () => { visible = false; preview.classList.remove('is-visible'); };
-    const show = (idx) => {
-      if (projects[idx].classList.contains('is-open')) { hide(); return; }
-      items.forEach((it, j) => {
-        it.classList.toggle('is-active', j === idx);
-        it.classList.toggle('is-above', j < idx);
+  /* ---------- hero playground: tiny physics for blocks and title letters ---------- */
+  const yard = $('.playground');
+  const demolishBtn = $('.demolish');
+  if (hero && yard && !reduced) {
+    const heroBar = $('.hero-bar');
+    const bodies = [];
+    let held = null;
+    let loose = false;
+    const floorY = () => hero.clientHeight - (heroBar ? heroBar.offsetHeight : 0);
+    const local = (e) => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+
+    function paint(b) {
+      b.el.style.transform = `translate3d(${(b.x - b.ox).toFixed(1)}px, ${(b.y - b.oy).toFixed(1)}px, 0) rotate(${b.a.toFixed(2)}deg)`;
+    }
+
+    function addPieces() {
+      const small = innerWidth < 640;
+      const set = small
+        ? [['HTML', ''], ['CSS', 'piece-alt'], ['JS', 'piece-line'], ['', 'piece-ball']]
+        : [['HTML', ''], ['CSS', 'piece-alt'], ['JavaScript', 'piece-line'], ['React', ''], ['3D', 'piece-alt'],
+          ['Motion', 'piece-line'], ['', 'piece-ball'], ['</>', ''], ['', 'piece-ball piece-alt']];
+      set.forEach(([label, cls], i) => {
+        const el = document.createElement('div');
+        el.className = 'piece ' + cls;
+        el.textContent = label;
+        yard.appendChild(el);
+        const w = el.offsetWidth;
+        const h = el.offsetHeight;
+        const slot = (hero.clientWidth - w) / set.length;
+        const b = { el, w, h, ox: 0, oy: 0, x: slot * i + Math.random() * slot, y: -h - i * 90, vx: (Math.random() - 0.5) * 3, vy: 0, a: 0, mode: 'free', char: false };
+        bodies.push(b);
+        paint(b);
+        grab(b);
       });
-      if (!visible) { visible = true; x = tx; y = ty; preview.classList.add('is-visible'); }
       wake();
-    };
-    previewApi = { hide };
-    projects.forEach((p, idx) => {
-      const row = $('.project-row', p);
-      row.addEventListener('pointerenter', () => show(idx));
-      row.addEventListener('pointerleave', (e) => {
-        const next = e.relatedTarget;
-        if (!next || !next.closest || !next.closest('.project-row')) hide();
+    }
+
+    function grab(b) {
+      b.el.addEventListener('pointerdown', (e) => {
+        if (b.char && e.pointerType !== 'mouse') return;
+        e.preventDefault();
+        if (b.char) loosen(b);
+        const p = local(e);
+        held = { b, dx: p.x - b.x, dy: p.y - b.y, id: e.pointerId };
+        b.mode = 'drag';
+        b.vx = 0; b.vy = 0;
+        b.el.classList.add('is-held');
+        b.el.setPointerCapture(e.pointerId);
+        wake();
       });
-    });
-    addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; if (visible) wake(); }, { passive: true });
-    addEventListener('scroll', () => { if (visible) hide(); }, { passive: true });
+      b.el.addEventListener('pointermove', (e) => {
+        if (!held || held.b !== b || held.id !== e.pointerId) return;
+        const p = local(e);
+        const x = clamp(p.x - held.dx, 0, hero.clientWidth - b.w);
+        const y = Math.min(p.y - held.dy, floorY() - b.h);
+        b.vx = clamp((x - b.x) * 0.8, -30, 30);
+        b.vy = clamp((y - b.y) * 0.8, -30, 30);
+        b.x = x; b.y = y;
+        wake();
+      });
+      const drop = () => {
+        if (!held || held.b !== b) return;
+        held = null;
+        b.mode = 'free';
+        b.el.classList.remove('is-held');
+        wake();
+      };
+      b.el.addEventListener('pointerup', drop);
+      b.el.addEventListener('pointercancel', drop);
+    }
+
+    // Title letters only become bodies once touched, measured from their resting place.
+    const chars = $$('.hero-title .char').map((el) => ({ el, w: 0, h: 0, ox: 0, oy: 0, x: 0, y: 0, vx: 0, vy: 0, a: 0, mode: 'home', char: true }));
+    chars.forEach(grab);
+
+    function loosen(b) {
+      if (b.mode !== 'home') return;
+      b.el.style.animation = 'none';
+      b.el.style.transform = '';
+      hero.classList.add('is-loose');
+      const r = b.el.getBoundingClientRect();
+      const h = hero.getBoundingClientRect();
+      // The line box is taller than the glyph; trim it so letters rest on the floor.
+      const trim = r.height * 0.14;
+      b.w = r.width; b.h = r.height - trim * 2;
+      b.ox = b.x = r.left - h.left;
+      b.oy = b.y = r.top - h.top + trim;
+      b.mode = 'free';
+      if (!bodies.includes(b)) bodies.push(b);
+      setLoose(true);
+    }
+
+    function setLoose(v) {
+      loose = v;
+      if (!demolishBtn) return;
+      demolishBtn.setAttribute('aria-pressed', String(v));
+      demolishBtn.setAttribute('data-pt', v ? 'Reconstruir' : 'Derrubar tudo');
+      demolishBtn.setAttribute('data-en', v ? 'Rebuild' : 'Knock it down');
+      demolishBtn.textContent = demolishBtn.getAttribute('data-' + lang);
+    }
+
+    if (demolishBtn) {
+      demolishBtn.addEventListener('click', () => {
+        if (!loose) {
+          // Measure every letter before moving any of them.
+          chars.forEach(loosen);
+          chars.forEach((b) => { b.vx = (Math.random() - 0.5) * 14; b.vy = -Math.random() * 12; });
+          bodies.filter((b) => !b.char).forEach((b) => { b.vx = (Math.random() - 0.5) * 18; b.vy = -8 - Math.random() * 12; b.mode = 'free'; });
+        } else {
+          chars.forEach((b) => { if (b.mode !== 'home') b.mode = 'return'; });
+          setLoose(false);
+        }
+        wake();
+      });
+    }
+
+    function collide(a, b) {
+      const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+      const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+      if (ox <= 0 || oy <= 0) return;
+      const wa = a.mode === 'drag' ? 0 : b.mode === 'drag' ? 1 : 0.5;
+      const wb = 1 - wa;
+      if (ox < oy) {
+        const s = a.x < b.x ? -1 : 1;
+        a.x += s * ox * wa; b.x -= s * ox * wb;
+        const v = (a.vx + b.vx) / 2;
+        const d = (a.vx - b.vx) * 0.3;
+        a.vx = v - d; b.vx = v + d;
+      } else {
+        const s = a.y < b.y ? -1 : 1;
+        a.y += s * oy * wa; b.y -= s * oy * wb;
+        const v = (a.vy + b.vy) / 2;
+        a.vy = v * 0.5; b.vy = v * 0.5;
+        a.vx *= 0.96; b.vx *= 0.96;
+      }
+    }
+
+    let calm = 0;
     tickers.add(() => {
-      if (!visible) return false;
-      const w = preview.offsetWidth;
-      const h = preview.offsetHeight;
-      const prevX = x;
-      x = lerp(x, tx, 0.16);
-      y = lerp(y, ty, 0.16);
-      ox = lerp(ox, tx > innerWidth - w - 80 ? -(w + 28) : 28, 0.12);
-      const rot = clamp((x - prevX) * 0.45, -8, 8);
-      preview.style.transform = `translate3d(${(x + ox).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
-      return Math.abs(x - tx) > 0.1 || Math.abs(y - ty) > 0.1;
+      if (scrollY > hero.offsetHeight || !bodies.length) return false;
+      const floor = floorY();
+      const width = hero.clientWidth;
+      const before = bodies.map((b) => [b.x, b.y]);
+      bodies.forEach((b) => {
+        if (b.mode === 'free') {
+          b.vy += 0.75; b.vx *= 0.995;
+          b.x += b.vx; b.y += b.vy;
+          b.a = lerp(b.a, clamp(b.vx * 2.2, -24, 24), 0.12);
+        } else if (b.mode === 'return') {
+          b.x = lerp(b.x, b.ox, 0.14); b.y = lerp(b.y, b.oy, 0.14); b.a = lerp(b.a, 0, 0.18);
+          if (Math.abs(b.x - b.ox) < 0.5 && Math.abs(b.y - b.oy) < 0.5) { b.x = b.ox; b.y = b.oy; b.a = 0; b.mode = 'home'; }
+        }
+      });
+      for (let pass = 0; pass < 4; pass++) {
+        const solid = bodies.filter((b) => b.mode === 'free' || b.mode === 'drag');
+        for (let i = 0; i < solid.length; i++) for (let j = i + 1; j < solid.length; j++) collide(solid[i], solid[j]);
+        solid.forEach((b) => {
+          if (b.mode !== 'free') return;
+          if (b.x < 0) { b.x = 0; b.vx = Math.abs(b.vx) * 0.55; }
+          if (b.x > width - b.w) { b.x = width - b.w; b.vx = -Math.abs(b.vx) * 0.55; }
+          if (b.y > floor - b.h) { b.y = floor - b.h; b.vy = b.vy > 2 ? -b.vy * 0.32 : 0; b.vx *= 0.9; }
+        });
+      }
+      let moved = 0;
+      bodies.forEach((b, i) => {
+        moved = Math.max(moved, Math.abs(b.x - before[i][0]), Math.abs(b.y - before[i][1]));
+        paint(b);
+      });
+      // Once every letter is home again, hand the title back to CSS.
+      if (hero.classList.contains('is-loose') && chars.every((b) => b.mode === 'home')) {
+        chars.forEach((b) => { b.el.style.transform = ''; const k = bodies.indexOf(b); if (k > -1) bodies.splice(k, 1); });
+        hero.classList.remove('is-loose');
+        setLoose(false);
+      }
+      calm = moved < 0.2 && !held ? calm + 1 : 0;
+      return calm < 30;
     });
+
+    let width = innerWidth;
+    addEventListener('resize', () => {
+      if (innerWidth === width) return;
+      width = innerWidth;
+      held = null;
+      bodies.length = 0;
+      yard.textContent = '';
+      chars.forEach((b) => { b.mode = 'home'; b.a = 0; b.el.style.transform = ''; });
+      hero.classList.remove('is-loose');
+      setLoose(false);
+      addPieces();
+    });
+    addEventListener('scroll', () => { if (scrollY < hero.offsetHeight) wake(); }, { passive: true });
+    setTimeout(addPieces, 1500);
   }
 
   /* ---------- magnetic buttons ---------- */
@@ -409,7 +566,7 @@
       mx = e.clientX; my = e.clientY;
       if (!on) return;
       const t = e.target;
-      const light = !!(t.closest && t.closest('.contact, .marquee'));
+      const light = !!(t.closest && t.closest('.contact, .marquee, .panel'));
       ring.classList.toggle('is-active', !!(t.closest && t.closest('a, button, [data-scramble]')));
       ring.classList.toggle('on-light', light);
       dot.classList.toggle('on-light', light);
@@ -491,7 +648,7 @@
   const themeMeta = $('meta[name="theme-color"]');
 
   function applyPalette(name) {
-    if (!paletteOptions.some((o) => o.dataset.setPalette === name)) name = 'amarelo';
+    if (!paletteOptions.some((o) => o.dataset.setPalette === name)) name = 'cobalto';
     root.setAttribute('data-palette', name);
     paletteOptions.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.setPalette === name)));
     if (themeMeta) themeMeta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
@@ -520,14 +677,18 @@
       if (e.key === 'Escape' && !paletteMenu.hidden) { setPaletteMenu(false); paletteBtn.focus(); }
     });
     addEventListener('scroll', () => { if (!paletteMenu.hidden) setPaletteMenu(false); }, { passive: true });
-    applyPalette(root.getAttribute('data-palette') || 'amarelo');
+    applyPalette(root.getAttribute('data-palette') || 'cobalto');
   }
 
   /* ---------- init ---------- */
   const saved = readLang();
   const browserPt = (navigator.language || 'pt').toLowerCase().startsWith('pt');
   applyLang(saved || (browserPt ? 'pt' : 'en'));
+  layoutWork();
   onScrollFrame();
+  wideMq.addEventListener('change', layoutWork);
+  addEventListener('resize', layoutWork, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutWork);
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll, { passive: true });
 })();
