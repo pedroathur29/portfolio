@@ -57,6 +57,30 @@
     words.forEach((w, i) => w.classList.toggle('is-lit', i < lit));
   }
 
+  /* ---------- both languages reserve the same space, so switching moves nothing ---------- */
+  function lockLangSizes() {
+    const items = $$('[data-pt]').filter((el) => !el.closest('.marquee, .mobile-menu, .palette-menu'));
+    // Inline labels reserve width on their box; blocks reserve height.
+    const boxes = items.map((el) => {
+      const roll = el.parentElement.classList.contains('roll') ? el.parentElement : null;
+      const box = roll || el;
+      const inline = !!roll || getComputedStyle(el).display === 'inline';
+      return { el, box, inline, w: 0, h: 0 };
+    });
+    boxes.forEach((b) => { b.box.style.minWidth = ''; b.box.style.minHeight = ''; if (b.inline) b.box.style.display = 'inline-block'; });
+    ['pt', 'en'].forEach((l) => {
+      boxes.forEach((b) => { const v = b.el.getAttribute('data-' + l); if (v != null) b.el.textContent = v.replace(/\*/g, ''); });
+      boxes.forEach((b) => { b.w = Math.max(b.w, b.box.offsetWidth); b.h = Math.max(b.h, b.box.offsetHeight); });
+    });
+    boxes.forEach((b) => {
+      const v = b.el.getAttribute('data-' + lang);
+      if (v != null && !b.el.hasAttribute('data-fill')) b.el.textContent = v;
+      if (b.inline) b.box.style.minWidth = b.w ? b.w + 'px' : '';
+      else b.box.style.minHeight = b.h ? b.h + 'px' : '';
+    });
+    buildStatement();
+  }
+
   /* ---------- i18n ---------- */
   const TITLES = {
     pt: 'Arthur Souza — Desenvolvedor front-end',
@@ -575,12 +599,19 @@
   onScrollFrame();
   wideMq.addEventListener('change', layoutWork);
   addEventListener('resize', layoutWork, { passive: true });
+  let lockedWidth = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === lockedWidth) return;
+    lockedWidth = innerWidth;
+    lockLangSizes();
+    layoutWork();
+  }, { passive: true });
   // Re-apply an incoming anchor once fonts and images have settled the layout.
   const fontsDone = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   const loaded = new Promise((done) => {
     if (document.readyState === 'complete') done(); else addEventListener('load', done, { once: true });
   });
-  Promise.all([fontsDone, loaded]).then(() => { layoutWork(); requestAnimationFrame(goToHash); });
+  Promise.all([fontsDone, loaded]).then(() => { lockLangSizes(); layoutWork(); requestAnimationFrame(goToHash); });
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll, { passive: true });
 })();
