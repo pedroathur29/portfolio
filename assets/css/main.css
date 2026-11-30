@@ -215,11 +215,8 @@ ul,ol{padding:0;list-style:none}
 .status--live::before{background:#3FA66B;animation:pulse 1.8s ease-in-out infinite}
 
 /* ---------- hero ---------- */
-.hero{position:relative;height:260vh;height:260svh}
-.hero-pin{
-  position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;isolation:isolate;
-  display:flex;flex-direction:column;
-}
+.hero{position:relative}
+.hero-pin{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;isolation:isolate;display:flex;flex-direction:column}
 .hero-grid{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .hero-grid .container{height:100%}
 .grid-cols{height:100%;display:grid;grid-template-columns:repeat(12,1fr);border-right:1px solid var(--line)}
@@ -281,33 +278,16 @@ ul,ol{padding:0;list-style:none}
   position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,var(--bg) 16%,color-mix(in srgb,var(--bg) 72%,transparent) 44%,transparent 72%);
 }
-.is-covered .mural-col,html.motion-paused .mural-col{animation-play-state:paused!important}
+html.motion-paused .mural-col{animation-play-state:paused!important}
 @media (hover:none),(pointer:coarse){ .mural-color{animation:drift 14s ease-in-out infinite alternate} }
 
-.hero-dive{
-  position:absolute;inset:0;z-index:3;opacity:0;overflow:hidden;pointer-events:none;
-  transform-origin:0 0;transform:translate3d(62%,36%,0) scale(.22);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);
-}
-.hero-dive img{width:100%;height:100%;object-fit:cover}
-.hero-caption{
-  position:absolute;inset:auto 0 0;z-index:4;opacity:0;visibility:hidden;color:#F5F7FC;
-  padding-block:120px clamp(32px,6vh,64px);
-  background:linear-gradient(transparent,rgba(6,9,18,.82) 45%,rgba(6,9,18,.94));
-}
-.hero-caption-name{font-size:clamp(3rem,8vw,6.5rem);font-weight:800;line-height:.95;letter-spacing:-.035em}
-.hero-caption-text{max-width:46ch;margin-top:14px;font-size:clamp(16px,1.6vw,20px);line-height:1.5}
-.hero-caption-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:24px}
-
 @media (max-width:900px){
-  .hero{height:220vh;height:220svh}
   .mural-grid{left:-45%;right:-45%}
   .hero-scrim{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 55%,transparent),color-mix(in srgb,var(--bg) 88%,transparent) 55%,var(--bg))}
   .mural-dim{opacity:.28}
 }
 @media (prefers-reduced-motion:reduce){
-  .hero{height:auto}
-  .hero-pin{position:relative;height:auto;min-height:100svh}
-  .mural-color,.hero-dive,.hero-caption{display:none}
+  .mural-color{display:none}
   .mural-col{animation:none!important}
 }
 
