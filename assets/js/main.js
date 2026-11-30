@@ -108,6 +108,7 @@
   $$('.lang button').forEach((b) => b.addEventListener('click', () => {
     applyLang(b.dataset.lang);
     saveLang(lang);
+    renderStack();
     layoutWork();
   }));
 
@@ -119,13 +120,26 @@
   let dir = 1;
   let scrollQueued = false;
 
+  const easeOut = (p) => 1 - Math.pow(1 - p, 3);
+  // how far a block has opened as it comes up from the bottom of the screen
+  const entering = (r) => clamp((innerHeight - r.top) / (innerHeight * 0.75), 0, 1);
+
   function updateContact() {
     if (!contact || reduced) return;
-    const r = contact.getBoundingClientRect();
-    const p = clamp((innerHeight - r.top) / (innerHeight * 0.75), 0, 1);
-    const e = 1 - Math.pow(1 - p, 3);
+    const e = easeOut(entering(contact.getBoundingClientRect()));
     contact.style.setProperty('--cs', (0.9 + 0.1 * e).toFixed(4));
     contact.style.setProperty('--cr', ((1 - e) * 36).toFixed(1) + 'px');
+  }
+
+  // The projects surface opens to full width on the way in and folds back on the way out.
+  const workSurface = $('.work-bg');
+  function updateSurface() {
+    if (!workSurface || reduced) return;
+    const r = workSurface.parentElement.getBoundingClientRect();
+    const leaving = clamp((r.bottom - innerHeight * 0.25) / (innerHeight * 0.75), 0, 1);
+    const e = easeOut(Math.min(entering(r), leaving));
+    workSurface.style.transform = `scaleX(${(0.88 + 0.12 * e).toFixed(4)})`;
+    workSurface.style.borderRadius = ((1 - e) * 44).toFixed(1) + 'px';
   }
 
   /* ---------- projects: pinned horizontal scroll on large screens ---------- */
@@ -230,6 +244,7 @@
     if (dy !== 0) { dir = dy > 0 ? 1 : -1; marqueeKick(dy); }
     updateFill();
     updateContact();
+    updateSurface();
     updateWork();
   }
   const onScroll = () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScrollFrame); } };
@@ -481,9 +496,110 @@
     applyPalette(root.getAttribute('data-palette') || 'noite');
   }
 
+  /* ---------- differentials: small demos that play once in view, and again on request ---------- */
+  const demos = $$('.demo');
+  const play = (demo) => {
+    demo.classList.remove('is-waiting', 'is-playing');
+    void demo.offsetWidth; // restart the CSS animations
+    demo.classList.add('is-playing');
+  };
+  const setDevice = (demo, device) => {
+    demo.classList.toggle('is-phone', device === 'phone');
+    $$('[data-device]', demo).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.device === device)));
+  };
+  demos.forEach((demo) => {
+    const replay = $('[data-replay]', demo);
+    if (replay) replay.addEventListener('click', () => play(demo));
+    $$('[data-device]', demo).forEach((b) => b.addEventListener('click', () => {
+      demo.dataset.touched = '1';
+      setDevice(demo, b.dataset.device);
+    }));
+  });
+  if ('IntersectionObserver' in window && !reduced) {
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const demo = en.target;
+        seen.unobserve(demo);
+        if (demo.dataset.demo !== 'adapt') play(demo);
+        else setTimeout(() => { if (!demo.dataset.touched) setDevice(demo, 'phone'); }, 1400);
+      });
+    }, { threshold: 0.6 });
+    demos.forEach((demo) => {
+      if (demo.dataset.demo !== 'adapt') demo.classList.add('is-waiting');
+      seen.observe(demo);
+    });
+  }
+
+  /* ---------- skills: which projects use each one, in both directions ---------- */
+  const stack = $('#habilidades');
+  const chips = $$('.stack-chip');
+  const skillItems = $$('.skill-list li[data-used]');
+  const readout = $('.stack-readout');
+  let pinnedPick = null;
+  let hoverPick = null;
+
+  skillItems.forEach((li) => {
+    const marks = document.createElement('span');
+    marks.className = 'marks';
+    marks.setAttribute('aria-hidden', 'true');
+    li.dataset.used.split(' ').forEach((id) => {
+      const chip = chips.find((x) => x.dataset.project === id);
+      if (!chip) return;
+      const mark = document.createElement('i');
+      mark.style.background = chip.style.getPropertyValue('--tone');
+      marks.appendChild(mark);
+    });
+    $('button', li).appendChild(marks);
+  });
+
+  function renderStack() {
+    if (!stack || !readout) return;
+    const pick = hoverPick || pinnedPick;
+    const isChip = !!pick && pick.classList.contains('stack-chip');
+    stack.classList.toggle('is-picking', !!pick);
+    skillItems.forEach((li) => {
+      const on = !!pick && (isChip ? li.dataset.used.split(' ').includes(pick.dataset.project) : li.contains(pick));
+      li.classList.toggle('is-on', on);
+      $('button', li).setAttribute('aria-pressed', String(!!pinnedPick && li.contains(pinnedPick)));
+    });
+    const ids = pick && !isChip ? pick.parentElement.dataset.used.split(' ') : [];
+    chips.forEach((chip) => {
+      chip.classList.toggle('is-on', !!pick && (chip === pick || ids.includes(chip.dataset.project)));
+      chip.setAttribute('aria-pressed', String(chip === pinnedPick));
+    });
+    let text = lang === 'pt'
+      ? 'Escolha um projeto ou uma tecnologia para ver a ligação.'
+      : 'Pick a project or a technology to see how they connect.';
+    if (isChip) {
+      const name = pick.textContent.trim();
+      text = lang === 'pt' ? `Em destaque: o que foi usado em ${name}.` : `Highlighted: what went into ${name}.`;
+    } else if (pick) {
+      const names = chips.filter((x) => ids.includes(x.dataset.project)).map((x) => x.textContent.trim());
+      const skill = $('span', pick).textContent;
+      text = `${skill}: ${names.join(', ')}.`;
+    }
+    readout.textContent = text;
+  }
+
+  chips.concat(skillItems.map((li) => $('button', li))).forEach((el) => {
+    el.addEventListener('click', () => {
+      pinnedPick = pinnedPick === el ? null : el;
+      hoverPick = null;
+      renderStack();
+    });
+    if (finePointer) {
+      el.addEventListener('pointerenter', () => { hoverPick = el; renderStack(); });
+      el.addEventListener('pointerleave', () => { hoverPick = null; renderStack(); });
+    }
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) { hoverPick = el; renderStack(); } });
+    el.addEventListener('blur', () => { if (hoverPick === el) { hoverPick = null; renderStack(); } });
+  });
+
   /* ---------- init ---------- */
   const saved = readLang();
   applyLang(saved || 'pt');
+  renderStack();
   layoutWork();
   onScrollFrame();
   wideMq.addEventListener('change', layoutWork);
@@ -493,6 +609,7 @@
     if (innerWidth === lockedWidth) return;
     lockedWidth = innerWidth;
     lockLangSizes();
+    renderStack();
     layoutWork();
   }, { passive: true });
   // Re-apply an incoming anchor once fonts and images have settled the layout.
@@ -500,7 +617,7 @@
   const loaded = new Promise((done) => {
     if (document.readyState === 'complete') done(); else addEventListener('load', done, { once: true });
   });
-  Promise.all([fontsDone, loaded]).then(() => { lockLangSizes(); layoutWork(); requestAnimationFrame(goToHash); });
+  Promise.all([fontsDone, loaded]).then(() => { lockLangSizes(); renderStack(); layoutWork(); requestAnimationFrame(goToHash); });
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll, { passive: true });
 })();

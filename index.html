@@ -196,7 +196,7 @@
   <!-- 02 — Sobre -->
   <section class="section" id="sobre" aria-labelledby="about-title">
     <div class="container">
-      <header class="section-head">
+      <header class="section-head" data-inview>
         <div>
           <span class="eyebrow" data-reveal>02 — <span data-pt="Diferenciais" data-en="Why">Diferenciais</span></span>
           <h2 class="sr-only" id="about-title" data-pt="Diferenciais" data-en="Why it works">Diferenciais</h2>
@@ -211,15 +211,34 @@
       <div class="about-grid">
         <p class="about-bio" data-reveal data-pt="Do primeiro esboço à última animação, cada escolha pensa em quem visita: abrir sem espera, funcionar em qualquer tela e deixar claro o próximo passo." data-en="From first sketch to final animation, every choice is about the visitor: no waiting, works on any screen and makes the next step obvious.">Do primeiro esboço à última animação, cada escolha pensa em quem visita: abrir sem espera, funcionar em qualquer tela e deixar claro o próximo passo.</p>
         <ul class="principles" role="list">
-          <li class="principle" data-reveal style="--d:1">
+          <li class="principle principle--load">
+            <div class="demo" data-demo="load">
+              <div class="demo-stage" aria-hidden="true">
+                <figure class="race race--heavy"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-page"><b class="m-nav"></b><b class="m-pic"></b><b class="m-title"></b><b class="m-text"></b><b class="m-btn"></b></div></div><figcaption data-pt="Pesado" data-en="Heavy">Pesado</figcaption></figure>
+                <figure class="race race--light"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-page"><b class="m-nav"></b><b class="m-pic"></b><b class="m-title"></b><b class="m-text"></b><b class="m-btn"></b></div></div><figcaption data-pt="Leve" data-en="Light">Leve</figcaption></figure>
+              </div>
+              <div class="demo-controls"><button type="button" class="demo-btn" data-replay><span data-pt="Comparar de novo" data-en="Compare again">Comparar de novo</span></button></div>
+            </div>
             <h3 data-pt="Abre sem enrolar" data-en="Loads without the wait">Abre sem enrolar</h3>
             <p data-pt="Quem espera, desiste. Imagens leves e só o código necessário." data-en="People who wait, leave. Light images and only the code that is needed.">Quem espera, desiste. Imagens leves e só o código necessário.</p>
           </li>
-          <li class="principle" data-reveal style="--d:2">
+          <li class="principle principle--adapt">
+            <div class="demo" data-demo="adapt">
+              <div class="demo-stage" aria-hidden="true">
+                <div class="adapt"><div class="adapt-screen"><div class="adapt-page"><b class="a-nav"></b><b class="a-pic"></b><span class="a-copy"><b></b><b></b><b class="a-btn"></b></span><span class="a-cards"><b></b><b></b><b></b></span></div></div></div>
+              </div>
+              <div class="demo-controls"><button type="button" class="demo-btn" data-device="desk" aria-pressed="true"><span data-pt="Computador" data-en="Desktop">Computador</span></button><button type="button" class="demo-btn" data-device="phone" aria-pressed="false"><span data-pt="Celular" data-en="Phone">Celular</span></button></div>
+            </div>
             <h3 data-pt="Funciona para todo mundo" data-en="Works for everyone">Funciona para todo mundo</h3>
             <p data-pt="Celular, computador ou teclado: texto fácil de ler e menos movimento para quem prefere." data-en="Phone, desktop or keyboard: readable text, and less motion for those who prefer it.">Celular, computador ou teclado: texto fácil de ler e menos movimento para quem prefere.</p>
           </li>
-          <li class="principle" data-reveal style="--d:3">
+          <li class="principle principle--guide">
+            <div class="demo" data-demo="guide">
+              <div class="demo-stage" aria-hidden="true">
+                <div class="mini guide"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-page"><b class="g-1"></b><b class="g-2"></b><b class="g-3"></b><span class="g-btn" data-pt="Chamar no WhatsApp" data-en="Message on WhatsApp">Chamar no WhatsApp</span></div></div>
+              </div>
+              <div class="demo-controls"><button type="button" class="demo-btn" data-replay><span data-pt="Ver de novo" data-en="Watch again">Ver de novo</span></button></div>
+            </div>
             <h3 data-pt="Fica na memória" data-en="Sticks in memory">Fica na memória</h3>
             <p data-pt="Movimento na medida, que guia o olhar sem esconder o que importa." data-en="Just enough motion to guide the eye without hiding what matters.">Movimento na medida, que guia o olhar sem esconder o que importa.</p>
           </li>
@@ -230,6 +249,7 @@
 
   <!-- 03 — Projetos -->
   <section class="work" id="projetos" aria-labelledby="work-title">
+    <div class="work-bg" aria-hidden="true"></div>
     <div class="work-pin">
       <div class="work-track">
         <header class="work-intro">
@@ -343,7 +363,7 @@
   <!-- 04 — Habilidades -->
   <section class="section" id="habilidades" aria-labelledby="skills-title">
     <div class="container">
-      <header class="section-head">
+      <header class="section-head" data-inview>
         <div>
           <span class="eyebrow" data-reveal>04 — <span data-pt="Habilidades" data-en="Skills">Habilidades</span></span>
           <h2 class="section-title" id="skills-title" data-inview><span class="mask"><span data-pt="O que sustenta cada site" data-en="What holds each site up">O que sustenta cada site</span></span></h2>
@@ -351,40 +371,50 @@
         <p class="section-note" data-reveal style="--d:1" data-pt="Tecnologia escolhida pelo que o projeto pede" data-en="Technology chosen by what the project needs">Tecnologia escolhida pelo que o projeto pede</p>
       </header>
 
+      <div class="stack-bar">
+        <ul class="stack-chips" role="list">
+          <li><button type="button" class="stack-chip" data-project="estadio" aria-pressed="false" style="--tone:#35C477"><span data-pt="Estádio" data-en="Estádio">Estádio</span></button></li>
+          <li><button type="button" class="stack-chip" data-project="dgl" aria-pressed="false" style="--tone:#FF7448"><span data-pt="DGL Telhadista" data-en="DGL Telhadista">DGL Telhadista</span></button></li>
+          <li><button type="button" class="stack-chip" data-project="ella" aria-pressed="false" style="--tone:#D9B8F0"><span data-pt="Ella's &amp; Co." data-en="Ella's &amp; Co.">Ella's &amp; Co.</span></button></li>
+          <li><button type="button" class="stack-chip" data-project="site" aria-pressed="false" style="--tone:var(--accent)"><span data-pt="Este site" data-en="This site">Este site</span></button></li>
+        </ul>
+        <p class="stack-readout" aria-live="polite"></p>
+      </div>
+
       <div class="skills-grid">
         <div class="skill-group" data-reveal style="--d:0">
           <h3 class="skill-cat"><span class="cat-key">A</span><span data-pt="Linguagens" data-en="Languages">Linguagens</span></h3>
           <ul class="skill-list" role="list">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
+            <li data-used="estadio dgl ella site"><button type="button"><span>HTML</span></button></li>
+            <li data-used="estadio dgl ella site"><button type="button"><span>CSS</span></button></li>
+            <li data-used="estadio dgl ella site"><button type="button"><span>JavaScript</span></button></li>
             <li>TypeScript</li>
           </ul>
         </div>
         <div class="skill-group" data-reveal style="--d:1">
           <h3 class="skill-cat"><span class="cat-key">B</span><span data-pt="Frameworks e bibliotecas" data-en="Frameworks &amp; libraries">Frameworks e bibliotecas</span></h3>
           <ul class="skill-list" role="list">
-            <li>React</li>
+            <li data-used="estadio"><button type="button"><span>React</span></button></li>
             <li>Next.js</li>
             <li>Tailwind CSS</li>
-            <li>Three.js</li>
+            <li data-used="estadio dgl"><button type="button"><span>Three.js</span></button></li>
           </ul>
         </div>
         <div class="skill-group" data-reveal style="--d:2">
           <h3 class="skill-cat"><span class="cat-key">C</span><span data-pt="Ferramentas" data-en="Tools">Ferramentas</span></h3>
           <ul class="skill-list" role="list">
-            <li>Git</li>
-            <li>GitHub</li>
-            <li>Vite</li>
+            <li data-used="estadio dgl ella site"><button type="button"><span>Git</span></button></li>
+            <li data-used="estadio dgl ella site"><button type="button"><span>GitHub</span></button></li>
+            <li data-used="estadio"><button type="button"><span>Vite</span></button></li>
           </ul>
         </div>
         <div class="skill-group" data-reveal style="--d:3">
           <h3 class="skill-cat"><span class="cat-key">D</span><span data-pt="Práticas" data-en="Practices">Práticas</span></h3>
           <ul class="skill-list" role="list">
-            <li data-pt="Acessibilidade" data-en="Accessibility">Acessibilidade</li>
-            <li data-pt="Performance web" data-en="Web performance">Performance web</li>
-            <li data-pt="Design responsivo" data-en="Responsive design">Design responsivo</li>
-            <li data-pt="SEO técnico" data-en="Technical SEO">SEO técnico</li>
+            <li data-used="estadio dgl ella site"><button type="button"><span data-pt="Acessibilidade" data-en="Accessibility">Acessibilidade</span></button></li>
+            <li data-used="estadio dgl ella site"><button type="button"><span data-pt="Performance web" data-en="Web performance">Performance web</span></button></li>
+            <li data-used="estadio dgl ella site"><button type="button"><span data-pt="Design responsivo" data-en="Responsive design">Design responsivo</span></button></li>
+            <li data-used="dgl ella site"><button type="button"><span data-pt="SEO técnico" data-en="Technical SEO">SEO técnico</span></button></li>
           </ul>
         </div>
       </div>
