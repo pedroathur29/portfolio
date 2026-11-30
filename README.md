@@ -10,6 +10,7 @@ Site pessoal de página única, bilíngue (PT/EN), com HTML, CSS e JavaScript �
 index.html            página única: Início, Sobre, Projetos, Habilidades, Contato
 assets/css/main.css   tokens de design, layout e animações
 assets/js/main.js     interações (scroll, cursor, idioma, projetos)
+assets/fonts/         Bricolage Grotesque e JetBrains Mono (SIL Open Font License)
 ```
 
 ## Onde editar
