@@ -365,7 +365,7 @@ html.motion-paused :is(.marquee-track,.status--live)::before,html.motion-paused 
 .race figcaption{font-size:13px;font-weight:600;text-align:center;color:var(--fg-dim)}
 .race--light figcaption{color:var(--accent)}
 .m-nav{height:6px;width:55%}
-.m-pic{height:70px}
+.m-pic{height:66px}
 .m-title{height:12px;width:80%}
 .m-text{height:7px;width:62%}
 .m-btn{height:18px;width:48%;border-radius:999px!important}
