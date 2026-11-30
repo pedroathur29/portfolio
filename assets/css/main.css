@@ -195,21 +195,12 @@ ul,ol{padding:0;list-style:none}
 .btn svg{width:16px;height:16px;flex:none;transition:transform .5s var(--ease-expo)}
 .btn:hover svg{transform:translateX(4px)}
 
-/* label that rolls up to a copy of itself on hover */
-.roll{display:inline-block;height:1.4em;line-height:1.4em;overflow:hidden;vertical-align:middle}
-.roll>span{display:block;text-shadow:0 1.4em currentColor;transition:transform .55s var(--ease-expo)}
-.btn:hover .roll>span,.link-u:hover .roll>span{transform:translateY(-1.4em)}
-
-.link-u{
-  position:relative;display:inline-flex;align-items:center;gap:8px;padding-block:6px;
-  font-family:var(--font-display);font-size:17px;font-weight:600;letter-spacing:-.005em;text-decoration:none;
-}
-.link-u::after{
-  content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;
-  transform-origin:0 50%;
-}
-.link-u:hover::after{animation:underline-swap .8s var(--ease-expo)}
-
+.btn-primary:hover,.btn-ink:hover,.btn-visit:hover{filter:brightness(1.1)}
+.btn{transition:filter .2s ease}
+.link-u{transition:color .2s ease}
+.link-u:hover{color:var(--accent)}
+.contact .link-u:hover{color:var(--ink);opacity:.7}
+.roll{text-align:center}
 .status{display:inline-flex;align-items:center;gap:8px}
 .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--fg-dim);flex:none}
 .status--live::before{background:#3FA66B;animation:pulse 1.8s ease-in-out infinite}
@@ -397,10 +388,12 @@ html.motion-paused :is(.marquee-track,.status--live)::before,html.motion-paused 
 .work.is-horizontal .work-intro{flex:none;padding:0 clamp(24px,3vw,56px) 0 0}
 .work.is-horizontal .work-intro .section-title{width:min-content;max-width:none;font-size:min(6vw,13vh,6.4rem)}
 .work.is-horizontal .work-intro .section-note{max-width:28ch}
-.work.is-horizontal .panel{width:min(76vw,1120px);flex:none}
+.work.is-horizontal .panel{width:min(82vw,1220px);flex:none}
+.work.is-horizontal .panel.panel-soon{width:min(40vw,520px)}
 .work.is-horizontal .panel-name{font-size:min(7.6vw,14vh,8rem);white-space:nowrap}
-.work.is-horizontal .panel-body{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:minmax(0,1fr)}
+.work.is-horizontal .panel-body{grid-template-columns:minmax(0,8fr) minmax(0,4fr);grid-template-rows:minmax(0,1fr)}
 .work.is-horizontal .panel .cover{height:100%;aspect-ratio:auto}
+.work.is-horizontal .panel-desc{font-size:clamp(17px,1.6vw,23px)}
 .work-bar{display:none}
 .work.is-horizontal .work-bar{display:block;position:absolute;left:var(--gutter-l);right:var(--gutter-r);bottom:3vh;height:3px;background:var(--line)}
 .work-bar span{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
@@ -409,24 +402,20 @@ html.motion-paused :is(.marquee-track,.status--live)::before,html.motion-paused 
 .panel .btn-visit:focus-visible{outline:2px solid var(--tone-ink);outline-offset:3px}
 .work.is-horizontal .panel-text{gap:16px}
 
-/* ---------- covers (inline SVG drawings) ---------- */
-.cover{
-  aspect-ratio:4/3;max-width:100%;overflow:hidden;min-height:0;
-  background:#10100E;border-radius:12px;color:var(--tone);
-}
-.cover svg{width:100%;height:100%}
-.cover svg :is(rect,circle,path,line){fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cover .fill-soft{fill:currentColor;fill-opacity:.16;stroke:none}
-.cover .fill{fill:currentColor;stroke:none}
-.cover .svg-label{fill:#B9B6AC;stroke:none;font-family:var(--font-mono);font-size:15px;letter-spacing:.1em}
-.cover .svg-mono{fill:#F4F2EA;stroke:none;font-family:var(--font-display);font-weight:800;font-size:76px}
-.draw-ready [data-draw]{
-  stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
-  transition:stroke-dashoffset 1.6s var(--ease-expo);transition-delay:calc(var(--i,0) * 70ms);
-}
-.draw-ready [data-fade]{opacity:0;transition:opacity .8s ease .5s}
-.panel.is-seen .draw-ready [data-draw]{stroke-dashoffset:0}
-.panel.is-seen .draw-ready [data-fade]{opacity:1}
+/* ---------- covers (real screenshots) ---------- */
+.cover{display:block;aspect-ratio:8/5;max-width:100%;overflow:hidden;min-height:0;background:#10100E;border-radius:12px}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s var(--ease-expo)}
+.cover:hover img{transform:scale(1.04)}
+
+/* planned work sits together in one smaller panel */
+.panel-soon{display:flex;flex-direction:column;gap:20px;background:var(--bg-2);color:var(--fg);border:1px solid var(--line)}
+.soon-title{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.soon-list{display:grid;gap:14px;flex:1;grid-auto-rows:1fr}
+.soon-card{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:20px;border-radius:14px;background:var(--tone);color:var(--tone-ink)}
+.soon-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.soon-card h4{margin:0;font-size:clamp(1.8rem,3.2vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.soon-card p:last-child{max-width:34ch;font-size:15px;line-height:1.45}
+.soon-card .status::before{background:var(--tone-ink)}
 
 /* ---------- skills ---------- */
 .skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(16px,2.4vw,32px)}
@@ -513,12 +502,6 @@ body.cursor-on,body.cursor-on *{cursor:none}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}}
 @keyframes marquee{to{transform:translateX(-50%)}}
 @keyframes pulse{50%{opacity:.35}}
-@keyframes underline-swap{
-  0%{transform:scaleX(1);transform-origin:100% 50%}
-  45%{transform:scaleX(0);transform-origin:100% 50%}
-  46%{transform:scaleX(0);transform-origin:0 50%}
-  100%{transform:scaleX(1);transform-origin:0 50%}
-}
 
 /* ---------- palettes (default "noite" lives in :root) ---------- */
 html[data-palette]:not([data-palette="noite"]){
@@ -577,7 +560,6 @@ html[data-palette="claro"]:root{
 html[data-palette]:not([data-palette="noite"]) .spotlight{display:none}
 @media (hover:none),(pointer:coarse){ .spotlight{mix-blend-mode:normal} }
 
-.roll{text-align:center}
 .panel-top span:last-child{text-align:right}
 
 /* ---------- touch targets ---------- */
@@ -607,7 +589,6 @@ html[data-palette]:not([data-palette="noite"]) .spotlight{display:none}
   .no-js .site-header .container{flex-wrap:wrap;padding-block:12px;gap:8px}
   .no-js .site-nav ul{flex-wrap:wrap;gap:14px}
 }
-.skill-list li.is-scrambling{white-space:nowrap;overflow:hidden}
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){

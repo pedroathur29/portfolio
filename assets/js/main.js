@@ -12,7 +12,6 @@
 
   let lang = 'pt';
   let menuOpen = false;
-  const scrambleStops = new Set();
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => location.reload());
 
   /* One rAF loop shared by every smoothed effect; it sleeps once nothing moves. */
@@ -95,13 +94,13 @@
     lang = l === 'en' ? 'en' : 'pt';
     root.lang = lang === 'pt' ? 'pt-BR' : 'en';
     document.title = TITLES[lang];
-    scrambleStops.forEach((stop) => stop());
     $$('[data-pt]').forEach((el) => {
       if (el.hasAttribute('data-fill')) return;
       const v = el.getAttribute('data-' + lang);
       if (v != null) el.textContent = v;
     });
     $$('[data-pt-label]').forEach((el) => el.setAttribute('aria-label', el.getAttribute('data-' + lang + '-label')));
+    $$('[data-pt-alt]').forEach((el) => { el.alt = el.getAttribute('data-' + lang + '-alt'); });
     $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     buildStatement();
   }
@@ -307,27 +306,6 @@
     revealTargets.forEach((el) => el.classList.add('is-in'));
   }
 
-  /* ---------- project covers: strokes draw themselves when a panel is seen ---------- */
-  $$('.cover svg').forEach((svg) => {
-    let i = 0;
-    $$('[data-draw]', svg).forEach((el) => {
-      if (typeof el.getTotalLength !== 'function') return;
-      el.style.setProperty('--len', Math.ceil(el.getTotalLength()) + 1 + 'px');
-      el.style.setProperty('--i', i++);
-    });
-    svg.classList.add('draw-ready');
-  });
-  if ('IntersectionObserver' in window) {
-    const seen = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add('is-seen'); seen.unobserve(en.target); }
-      });
-    }, { threshold: 0.35 });
-    panels.forEach((p) => seen.observe(p));
-  } else {
-    panels.forEach((p) => p.classList.add('is-seen'));
-  }
-
   // Keyboard focus on or inside a panel scrolls the page to that panel.
   panels.forEach((panel) => panel.addEventListener('focusin', (e) => {
     if (travel && e.target.matches(':focus-visible')) goToPanel(panel, 'auto');
@@ -347,59 +325,6 @@
     motionBtn.addEventListener('click', () => {
       const paused = root.classList.toggle('motion-paused');
       motionBtn.setAttribute('aria-pressed', String(paused));
-    });
-  }
-
-  /* ---------- magnetic buttons ---------- */
-  if (finePointer && !reduced) {
-    $$('.magnetic').forEach((el) => {
-      let x = 0; let y = 0; let tx = 0; let ty = 0;
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        tx = (e.clientX - (r.left + r.width / 2)) * 0.35;
-        ty = (e.clientY - (r.top + r.height / 2)) * 0.35;
-        wake();
-      });
-      el.addEventListener('pointerleave', () => { tx = 0; ty = 0; wake(); });
-      tickers.add(() => {
-        x = lerp(x, tx, 0.18);
-        y = lerp(y, ty, 0.18);
-        el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
-        return Math.abs(x - tx) > 0.05 || Math.abs(y - ty) > 0.05;
-      });
-    });
-  }
-
-  /* ---------- skills: text decodes on hover ---------- */
-  if (finePointer && !reduced) {
-    const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/{}#';
-    $$('[data-scramble]').forEach((el) => {
-      el.dataset.text = el.textContent;
-      let raf = 0;
-      const stop = () => {
-        cancelAnimationFrame(raf);
-        el.classList.remove('is-scrambling');
-        scrambleStops.delete(stop);
-      };
-      el.addEventListener('pointerenter', () => {
-        stop();
-        const text = el.getAttribute('data-' + lang) || el.dataset.text;
-        el.classList.add('is-scrambling');
-        scrambleStops.add(stop);
-        let f = 0;
-        const total = text.length * 2 + 8;
-        const run = () => {
-          f++;
-          let out = '';
-          for (let i = 0; i < text.length; i++) {
-            const ch = text[i];
-            out += ch === ' ' || f > i * 2 + 6 ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
-          }
-          el.textContent = out;
-          if (f < total) raf = requestAnimationFrame(run); else { el.textContent = text; stop(); }
-        };
-        run();
-      });
     });
   }
 
@@ -423,7 +348,7 @@
       mx = e.clientX; my = e.clientY;
       if (!on) return;
       const t = e.target;
-      ring.classList.toggle('is-active', !!(t.closest && t.closest('a, button, [data-scramble]')));
+      ring.classList.toggle('is-active', !!(t.closest && t.closest('a, button')));
       wake();
     }, { passive: true });
     tickers.add(() => {
