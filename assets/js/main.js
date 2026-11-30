@@ -518,8 +518,11 @@
       root.style.setProperty('--vy', r.top + r.height / 2 + 'px');
       setPaletteMenu(false);
       paletteBtn.focus({ preventScroll: true });
-      if (document.startViewTransition && !reduced) document.startViewTransition(() => applyPalette(name));
-      else applyPalette(name);
+      if (document.startViewTransition && !reduced) {
+        // Picking again mid-transition rejects the previous one; that is expected.
+        const t = document.startViewTransition(() => applyPalette(name));
+        [t.ready, t.finished].forEach((p) => p.catch(() => {}));
+      } else applyPalette(name);
       try { localStorage.setItem('palette2', name); } catch (e) { /* storage blocked */ }
     }));
     document.addEventListener('pointerdown', (e) => {
