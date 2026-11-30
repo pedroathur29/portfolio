@@ -405,6 +405,7 @@ html.motion-paused :is(.marquee-track,.status--live)::before,html.motion-paused 
 /* ---------- covers (real screenshots) ---------- */
 .cover{display:block;aspect-ratio:8/5;max-width:100%;overflow:hidden;min-height:0;background:#10100E;border-radius:12px}
 .cover img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s var(--ease-expo)}
+#proj-estadio .cover img,#proj-dgl .cover img{object-position:center 60%}
 .cover:hover img{transform:scale(1.04)}
 
 /* planned work sits together in one smaller panel */
