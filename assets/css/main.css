@@ -215,10 +215,10 @@ ul,ol{padding:0;list-style:none}
 .status--live::before{background:#3FA66B;animation:pulse 1.8s ease-in-out infinite}
 
 /* ---------- hero ---------- */
-.hero{
-  position:relative;isolation:isolate;overflow:hidden;
-  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
-  padding-top:calc(env(safe-area-inset-top,0px) + var(--header-h) + clamp(56px,10vh,104px));
+.hero{position:relative;height:260vh;height:260svh}
+.hero-pin{
+  position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;isolation:isolate;
+  display:flex;flex-direction:column;
 }
 .hero-grid{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .hero-grid .container{height:100%}
@@ -242,8 +242,8 @@ ul,ol{padding:0;list-style:none}
 [data-depth]{transform:translate3d(calc(var(--mx,0) * var(--depth,0) * 1px),calc(var(--my,0) * var(--depth,0) * 1px),0)}
 
 .hero-inner{
-  flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);
-  gap:clamp(32px,5vw,88px);align-items:center;padding-bottom:clamp(56px,9vh,104px);
+  position:relative;z-index:2;flex:1;display:flex;align-items:center;
+  padding-top:calc(env(safe-area-inset-top,0px) + var(--header-h));
 }
 .hero-main{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
 .hero-kicker{
@@ -265,30 +265,50 @@ ul,ol{padding:0;list-style:none}
 }
 .hero-ctas{display:flex;flex-wrap:wrap;margin-top:clamp(24px,4vh,40px);animation:rise .9s var(--ease-expo) both 1.05s}
 
-/* real screens of the live projects */
-.hero-shots{position:relative;justify-self:end;width:min(100%,calc((100svh - 150px) * 1.06));aspect-ratio:1/.96}
-.shot{
-  text-decoration:none;
-  position:absolute;display:block;width:70%;overflow:hidden;border-radius:12px;background:#10141f;
-  border:1px solid var(--line-2);box-shadow:0 30px 60px -28px rgba(0,0,0,.75);
-  animation:shot-in 1.2s var(--ease-expo) both;
-  transition:rotate .5s var(--ease-expo),scale .5s var(--ease-expo),box-shadow .4s ease;
+/* two identical walls: a faded one, and a full-colour one seen through the pointer */
+.mural{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.mural-grid{
+  position:absolute;left:26%;right:-14%;top:-30%;bottom:-30%;rotate:-9deg;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-content:start;
 }
-.shot img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
-.shot-bar{display:flex;align-items:center;gap:5px;height:26px;padding:0 10px}
-.shot-bar i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}
-.shot-bar b{margin-left:8px;font-family:var(--font-mono);font-size:11px;font-weight:500;color:#c7cede}
-.shot-estadio{top:0;left:4%;rotate:-4deg;animation-delay:.5s}
-.shot-dgl{top:25%;right:0;rotate:3.5deg;animation-delay:.65s}
-.shot-ella{bottom:0;left:0;rotate:-2deg;animation-delay:.8s}
-.shot:hover,.shot:focus-visible{rotate:0deg;scale:1.04;z-index:2;box-shadow:0 40px 70px -24px rgba(0,0,0,.85)}
+.mural-col{display:flex;flex-direction:column;animation:mural 46s linear infinite;will-change:transform}
+.mural-col img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:12px;margin-bottom:18px;background:var(--bg-2)}
+.mural-col:nth-child(even){animation-direction:reverse;animation-duration:58s}
+.mural-col:nth-child(3){animation-duration:38s}
+.mural-dim{opacity:.2}
+.mural-color{clip-path:circle(clamp(130px,15vw,230px) at var(--px,72%) var(--py,42%))}
+.hero-scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--bg) 16%,color-mix(in srgb,var(--bg) 72%,transparent) 44%,transparent 72%);
+}
+.is-covered .mural-col,html.motion-paused .mural-col{animation-play-state:paused!important}
+@media (hover:none),(pointer:coarse){ .mural-color{animation:drift 14s ease-in-out infinite alternate} }
+
+.hero-dive{
+  position:absolute;inset:0;z-index:3;opacity:0;overflow:hidden;pointer-events:none;
+  transform-origin:0 0;transform:translate3d(62%,36%,0) scale(.22);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);
+}
+.hero-dive img{width:100%;height:100%;object-fit:cover}
+.hero-caption{
+  position:absolute;inset:auto 0 0;z-index:4;opacity:0;visibility:hidden;color:#F5F7FC;
+  padding-block:120px clamp(32px,6vh,64px);
+  background:linear-gradient(transparent,rgba(6,9,18,.82) 45%,rgba(6,9,18,.94));
+}
+.hero-caption-name{font-size:clamp(3rem,8vw,6.5rem);font-weight:800;line-height:.95;letter-spacing:-.035em}
+.hero-caption-text{max-width:46ch;margin-top:14px;font-size:clamp(16px,1.6vw,20px);line-height:1.5}
+.hero-caption-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:24px}
 
 @media (max-width:900px){
-  .hero{min-height:0}
-  .hero-inner{grid-template-columns:minmax(0,1fr);padding-bottom:56px}
-  .hero-shots{justify-self:stretch;width:100%;aspect-ratio:auto}
-  .shot{display:none}
-  .shot-dgl{display:block;position:relative;top:0;width:100%;rotate:0deg}
+  .hero{height:220vh;height:220svh}
+  .mural-grid{left:-45%;right:-45%}
+  .hero-scrim{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 55%,transparent),color-mix(in srgb,var(--bg) 88%,transparent) 55%,var(--bg))}
+  .mural-dim{opacity:.28}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero{height:auto}
+  .hero-pin{position:relative;height:auto;min-height:100svh}
+  .mural-color,.hero-dive,.hero-caption{display:none}
+  .mural-col{animation:none!important}
 }
 
 /* ---------- marquee ---------- */
@@ -507,7 +527,8 @@ body.cursor-on,body.cursor-on *{cursor:none}
 @keyframes grow-y{from{transform:scaleY(0)}}
 @keyframes fade-in{from{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
-@keyframes shot-in{from{opacity:0;translate:0 48px}}
+@keyframes mural{to{transform:translate3d(0,-50%,0)}}
+@keyframes drift{0%{clip-path:circle(120px at 80% 14%)}50%{clip-path:circle(150px at 22% 24%)}100%{clip-path:circle(130px at 72% 38%)}}
 @keyframes char-up{from{transform:translateY(108%)}}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}}
 @keyframes marquee{to{transform:translateX(-50%)}}

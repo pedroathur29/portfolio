@@ -196,6 +196,48 @@
     else target.scrollIntoView({ behavior: 'auto' });
   }
 
+  /* ---------- opening: a living wall of screens, then a dive into one project ---------- */
+  const pinEl = $('.hero-pin');
+  const dive = $('.hero-dive');
+  const caption = $('.hero-caption');
+  const heroText = $('.hero-inner');
+  function updateHero() {
+    if (!pinEl || !dive || reduced) return;
+    const w = pinEl.offsetWidth;
+    const h = pinEl.offsetHeight;
+    const section = pinEl.parentElement;
+    const p = clamp(-section.getBoundingClientRect().top / Math.max(1, section.offsetHeight - h), 0, 1);
+    const t = clamp((p - 0.08) / 0.62, 0, 1);
+    const k = t * t * (3 - 2 * t);
+    const textAlpha = 1 - clamp((p - 0.04) / 0.28, 0, 1);
+    heroText.style.opacity = textAlpha.toFixed(3);
+    heroText.style.visibility = textAlpha < 0.03 ? 'hidden' : '';
+    const scale = lerp(0.22, 1, k);
+    dive.style.opacity = clamp((p - 0.04) / 0.12, 0, 1).toFixed(3);
+    dive.style.transform = `translate3d(${((1 - k) * w * 0.62).toFixed(1)}px, ${((1 - k) * h * 0.36).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+    dive.style.borderRadius = ((1 - k) * 40).toFixed(1) + 'px';
+    const capAlpha = clamp((p - 0.66) / 0.18, 0, 1);
+    caption.style.opacity = capAlpha.toFixed(3);
+    caption.style.visibility = capAlpha > 0.05 ? 'visible' : 'hidden';
+    pinEl.classList.toggle('is-covered', k > 0.98);
+  }
+
+  if (pinEl && finePointer && !reduced) {
+    let x = innerWidth * 0.72; let y = innerHeight * 0.42; let tx = x; let ty = y;
+    pinEl.addEventListener('pointermove', (e) => {
+      const r = pinEl.getBoundingClientRect();
+      tx = e.clientX - r.left; ty = e.clientY - r.top;
+      wake();
+    });
+    tickers.add(() => {
+      x = lerp(x, tx, 0.14);
+      y = lerp(y, ty, 0.14);
+      pinEl.style.setProperty('--px', x.toFixed(1) + 'px');
+      pinEl.style.setProperty('--py', y.toFixed(1) + 'px');
+      return Math.abs(x - tx) > 0.3 || Math.abs(y - ty) > 0.3;
+    });
+  }
+
   function onScrollFrame() {
     scrollQueued = false;
     const y = scrollY;
@@ -214,6 +256,7 @@
     updateFill();
     updateContact();
     updateWork();
+    updateHero();
   }
   const onScroll = () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScrollFrame); } };
 
