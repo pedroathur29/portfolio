@@ -369,6 +369,9 @@ html.motion-paused :is(.marquee-track,.status--live)::before,html.motion-paused 
 .panel-body{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,40px);min-height:0}
 .panel-text{display:flex;flex-direction:column;justify-content:flex-end;gap:22px}
 .panel-desc{max-width:34ch;font-size:clamp(18px,1.9vw,25px);font-weight:400;line-height:1.4}
+.panel-case{display:grid;gap:14px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--tone-ink) 30%,transparent)}
+.panel-case dt{margin-bottom:3px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.panel-case dd{max-width:46ch;margin:0;font-size:15px;line-height:1.45}
 .panel-meta{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;padding-top:16px;
   border-top:2px solid var(--tone-ink);font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .panel-meta dt{opacity:.75}
@@ -401,6 +404,17 @@ html.motion-paused :is(.marquee-track,.status--live)::before,html.motion-paused 
 .btn-visit{align-self:flex-start;flex:none;min-height:48px;background:var(--tone-ink);color:var(--tone)}
 .panel .btn-visit:focus-visible{outline:2px solid var(--tone-ink);outline-offset:3px}
 .work.is-horizontal .panel-text{gap:16px}
+.work.is-horizontal .panel-case{gap:10px;padding-top:12px}
+.work.is-horizontal .panel-case dd{font-size:clamp(13px,1.05vw,15px)}
+@media (max-height:700px){
+  .work.is-horizontal .panel-text{gap:12px}
+  .work.is-horizontal .panel-desc{font-size:15px}
+  .work.is-horizontal .panel-case dd{font-size:13px;line-height:1.4}
+}
+/* small and short window: the challenge and solution take the place of the summary */
+@media (max-height:620px), (max-height:700px) and (max-width:1200px){
+  .work.is-horizontal .panel-desc{display:none}
+}
 
 /* ---------- covers (real screenshots) ---------- */
 .cover{display:block;aspect-ratio:8/5;max-width:100%;overflow:hidden;min-height:0;background:#10100E;border-radius:12px}
