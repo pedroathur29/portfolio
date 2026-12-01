@@ -507,6 +507,7 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
   grid-column:1;grid-row:5;align-self:end;grid-template-columns:1fr 1fr;gap:0 clamp(18px,2vw,32px);
   margin:clamp(14px,2.2vh,24px) calc(var(--pad) * .7) 0 0;padding-top:14px;
   border-top:1px solid rgba(255,255,255,.16);color:var(--fg);
+  background:var(--stage); /* same colour as the stage behind it; lets contrast checkers see the dark background */
 }
 .work.is-horizontal .panel:not(.panel-soon) .panel-case dt{color:var(--tone);opacity:1}
 /* colour (right) */
