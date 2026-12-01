@@ -326,9 +326,11 @@
   }
   const motionBtn = $('.motion-toggle');
   if (motionBtn) {
+    motionBtn.setAttribute('aria-pressed', String(root.classList.contains('motion-paused')));
     motionBtn.addEventListener('click', () => {
       const paused = root.classList.toggle('motion-paused');
       motionBtn.setAttribute('aria-pressed', String(paused));
+      try { localStorage.setItem('motion', paused ? 'paused' : 'on'); } catch (e) { /* storage blocked */ }
     });
   }
 
@@ -444,6 +446,7 @@
   const chips = $$('.stack-chip');
   const skillItems = $$('.skill-list li[data-used]');
   const readout = $('.stack-readout');
+  const status = $('#stack-status');
   let pinnedPick = null;
   let hoverPick = null;
 
@@ -455,14 +458,29 @@
       const chip = chips.find((x) => x.dataset.project === id);
       if (!chip) return;
       const mark = document.createElement('i');
+      mark.dataset.project = id;
       mark.style.background = chip.style.getPropertyValue('--tone');
       marks.appendChild(mark);
     });
-    $('button', li).appendChild(marks);
+    // the coloured shapes are decoration; assistive tech gets the same information as words
+    const said = document.createElement('span');
+    said.className = 'sr-only';
+    li._said = said;
+    $('button', li).append(marks, said);
   });
+  let saidLang = '';
+  function updateSaid() {
+    if (saidLang === lang) return;
+    saidLang = lang;
+    skillItems.forEach((li) => {
+      const names = li.dataset.used.split(' ').map((id) => chips.find((x) => x.dataset.project === id)).filter(Boolean).map((x) => x.textContent.trim());
+      li._said.textContent = (lang === 'pt' ? ' Usado em: ' : ' Used in: ') + names.join(', ') + '.';
+    });
+  }
 
   function renderStack() {
     if (!stack || !readout) return;
+    updateSaid();
     const pick = hoverPick || pinnedPick;
     const isChip = !!pick && pick.classList.contains('stack-chip');
     stack.classList.toggle('is-picking', !!pick);
@@ -480,7 +498,7 @@
       ? 'Escolha um projeto ou uma tecnologia para ver a ligação.'
       : 'Pick a project or a technology to see how they connect.';
     if (isChip) {
-      const name = pick.textContent.trim();
+      const name = pick.textContent.trim().replace(/\.$/, '');
       text = lang === 'pt' ? `Em destaque: o que foi usado em ${name}.` : `Highlighted: what went into ${name}.`;
     } else if (pick) {
       const names = chips.filter((x) => ids.includes(x.dataset.project)).map((x) => x.textContent.trim());
@@ -495,6 +513,7 @@
       pinnedPick = pinnedPick === el ? null : el;
       hoverPick = null;
       renderStack();
+      if (status) status.textContent = readout.textContent; // announced on click only, not on every hover
     });
     if (finePointer) {
       el.addEventListener('pointerenter', () => { hoverPick = el; renderStack(); });

@@ -27,6 +27,7 @@
 <script>
   document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
   try { localStorage.removeItem('palette2'); } catch (e) {} // key left by the old colour menu
+  try { if (localStorage.getItem('motion') === 'paused') document.documentElement.classList.add('motion-paused'); } catch (e) {}
   // A refresh always starts at the top; links shared with #section still open there.
   try {
     history.scrollRestoration = 'manual';
@@ -60,6 +61,7 @@
       </ul>
     </nav>
     <div class="header-tools">
+      <button type="button" class="motion-toggle" aria-pressed="false" aria-label="Pausar animações" data-pt-label="Pausar animações" data-en-label="Pause animations"></button>
       <div class="lang" role="group" aria-label="Idioma / Language">
         <button type="button" data-lang="pt" aria-pressed="true">PT</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -166,7 +168,6 @@
       </div>
     </div>
   </div>
-    <button type="button" class="motion-toggle" aria-pressed="false" aria-label="Pausar animações" data-pt-label="Pausar animações" data-en-label="Pause animations"></button>
   </div>
 
   <!-- 02 — Sobre -->
@@ -355,7 +356,8 @@
           <li><button type="button" class="stack-chip" data-project="ella" aria-pressed="false" style="--tone:#D9B8F0"><span data-pt="Ella's &amp; Co." data-en="Ella's &amp; Co.">Ella's &amp; Co.</span></button></li>
           <li><button type="button" class="stack-chip" data-project="site" aria-pressed="false" style="--tone:var(--accent)"><span data-pt="Este site" data-en="This site">Este site</span></button></li>
         </ul>
-        <p class="stack-readout" aria-live="polite"></p>
+        <p class="stack-readout"></p>
+        <p class="sr-only" id="stack-status" role="status"></p>
       </div>
 
       <div class="skills-grid">

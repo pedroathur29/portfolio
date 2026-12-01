@@ -89,7 +89,8 @@ ul,ol{padding:0;list-style:none}
 }
 .site-header.is-hidden{transform:translateY(-100%)}
 
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand{position:relative;display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand::after,.site-nav a::before{content:"";position:absolute;inset:-9px -6px}
 .brand-mark{
   font-family:var(--font-mono);font-weight:600;font-size:12px;letter-spacing:.02em;
   background:var(--accent);color:var(--ink);padding:7px 9px;border-radius:6px;line-height:1;
@@ -144,7 +145,12 @@ ul,ol{padding:0;list-style:none}
   .site-nav{display:none}
   .menu-toggle{display:inline-flex}
 }
-@media (max-width:380px){ .brand-name{display:none} }
+@media (max-width:380px){
+  .brand-name{display:none}
+  /* the menu button keeps its name for assistive tech but shows only the icon, so the header fits at 320 px */
+  .menu-toggle{padding:0 14px}
+  .menu-toggle>span:not(.menu-icon){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
 
 /* ---------- mobile menu ---------- */
 .mobile-menu{
@@ -264,7 +270,6 @@ ul,ol{padding:0;list-style:none}
   position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,var(--bg) 16%,color-mix(in srgb,var(--bg) 72%,transparent) 44%,transparent 72%);
 }
-html.motion-paused .mural-col{animation-play-state:paused!important}
 @media (hover:none),(pointer:coarse){ .mural-color{animation:drift 14s ease-in-out infinite alternate} }
 
 @media (max-width:900px){
@@ -291,15 +296,16 @@ html.motion-paused .mural-col{animation-play-state:paused!important}
 }
 .marquee-sep{width:14px;height:14px;background:var(--ink);transform:rotate(45deg);flex:none}
 
-.marquee-wrap{position:relative}
+/* the pause button lives in the header, so it is there from the first screen */
 .motion-toggle{
-  position:absolute;right:max(10px,env(safe-area-inset-right,0px));top:50%;margin-top:-22px;
-  width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--accent);display:grid;place-items:center;
-  box-shadow:0 0 0 8px var(--accent);
+  display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line-2);border-radius:50%;
+  color:var(--fg-dim);transition:color .2s,border-color .2s;
 }
-.motion-toggle::before{content:"";width:10px;height:12px;border-inline:3px solid currentColor}
-.motion-toggle[aria-pressed="true"]::before{width:0;height:0;border:7px solid transparent;border-right:0;border-left:11px solid currentColor}
-html.motion-paused :is(.marquee-track,.status--live)::before,html.motion-paused .status--live::after,html.motion-paused .marquee-track{animation-play-state:paused!important}
+.motion-toggle:hover{color:var(--fg);border-color:var(--fg-dim)}
+.motion-toggle::before{content:"";width:8px;height:10px;border-inline:2.5px solid currentColor}
+.motion-toggle[aria-pressed="true"]::before{width:0;height:0;border:5px solid transparent;border-right:0;border-left:9px solid currentColor}
+/* one rule stops everything that moves on its own */
+html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{animation-play-state:paused!important}
 .is-offscreen,.is-offscreen *,.is-offscreen *::before,.is-offscreen *::after{animation-play-state:paused!important}
 
 /* ---------- sections ---------- */
@@ -523,7 +529,11 @@ html.motion-paused :is(.marquee-track,.status--live)::before,html.motion-paused 
 .skill-list li:not([data-used]){padding:14px 0}
 .skill-list button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 0;text-align:left;letter-spacing:inherit}
 .marks{display:flex;gap:4px;flex:none}
-.marks i{width:9px;height:9px;border-radius:2px}
+.marks i{width:10px;height:10px;border-radius:2px}
+/* each project has its own shape, so the link does not depend on colour alone */
+.marks i[data-project="estadio"],.stack-chip[data-project="estadio"]::before{border-radius:50%}
+.marks i[data-project="ella"],.stack-chip[data-project="ella"]::before{border-radius:1px;transform:rotate(45deg) scale(.82)}
+.marks i[data-project="site"],.stack-chip[data-project="site"]::before{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .is-picking .skill-list li{color:var(--fg-dim)}
 .is-picking .skill-list li.is-on{color:var(--fg);border-bottom-color:var(--accent)}
 .is-picking .skill-list li:not(.is-on) .marks{opacity:.3}
@@ -622,6 +632,7 @@ html.motion-paused :is(.marquee-track,.status--live)::before,html.motion-paused 
   .site-nav a{display:inline-flex;align-items:center;min-width:44px}
   .site-nav a::after{bottom:8px}
   .lang button{height:44px;min-width:44px}
+  .motion-toggle{width:44px;height:44px}
   .menu-toggle{height:44px}
 }
 @media (max-width:900px){
