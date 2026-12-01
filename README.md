@@ -1,27 +1,55 @@
 # Portfólio — Arthur Souza
 
-Site pessoal de página única, bilíngue (PT/EN), com HTML, CSS e JavaScript — sem framework e sem dependências.
+Site pessoal de página única, bilíngue (PT/EN), em HTML, CSS e JavaScript — sem framework, sem etapa de compilação e sem dependências.
 
 **Ao vivo:** https://pedroathur29.github.io/portfolio/
 
 ## Estrutura
 
 ```
-index.html            página única: Início, Sobre, Projetos, Habilidades, Contato
-assets/css/main.css   tokens de design, layout e animações
-assets/js/main.js     interações (scroll, cursor, idioma, projetos)
-assets/fonts/         Bricolage Grotesque e JetBrains Mono (SIL Open Font License)
+index.html              página única: Início, Diferenciais, Projetos, Habilidades, Contato
+assets/css/main.css     um só arquivo, com sumário no topo
+assets/js/main.js       ponto de entrada: idioma, rolagem, abertura, menu, contato
+assets/js/work.js       a fileira de projetos (carregado junto com o main.js)
+assets/js/demos.js      as três demonstrações de "Diferenciais" (carregado perto da tela)
+assets/js/skills.js     ligação habilidade ↔ projeto (carregado perto da tela)
+assets/js/i18n/en.js    todo o texto em inglês (carregado depois da página)
+assets/fonts/           Bricolage Grotesque e JetBrains Mono (SIL Open Font License)
+assets/img/             mural da abertura, capas dos projetos (640, 960 e 1280 px) e imagem de compartilhamento
+tools/check.mjs         conferência de conteúdo (não faz parte do site)
 ```
+
+## Ver no computador
+
+Os scripts são módulos, então abrir o arquivo direto no navegador não funciona. Use um servidor local:
+
+```
+python -m http.server 5173
+```
+
+e abra http://localhost:5173. Depois de alterar um arquivo, recarregue sem cache (Ctrl+F5).
 
 ## Onde editar
 
-- **Textos:** cada texto traduzível tem os atributos `data-pt` e `data-en` no `index.html`.
-- **E-mail de contato:** preencha `data-email` no botão `#copy-email` — o link e o botão de copiar aparecem sozinhos.
-- **Paletas:** blocos `html[data-palette]` no CSS e botões `data-set-palette` no `index.html`.
-- **Cores:** variáveis no topo de `assets/css/main.css` (`--accent` é a cor de marca; cada projeto tem sua `--tone`).
+- **Textos em português:** direto no `index.html`.
+- **Inglês:** em `assets/js/i18n/en.js`. A chave é o texto em português, exatamente como está na página. Ao mudar um texto em português, renomeie a chave. Elementos traduzíveis levam `data-t`; atributos como `alt`, `aria-label` e `content` levam `data-t-attrs="alt"`. Se o mesmo texto precisar de duas traduções, use `data-t="chave única"` e a mesma chave no dicionário.
+- **Projeto novo:** copie um `<article class="panel">` em "Projetos", troque `id`, `data-id`, `--tone`, textos e links. Os botões de projeto em "Habilidades" são montados a partir dos painéis; cada habilidade diz quais projetos a usam em `data-used="estadio dgl"`.
+- **Mural da abertura:** imagens de 512×320 em `assets/img/mural/`. O bloco aparece duas vezes (`.mural-dim` e `.mural-color`) e os dois precisam ter as mesmas imagens, na mesma ordem.
+- **Capas:** três tamanhos por projeto (`-640`, `-960` e o original de 1280 px), todos em WebP.
+- **E-mail de contato:** `data-email` no botão `#copy-email`; o link e o botão de copiar aparecem sozinhos.
+- **Cores e tamanhos:** variáveis em `:root`, no topo do CSS (`--accent` é a cor da marca; cada projeto tem sua `--tone`).
 
-## Acessibilidade e desempenho
+## Conferir antes de publicar
 
-- Respeita `prefers-reduced-motion` (animações viram estados finais instantâneos).
-- Animações só em `transform`, `opacity` e `clip-path`; um único loop `requestAnimationFrame` que dorme quando nada se move.
-- Navegação por teclado, foco visível, link "pular para o conteúdo".
+```
+node tools/check.mjs
+```
+
+Aponta texto sem inglês, entradas de inglês sem uso, âncoras e `id` com problema e arquivos que faltam. Não altera nada.
+
+## Como o site foi pensado
+
+- **Desempenho:** a primeira tela usa um arquivo de CSS e dois de JavaScript; demonstrações, habilidades e inglês só chegam quando fazem falta. A luz do mouse e a profundidade do título escrevem direto no elemento que se move, sem variáveis em elementos pais. Um único laço de animação, que dorme quando nada se move.
+- **Acessibilidade:** foco visível, link "pular para o conteúdo", ordem de Tab lógica, botão de pausar animações no cabeçalho (vale para tudo que se move sozinho e fica salvo), `prefers-reduced-motion` respeitado e o site inteiro utilizável sem JavaScript (em português).
+- **Um só tema:** noite com acento em menta. Não há menu de cores nem cursor personalizado.
+- **Menu do celular:** é um painel de navegação, não uma janela modal (o cabeçalho continua ativo), por isso não usa `role="dialog"`.
