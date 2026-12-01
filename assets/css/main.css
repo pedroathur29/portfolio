@@ -209,7 +209,7 @@ ul,ol{padding:0;list-style:none}
 
 .btn-primary:hover,.btn-ink:hover,.btn-visit:hover{filter:brightness(1.1)}
 .btn{transition:filter .2s ease}
-.link-u{transition:color .2s ease}
+.link-u{display:inline-flex;align-items:center;min-height:32px;transition:color .2s ease}
 .link-u:hover{color:var(--accent)}
 .contact .link-u:hover{color:var(--ink);opacity:.7}
 .roll{text-align:center}
@@ -264,6 +264,13 @@ ul,ol{padding:0;list-style:none}
   line-height:1.25;letter-spacing:-.015em;color:var(--fg);text-wrap:balance;animation:rise .9s var(--ease-expo) both .9s;
 }
 .hero-ctas{display:flex;flex-wrap:wrap;margin-top:clamp(24px,4vh,40px);animation:rise .9s var(--ease-expo) both 1.05s}
+@media (max-height:520px){
+  .hero-kicker{margin-bottom:12px}
+  .hero-title{font-size:clamp(2.6rem,17vh,4.4rem)}
+  .hero-headline{margin-top:14px;font-size:clamp(1.05rem,3.8vh,1.3rem)}
+  .hero-ctas{margin-top:16px}
+  .hero-ctas .btn{min-height:46px}
+}
 
 /* two identical walls: a faded one, and a full-colour one seen through the pointer */
 .mural{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -320,7 +327,8 @@ html.motion-paused :is(.marquee-track,.status--live)::before,html.motion-paused 
 .is-offscreen,.is-offscreen *,.is-offscreen *::before,.is-offscreen *::after{animation-play-state:paused!important}
 
 /* ---------- sections ---------- */
-.section{padding-block:clamp(96px,15vh,176px)}
+.section{position:relative;padding-block:clamp(96px,15vh,176px)}
+#sobre{position:absolute;top:0;left:0} /* old link name for #diferenciais */
 .section-head{
   display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;
   position:relative;padding-bottom:20px;margin-bottom:clamp(40px,6vw,80px);
@@ -585,11 +593,12 @@ html.motion-paused :is(.marquee-track,.status--live)::before,html.motion-paused 
 .contact-lede{margin-top:clamp(24px,3vw,36px);max-width:40ch;font-size:clamp(17px,1.7vw,21px);line-height:1.5}
 .contact-actions{margin-top:clamp(36px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
 .email-link{
-  overflow-wrap:anywhere;min-width:0;
-  padding-bottom:4px;font-size:clamp(1.3rem,3.2vw,2.4rem);font-weight:700;letter-spacing:-.02em;text-decoration:none;
+  overflow-wrap:break-word;min-width:0;display:inline-block;
+  padding-block:8px 6px;font-size:clamp(1rem,5.6vw,1.5rem);font-weight:700;letter-spacing:-.02em;text-decoration:none;
   background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;transition:background-size .55s var(--ease-expo);
 }
 .email-link:hover{background-size:100% 3px}
+@media (min-width:600px){ .email-link{font-size:clamp(1.3rem,3.2vw,2.4rem)} }
 .contact-links{
   display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:clamp(56px,8vw,96px);padding-top:20px;
   border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);
