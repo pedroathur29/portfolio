@@ -58,7 +58,7 @@
 
   /* ---------- both languages reserve the same space, so switching moves nothing ---------- */
   function lockLangSizes() {
-    const items = $$('[data-pt]').filter((el) => !el.closest('.marquee, .mobile-menu, .palette-menu'));
+    const items = $$('[data-pt]').filter((el) => !el.closest('.marquee, .mobile-menu'));
     const boxes = items.map((el) => {
       const box = el.parentElement.classList.contains('roll') ? el.parentElement : el;
       return { el, box, w: 0, h: 0 };
@@ -343,41 +343,6 @@
     });
   }
 
-  /* ---------- optional custom cursor (off by default) ---------- */
-  const cursorToggle = $('.cursor-toggle');
-  const dot = $('.cursor-dot');
-  const ring = $('.cursor-ring');
-  if (cursorToggle && dot && ring && finePointer && !reduced) {
-    let on = false; let mx = 0; let my = 0; let rx = 0; let ry = 0;
-    const setCursor = (value) => {
-      on = value;
-      cursorToggle.setAttribute('aria-pressed', String(on));
-      document.body.classList.toggle('cursor-on', on);
-      rx = mx; ry = my;
-      wake();
-    };
-    cursorToggle.addEventListener('click', () => setCursor(!on));
-    // The toggle disappears on narrow windows, so the cursor must not stay on.
-    matchMedia('(max-width: 900px)').addEventListener('change', (e) => { if (e.matches && on) setCursor(false); });
-    addEventListener('pointermove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      if (!on) return;
-      const t = e.target;
-      ring.classList.toggle('is-active', !!(t.closest && t.closest('a, button')));
-      wake();
-    }, { passive: true });
-    tickers.add(() => {
-      if (!on) return false;
-      rx = lerp(rx, mx, 0.2);
-      ry = lerp(ry, my, 0.2);
-      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-      ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
-      return Math.abs(rx - mx) > 0.1 || Math.abs(ry - my) > 0.1;
-    });
-  } else if (cursorToggle) {
-    cursorToggle.hidden = true;
-  }
-
   /* ---------- contact: copy email ---------- */
   const copyBtn = $('#copy-email');
   const emailLink = $('#email-link');
@@ -443,57 +408,11 @@
     let x = innerWidth * 0.28; let y = innerHeight * 0.32; let tx = x; let ty = y;
     addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; wake(); }, { passive: true });
     tickers.add(() => {
-      if (root.getAttribute('data-palette') !== 'noite') return false;
       x = lerp(x, tx, 0.1);
       y = lerp(y, ty, 0.1);
       spot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       return Math.abs(x - tx) > 0.3 || Math.abs(y - ty) > 0.3;
     });
-  }
-
-  /* ---------- colour palettes ---------- */
-  const paletteBtn = $('.palette-toggle');
-  const paletteMenu = $('#palette-menu');
-  const paletteOptions = $$('[data-set-palette]');
-  const themeMeta = $('meta[name="theme-color"]');
-
-  function applyPalette(name) {
-    if (!paletteOptions.some((o) => o.dataset.setPalette === name)) name = 'noite';
-    root.setAttribute('data-palette', name);
-    paletteOptions.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.setPalette === name)));
-    if (themeMeta) themeMeta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
-  }
-  function setPaletteMenu(open) {
-    paletteMenu.hidden = !open;
-    paletteBtn.setAttribute('aria-expanded', String(open));
-  }
-  if (paletteBtn && paletteMenu) {
-    paletteBtn.addEventListener('click', () => setPaletteMenu(paletteMenu.hidden));
-    paletteOptions.forEach((o) => o.addEventListener('click', () => {
-      const name = o.dataset.setPalette;
-      const r = paletteBtn.getBoundingClientRect();
-      root.style.setProperty('--vx', r.left + r.width / 2 + 'px');
-      root.style.setProperty('--vy', r.top + r.height / 2 + 'px');
-      setPaletteMenu(false);
-      paletteBtn.focus({ preventScroll: true });
-      if (document.startViewTransition && !reduced) {
-        // Picking again mid-transition rejects the previous one; that is expected.
-        const t = document.startViewTransition(() => applyPalette(name));
-        [t.ready, t.finished].forEach((p) => p.catch(() => {}));
-      } else applyPalette(name);
-      try { localStorage.setItem('palette2', name); } catch (e) { /* storage blocked */ }
-    }));
-    document.addEventListener('pointerdown', (e) => {
-      if (!paletteMenu.hidden && !e.target.closest('.palette')) setPaletteMenu(false);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !paletteMenu.hidden) { setPaletteMenu(false); paletteBtn.focus(); }
-    });
-    addEventListener('scroll', () => { if (!paletteMenu.hidden) setPaletteMenu(false); }, { passive: true });
-    $('.palette').addEventListener('focusout', (e) => {
-      if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setPaletteMenu(false);
-    });
-    applyPalette(root.getAttribute('data-palette') || 'noite');
   }
 
   /* ---------- differentials: small demos that play once in view, and again on request ---------- */

@@ -14,7 +14,8 @@
 <link rel="canonical" href="https://pedroathur29.github.io/portfolio/">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Arthur Souza">
-<meta property="og:image" content="https://pedroathur29.github.io/portfolio/assets/img/og.png">
+<meta property="og:image" content="https://pedroathur29.github.io/portfolio/assets/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Portfólio de Arthur Souza, desenvolvedor front-end, com telas dos projetos">
@@ -25,7 +26,7 @@
 <link rel="stylesheet" href="assets/css/main.css">
 <script>
   document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
-  try { var p = localStorage.getItem('palette2'); if (p) document.documentElement.setAttribute('data-palette', p); } catch (e) {}
+  try { localStorage.removeItem('palette2'); } catch (e) {} // key left by the old colour menu
   // A refresh always starts at the top; links shared with #section still open there.
   try {
     history.scrollRestoration = 'manual';
@@ -63,22 +64,6 @@
         <button type="button" data-lang="pt" aria-pressed="true">PT</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <div class="palette">
-        <button type="button" class="palette-toggle" aria-expanded="false" aria-controls="palette-menu" aria-label="Cores do site" data-pt-label="Cores do site" data-en-label="Site colours"><span aria-hidden="true"></span></button>
-        <div class="palette-menu" id="palette-menu" role="group" aria-label="Cores" data-pt-label="Cores" data-en-label="Colours" hidden>
-          <button type="button" data-set-palette="noite" aria-pressed="true"><span class="swatch" style="--s1:#0F1626;--s2:#6EE7C8" aria-hidden="true"></span><span data-pt="Noite" data-en="Night">Noite</span></button>
-          <button type="button" data-set-palette="amarelo" aria-pressed="false"><span class="swatch" style="--s1:#0E0E0C;--s2:#FFD43B" aria-hidden="true"></span><span data-pt="Amarelo" data-en="Yellow">Amarelo</span></button>
-          <button type="button" data-set-palette="laranja" aria-pressed="false"><span class="swatch" style="--s1:#110D0A;--s2:#FF7A33" aria-hidden="true"></span><span data-pt="Laranja" data-en="Orange">Laranja</span></button>
-          <button type="button" data-set-palette="verde" aria-pressed="false"><span class="swatch" style="--s1:#0A100C;--s2:#55D98D" aria-hidden="true"></span><span data-pt="Verde" data-en="Green">Verde</span></button>
-          <button type="button" data-set-palette="azul" aria-pressed="false"><span class="swatch" style="--s1:#0A0E13;--s2:#5CB2FF" aria-hidden="true"></span><span data-pt="Azul" data-en="Blue">Azul</span></button>
-          <button type="button" data-set-palette="rosa" aria-pressed="false"><span class="swatch" style="--s1:#120C0F;--s2:#FF7DAE" aria-hidden="true"></span><span data-pt="Rosa" data-en="Pink">Rosa</span></button>
-          <button type="button" data-set-palette="claro" aria-pressed="false"><span class="swatch" style="--s1:#F2F0E9;--s2:#2447E8" aria-hidden="true"></span><span data-pt="Claro" data-en="Light">Claro</span></button>
-        </div>
-      </div>
-      <button type="button" class="cursor-toggle" aria-pressed="false">
-        <span class="dot" aria-hidden="true"></span>
-        <span data-pt="Cursor" data-en="Cursor">Cursor</span>
-      </button>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu">
         <span class="menu-icon" aria-hidden="true"></span>
         <span data-pt="Menu" data-en="Menu">Menu</span>
@@ -107,13 +92,6 @@
   <!-- 01 — Hero -->
   <section class="hero" id="inicio" aria-labelledby="hero-title">
     <div class="hero-pin">
-      <div class="hero-grid" aria-hidden="true">
-      <div class="container">
-        <div class="grid-cols">
-          <span data-col="01" style="--i:0"></span><span data-col="02" style="--i:1"></span><span data-col="03" style="--i:2"></span><span data-col="04" style="--i:3"></span><span data-col="05" style="--i:4"></span><span data-col="06" style="--i:5"></span><span data-col="07" style="--i:6"></span><span data-col="08" style="--i:7"></span><span data-col="09" style="--i:8"></span><span data-col="10" style="--i:9"></span><span data-col="11" style="--i:10"></span><span data-col="12" style="--i:11"></span>
-        </div>
-      </div>
-      </div>
       <div class="mural mural-dim" aria-hidden="true">
         <div class="mural-grid">
           <div class="mural-col"><img src="assets/img/mural/arena-inicio.webp" width="512" height="320" alt="" decoding="async"><img src="assets/img/mural/dgl-inicio.webp" width="512" height="320" alt="" decoding="async"><img src="assets/img/mural/ella-inicio.webp" width="512" height="320" alt="" decoding="async"><img src="assets/img/mural/arena-estadio.webp" width="512" height="320" alt="" decoding="async"><img src="assets/img/mural/arena-inicio.webp" width="512" height="320" alt="" decoding="async"><img src="assets/img/mural/dgl-inicio.webp" width="512" height="320" alt="" decoding="async"><img src="assets/img/mural/ella-inicio.webp" width="512" height="320" alt="" decoding="async"><img src="assets/img/mural/arena-estadio.webp" width="512" height="320" alt="" decoding="async"></div>
@@ -451,7 +429,5 @@
   </div>
 </footer>
 
-<div class="cursor-dot" aria-hidden="true"></div>
-<div class="cursor-ring" aria-hidden="true"></div>
 </body>
 </html>
