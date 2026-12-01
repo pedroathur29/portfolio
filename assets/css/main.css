@@ -437,7 +437,9 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .panel{
   position:relative;isolation:isolate;overflow:hidden;min-width:0;
   display:grid;grid-template-rows:auto 1fr;gap:clamp(20px,3vw,40px);
-  padding:clamp(22px,3.2vw,48px);border-radius:20px;
+  --pad:clamp(22px,3.2vw,48px);
+  --stage:color-mix(in srgb,var(--tone) 12%,#0A0B0D); /* a very dark version of the project colour */
+  padding:var(--pad);border-radius:20px;
   background:var(--tone);color:var(--tone-ink);
 }
 .panel :focus-visible{outline-color:var(--tone-ink)}
@@ -446,7 +448,7 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .panel-top span:last-child{text-align:right}
 .panel-name{
   grid-column:1/-1;width:100%;font-weight:800;font-optical-sizing:auto;
-  font-size:clamp(2.6rem,11vw,5rem);line-height:.9;letter-spacing:-.04em;overflow-wrap:anywhere;
+  font-size:clamp(2.6rem,13vw,5.2rem);line-height:.9;letter-spacing:-.04em;overflow-wrap:anywhere;
 }
 .panel .status::before{background:var(--tone-ink)}
 .panel .status--live::before{background:#0B6B3A}
@@ -454,11 +456,11 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .panel-text{display:flex;flex-direction:column;justify-content:flex-end;gap:22px}
 .panel-desc{max-width:34ch;font-size:clamp(18px,1.9vw,25px);font-weight:400;line-height:1.4}
 .panel-case{display:grid;gap:14px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--tone-ink) 30%,transparent)}
-.panel-case dt{margin-bottom:3px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-.panel-case dd{max-width:46ch;margin:0;font-size:15px;line-height:1.45}
+.panel-case dt{margin-bottom:3px;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.panel-case dd{max-width:46ch;margin:0;font-size:16px;line-height:1.45}
 .panel-meta{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;padding-top:16px;
   border-top:2px solid var(--tone-ink);font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.panel-meta dt{opacity:.75}
+.panel-meta dt{opacity:.9}
 .p-letter{
   position:absolute;z-index:-1;right:-.06em;top:-.16em;pointer-events:none;
   font-size:clamp(14rem,36vw,34rem);font-weight:800;line-height:1;
@@ -475,13 +477,50 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .work.is-horizontal .work-intro{flex:none;padding:0 clamp(24px,3vw,56px) 0 0}
 .work.is-horizontal .work-intro .section-title{width:min-content;max-width:none;font-size:min(6vw,13vh,6.4rem)}
 .work.is-horizontal .work-intro .section-note{max-width:28ch}
-.work.is-horizontal .panel{width:min(82vw,1220px);flex:none}
+.work.is-horizontal .panel{width:min(90vw,1380px);flex:none}
 .work.is-horizontal .panel.panel-soon{width:min(40vw,520px)}
-.work.is-horizontal .panel-name{font-size:min(7.6vw,14vh,8rem);white-space:nowrap}
-.work.is-horizontal .panel-body{grid-template-columns:minmax(0,8fr) minmax(0,4fr);grid-template-rows:minmax(0,1fr)}
 /* the whole first screen stays visible: the picture shrinks to fit instead of cropping */
 .work.is-horizontal .panel .cover{height:100%;aspect-ratio:auto;container-type:size;display:grid;place-items:center;background:none;border-radius:0}
 .work.is-horizontal .panel .cover img{width:min(100cqw,160cqh);height:auto;aspect-ratio:8/5;border-radius:12px}
+
+/* ---- project cards: a dark stage for the picture, the colour for the words ----
+   Stacked (phones, tablets): the picture sits on a full-width dark band between the title and the text.
+   Wide screens: the left side is a dark stage with the picture and the challenge/solution; the right side is
+   the project colour with the title, summary, details and button. The page markup is the same in both. */
+.panel:not(.panel-soon) .cover{max-width:none;margin-inline:calc(var(--pad) * -1);padding:clamp(20px,6vw,36px) var(--pad);aspect-ratio:auto;border-radius:0;background:var(--stage);overflow:visible}
+.panel:not(.panel-soon) .cover img{height:auto;aspect-ratio:8/5;border-radius:10px;box-shadow:0 26px 54px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.1)}
+
+.work.is-horizontal .panel:not(.panel-soon){
+  --lp:calc(var(--pad) * .9); /* inner space on the colour side */
+  grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);
+  grid-template-rows:auto auto minmax(0,1fr) auto auto;
+  gap:0;
+}
+.work.is-horizontal .panel:not(.panel-soon) :is(.panel-head,.panel-body,.panel-text){display:contents}
+.work.is-horizontal .panel:not(.panel-soon)::before{
+  content:"";grid-column:1;grid-row:1 / -1;z-index:-1;background:var(--stage);
+  margin:calc(var(--pad) * -1) 0 calc(var(--pad) * -1) calc(var(--pad) * -1);
+}
+/* stage (left) */
+.work.is-horizontal .panel:not(.panel-soon) .cover{grid-column:1;grid-row:1 / 5;margin:0 calc(var(--pad) * .7) 0 0;padding:0;background:none}
+.work.is-horizontal .panel:not(.panel-soon) .panel-case{
+  grid-column:1;grid-row:5;align-self:end;grid-template-columns:1fr 1fr;gap:0 clamp(18px,2vw,32px);
+  margin:clamp(14px,2.2vh,24px) calc(var(--pad) * .7) 0 0;padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.16);color:var(--fg);
+}
+.work.is-horizontal .panel:not(.panel-soon) .panel-case dt{color:var(--tone);opacity:1}
+/* colour (right) */
+.work.is-horizontal .panel:not(.panel-soon) .panel-top{grid-column:2;grid-row:1;padding-left:var(--lp)}
+.work.is-horizontal .panel:not(.panel-soon) .panel-name{
+  grid-column:2;grid-row:2;width:auto;margin-top:clamp(14px,2.6vh,28px);padding-left:var(--lp);
+  font-size:min(5.8vw,5.6rem,13vh);white-space:normal;text-wrap:balance;
+}
+.work.is-horizontal .panel:not(.panel-soon) .panel-desc{
+  grid-column:2;grid-row:3;align-self:start;max-width:none;margin-top:clamp(14px,2.4vh,26px);padding-left:var(--lp);
+  font-size:clamp(17px,1.5vw,22px);
+}
+.work.is-horizontal .panel:not(.panel-soon) .panel-meta{grid-column:2;grid-row:4;margin:clamp(14px,2.4vh,26px) 0 0 var(--lp)}
+.work.is-horizontal .panel:not(.panel-soon) .btn-visit{grid-column:2;grid-row:5;align-self:end;justify-self:start;margin:14px 0 0 var(--lp)}
 .work.is-horizontal .panel-desc{font-size:clamp(17px,1.6vw,23px)}
 .work-bar{display:none}
 .work.is-horizontal .work-bar{display:block;position:absolute;left:var(--gutter-l);right:var(--gutter-r);bottom:3vh;height:3px;background:var(--line)}
@@ -491,11 +530,10 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .panel .btn-visit:focus-visible{outline:2px solid var(--tone-ink);outline-offset:3px}
 .work.is-horizontal .panel-text{gap:16px}
 .work.is-horizontal .panel-case{gap:10px;padding-top:12px}
-.work.is-horizontal .panel-case dd{font-size:clamp(13px,1.05vw,15px)}
 @media (max-height:700px){
   .work.is-horizontal .panel-text{gap:12px}
   .work.is-horizontal .panel-desc{font-size:15px}
-  .work.is-horizontal .panel-case dd{font-size:13px;line-height:1.4}
+  .work.is-horizontal .panel-case dd{font-size:15px;line-height:1.4}
 }
 /* small and short window: the challenge and solution take the place of the summary */
 @media (max-height:620px), (max-height:700px) and (max-width:1200px){
