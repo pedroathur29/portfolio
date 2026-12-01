@@ -444,7 +444,7 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 }
 .panel :focus-visible{outline-color:var(--tone-ink)}
 .panel-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
-  font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  font-family:var(--font-mono);font-size:13px;font-weight:500;letter-spacing:.07em;text-transform:uppercase}
 .panel-top span:last-child{text-align:right}
 .panel-name{
   grid-column:1/-1;width:100%;font-weight:800;font-optical-sizing:auto;
@@ -454,17 +454,17 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .panel .status--live::before{background:#0B6B3A}
 .panel-body{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,40px);min-height:0}
 .panel-text{display:flex;flex-direction:column;justify-content:flex-end;gap:22px}
-.panel-desc{max-width:34ch;font-size:clamp(18px,1.9vw,25px);font-weight:400;line-height:1.4}
+.panel-desc{max-width:34ch;font-size:clamp(18px,1.9vw,25px);font-weight:500;line-height:1.38}
 .panel-case{display:grid;gap:14px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--tone-ink) 30%,transparent)}
 .panel-case dt{margin-bottom:3px;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
 .panel-case dd{max-width:46ch;margin:0;font-size:16px;line-height:1.45}
 .panel-meta{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;padding-top:16px;
-  border-top:2px solid var(--tone-ink);font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.panel-meta dt{opacity:.9}
+  border-top:2px solid var(--tone-ink);font-family:var(--font-mono);font-size:14px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.panel-meta dt{opacity:1}
 .p-letter{
   position:absolute;z-index:-1;right:-.06em;top:-.16em;pointer-events:none;
   font-size:clamp(14rem,36vw,34rem);font-weight:800;line-height:1;
-  color:color-mix(in srgb,var(--tone-ink) 9%,transparent);
+  color:color-mix(in srgb,var(--tone-ink) 7%,transparent);
   transform:rotate(-8deg); /* the script slides it sideways in the projects row */
 }
 
@@ -511,13 +511,15 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .work.is-horizontal .panel:not(.panel-soon) .panel-case dt{color:var(--tone);opacity:1}
 /* colour (right) */
 .work.is-horizontal .panel:not(.panel-soon) .panel-top{grid-column:2;grid-row:1;padding-left:var(--lp)}
+/* on the colour side the big letter stays up behind the title, never behind the summary */
+.work.is-horizontal .panel:not(.panel-soon) .p-letter{top:-.5em;right:-.1em}
 .work.is-horizontal .panel:not(.panel-soon) .panel-name{
   grid-column:2;grid-row:2;width:auto;margin-top:clamp(14px,2.6vh,28px);padding-left:var(--lp);
   font-size:min(5.8vw,5.6rem,13vh);white-space:normal;text-wrap:balance;
 }
 .work.is-horizontal .panel:not(.panel-soon) .panel-desc{
   grid-column:2;grid-row:3;align-self:start;max-width:none;margin-top:clamp(14px,2.4vh,26px);padding-left:var(--lp);
-  font-size:clamp(17px,1.5vw,22px);
+  font-size:clamp(18px,1.55vw,23px);
 }
 .work.is-horizontal .panel:not(.panel-soon) .panel-meta{grid-column:2;grid-row:4;margin:clamp(14px,2.4vh,26px) 0 0 var(--lp)}
 .work.is-horizontal .panel:not(.panel-soon) .btn-visit{grid-column:2;grid-row:5;align-self:end;justify-self:start;margin:14px 0 0 var(--lp)}
@@ -660,8 +662,10 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
   position:fixed;left:0;top:0;z-index:30;pointer-events:none;
   width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;
   background:radial-gradient(closest-side,var(--spot),transparent);
-  transform:translate3d(28vw,32vh,0);mix-blend-mode:screen;
+  transform:translate3d(28vw,32vh,0);mix-blend-mode:screen;transition:opacity .4s ease;
 }
+/* over the project cards the light would wash out the colours and the dark text, so it steps aside */
+.over-work .spotlight{opacity:0}
 @media (hover:none),(pointer:coarse){ .spotlight{mix-blend-mode:normal} }
 
 /* ---------- touch targets ---------- */

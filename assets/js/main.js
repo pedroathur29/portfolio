@@ -259,6 +259,12 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('main > section[id]').forEach((s) => spy.observe(s));
 
+  // the soft pointer light steps aside while the project cards are on screen (see .over-work in the CSS)
+  const workEl = $('.work');
+  if (workEl) {
+    new IntersectionObserver((entries) => root.classList.toggle('over-work', entries[0].isIntersecting), { rootMargin: '-15% 0px -15% 0px' }).observe(workEl);
+  }
+
   // infinite animations rest while their block is off screen
   const rest = new IntersectionObserver((entries) => {
     entries.forEach((en) => en.target.classList.toggle('is-offscreen', !en.isIntersecting));
