@@ -1,6 +1,11 @@
-/* Concept: a technical drawing sheet. "Construo sites" — column grid,
-   dimension lines and crop marks frame the work. Default look: slate night,
-   mint accent in flat blocks, and one soft light that follows the pointer. */
+/* One slate-night theme with a mint accent in flat blocks, project colours as full panels, and a soft light
+   that follows the pointer. Colours and sizes are the custom properties in :root.
+
+   Sections, in order: fonts · tokens · base · scroll progress · header · mobile menu · shared bits · hero ·
+   marquee · sections · about · demos · projects · covers · skills · contact · footer · spotlight ·
+   keyframes · touch targets · without JavaScript · reduced motion.
+   Pointer light, title depth, scroll progress and the sliding project row are moved by assets/js/main.js and
+   work.js, which write transforms straight onto the elements (no custom properties on parents). */
 
 /* fonts served by the site itself (SIL Open Font License), latin subset */
 @font-face{
@@ -145,8 +150,8 @@ ul,ol{padding:0;list-style:none}
   .site-nav{display:none}
   .menu-toggle{display:inline-flex}
 }
+@media (max-width:440px){ .brand-name{display:none} .header-tools{gap:8px} }
 @media (max-width:380px){
-  .brand-name{display:none}
   /* the menu button keeps its name for assistive tech but shows only the icon, so the header fits at 320 px */
   .menu-toggle{padding:0 14px}
   .menu-toggle>span:not(.menu-icon){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -203,7 +208,7 @@ ul,ol{padding:0;list-style:none}
   position:relative;display:inline-flex;align-items:center;gap:12px;
   min-height:54px;padding:0 26px;border-radius:999px;
   font-family:var(--font-display);font-size:17px;font-weight:600;letter-spacing:-.005em;
-  text-decoration:none;white-space:nowrap;
+  text-decoration:none;white-space:nowrap;transition:filter .2s ease;
 }
 .btn-primary{background:var(--accent);color:var(--ink)}
 .btn-ink{background:var(--ink);color:var(--accent)}
@@ -211,7 +216,6 @@ ul,ol{padding:0;list-style:none}
 .btn:hover svg{transform:translateX(4px)}
 
 .btn-primary:hover,.btn-ink:hover,.btn-visit:hover{filter:brightness(1.1)}
-.btn{transition:filter .2s ease}
 .link-u{display:inline-flex;align-items:center;min-height:32px;transition:color .2s ease}
 .link-u:hover{color:var(--accent)}
 .contact .link-u:hover{color:var(--ink);opacity:.7}
@@ -439,6 +443,7 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .panel :focus-visible{outline-color:var(--tone-ink)}
 .panel-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
   font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.panel-top span:last-child{text-align:right}
 .panel-name{
   grid-column:1/-1;width:100%;font-weight:800;font-optical-sizing:auto;
   font-size:clamp(2.6rem,11vw,5rem);line-height:.9;letter-spacing:-.04em;overflow-wrap:anywhere;
@@ -597,7 +602,6 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
   padding-top:28px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));
   font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-dim);
 }
-.site-footer a{text-decoration:none}
 .site-footer a:hover{color:var(--fg)}
 
 /* ---------- keyframes ---------- */
@@ -613,21 +617,17 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
 @keyframes ring{from{box-shadow:0 0 0 0 var(--accent)}to{box-shadow:0 0 0 14px transparent}}
 
-/* soft light that trails the pointer; rests near the hero title otherwise */
+/* ---------- spotlight: a soft light that trails the pointer; rests near the hero title otherwise ---------- */
 .spotlight{
   position:fixed;left:0;top:0;z-index:30;pointer-events:none;
   width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;
   background:radial-gradient(closest-side,var(--spot),transparent);
   transform:translate3d(28vw,32vh,0);mix-blend-mode:screen;
 }
-@media (max-width:440px){ .brand-name{display:none} .header-tools{gap:8px} }
-
 @media (hover:none),(pointer:coarse){ .spotlight{mix-blend-mode:normal} }
 
-.panel-top span:last-child{text-align:right}
-
 /* ---------- touch targets ---------- */
-.site-footer a{display:inline-block;padding-block:13px}
+.site-footer a{display:inline-block;padding-block:13px;text-decoration:none}
 @media (max-width:1100px),(pointer:coarse){
   .brand,.site-nav a,.link-u{min-height:44px}
   .site-nav a{display:inline-flex;align-items:center;min-width:44px}
@@ -637,10 +637,7 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
   .menu-toggle{height:44px}
 }
 @media (max-width:900px){
-  .brand{min-height:44px;min-width:44px}
-  .lang button{height:44px;min-width:44px}
-  .menu-toggle{height:44px}
-  .link-u{min-height:44px}
+  .brand{min-width:44px}
 }
 
 /* ---------- without JavaScript ---------- */
