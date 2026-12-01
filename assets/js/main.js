@@ -209,21 +209,30 @@
     else target.scrollIntoView({ behavior: 'auto' });
   }
 
-  /* ---------- opening: a living wall of screens, in colour under the pointer ---------- */
+  /* ---------- opening: the light that follows the pointer, and a slight depth on the title ----------
+     Both are written straight onto the elements they move. Setting a custom property on a parent made the
+     browser re-check every element below it on each frame. */
   const pinEl = $('.hero-pin');
+  const lightEl = $('.mural-color');
+  const depthEls = $$('[data-depth]').map((el) => ({ el, depth: parseFloat(el.dataset.depth) || 0 }));
   if (pinEl && finePointer && !reduced) {
-    let x = innerWidth * 0.72; let y = innerHeight * 0.42; let tx = x; let ty = y;
+    let x = innerWidth * 0.72; let y = innerHeight * 0.42; let tx = x; let ty = y; // light
+    let dx = 0; let dy = 0; let tdx = 0; let tdy = 0; // depth, -1..1
     pinEl.addEventListener('pointermove', (e) => {
       const r = pinEl.getBoundingClientRect();
       tx = e.clientX - r.left; ty = e.clientY - r.top;
+      tdx = (tx / r.width) * 2 - 1; tdy = (ty / r.height) * 2 - 1;
       wake();
     });
+    pinEl.addEventListener('pointerleave', () => { tdx = 0; tdy = 0; wake(); });
     tickers.add(() => {
       x = lerp(x, tx, 0.14);
       y = lerp(y, ty, 0.14);
-      pinEl.style.setProperty('--px', x.toFixed(1) + 'px');
-      pinEl.style.setProperty('--py', y.toFixed(1) + 'px');
-      return Math.abs(x - tx) > 0.3 || Math.abs(y - ty) > 0.3;
+      dx = lerp(dx, tdx, 0.07);
+      dy = lerp(dy, tdy, 0.07);
+      if (lightEl) lightEl.style.clipPath = `circle(${clamp(innerWidth * 0.15, 130, 230)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
+      depthEls.forEach(({ el, depth }) => { el.style.transform = `translate3d(${(dx * depth).toFixed(2)}px,${(dy * depth).toFixed(2)}px,0)`; });
+      return Math.abs(x - tx) > 0.3 || Math.abs(y - ty) > 0.3 || Math.abs(dx - tdx) > 0.0005 || Math.abs(dy - tdy) > 0.0005;
     });
   }
 
@@ -272,26 +281,6 @@
       mRate = lerp(mRate, dir * (1 + mBoost), 0.12);
       mAnim.playbackRate = mRate;
       return mBoost > 0.01 || Math.abs(mRate - dir) > 0.01;
-    });
-  }
-
-  /* ---------- hero: depth parallax, live measurements, clock, coordinates ---------- */
-  const hero = $('.hero');
-  if (hero && finePointer && !reduced) {
-    let mx = 0; let my = 0; let tx = 0; let ty = 0;
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      ty = ((e.clientY - r.top) / r.height) * 2 - 1;
-      wake();
-    });
-    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; wake(); });
-    tickers.add(() => {
-      mx = lerp(mx, tx, 0.07);
-      my = lerp(my, ty, 0.07);
-      hero.style.setProperty('--mx', mx.toFixed(4));
-      hero.style.setProperty('--my', my.toFixed(4));
-      return Math.abs(mx - tx) > 0.0005 || Math.abs(my - ty) > 0.0005;
     });
   }
 

@@ -217,8 +217,6 @@ ul,ol{padding:0;list-style:none}
 /* ---------- hero ---------- */
 .hero{position:relative}
 .hero-pin{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;isolation:isolate;display:flex;flex-direction:column}
-[data-depth]{transform:translate3d(calc(var(--mx,0) * var(--depth,0) * 1px),calc(var(--my,0) * var(--depth,0) * 1px),0)}
-
 .hero-inner{
   position:relative;z-index:2;flex:1;display:flex;align-items:center;
   padding-top:calc(env(safe-area-inset-top,0px) + var(--header-h));
@@ -261,7 +259,7 @@ ul,ol{padding:0;list-style:none}
 .mural-col:nth-child(even){animation-direction:reverse;animation-duration:58s}
 .mural-col:nth-child(3){animation-duration:38s}
 .mural-dim{opacity:.2}
-.mural-color{clip-path:circle(clamp(130px,15vw,230px) at var(--px,72%) var(--py,42%))}
+.mural-color{clip-path:circle(clamp(130px,15vw,230px) at 72% 42%)} /* the script moves it with the pointer */
 .hero-scrim{
   position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,var(--bg) 16%,color-mix(in srgb,var(--bg) 72%,transparent) 44%,transparent 72%);
@@ -653,5 +651,4 @@ html.motion-paused :is(.marquee-track,.status--live)::before,html.motion-paused 
   .motion-toggle{display:none}
   .js [data-reveal]{opacity:1;transform:none}
   .js [data-inview] .mask>span{transform:none}
-  [data-depth]{transform:none}
 }
