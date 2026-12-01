@@ -458,7 +458,7 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
   position:absolute;z-index:-1;right:-.06em;top:-.16em;pointer-events:none;
   font-size:clamp(14rem,36vw,34rem);font-weight:800;line-height:1;
   color:color-mix(in srgb,var(--tone-ink) 9%,transparent);
-  transform:translate3d(var(--lx,0px),0,0) rotate(-8deg);
+  transform:rotate(-8deg); /* the script slides it sideways in the projects row */
 }
 
 .work.is-horizontal{padding-block:0;height:var(--work-h,300vh);scroll-margin-top:0}
@@ -538,7 +538,7 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .is-picking .skill-list li.is-on{color:var(--fg);border-bottom-color:var(--accent)}
 .is-picking .skill-list li:not(.is-on) .marks{opacity:.3}
 .stack-bar{display:flex;flex-direction:column;gap:12px;margin-bottom:clamp(32px,4vw,52px)}
-.stack-chips{display:flex;flex-wrap:wrap;gap:10px}
+.stack-chips{display:flex;flex-wrap:wrap;gap:10px;min-height:44px}
 .stack-chip{
   display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;
   border:1px solid var(--line-2);border-radius:999px;font-size:15px;font-weight:600;
@@ -549,6 +549,7 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .stack-chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 .stack-readout{min-height:3em;font-size:15px;line-height:1.5;color:var(--fg-dim)}
 .no-js .stack-bar{display:none}
+.lang-pending body{opacity:0}
 /* on phones the list is long, so the project picker stays in reach while it scrolls */
 @media (max-width:560px){
   .stack-bar{
@@ -566,7 +567,7 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .contact{position:relative;isolation:isolate;color:var(--ink);padding-block:clamp(112px,18vh,200px)}
 .contact-bg{
   position:absolute;inset:0;z-index:-1;background:var(--accent);
-  transform:scale(var(--cs,1));border-radius:var(--cr,0px);transform-origin:50% 0;
+  transform-origin:50% 0; /* the script scales it in as the block arrives */
 }
 .contact .eyebrow{color:var(--ink)}
 .contact .eyebrow::before{background:var(--ink)}

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arthur Souza — Desenvolvedor front-end</title>
-<meta name="description" content="Desenvolvedor front-end: sites rápidos, acessíveis e com movimento, pensados para o seu negócio ser lembrado.">
+<title data-t>Arthur Souza — Desenvolvedor front-end</title>
+<meta name="description" content="Desenvolvedor front-end: sites rápidos, acessíveis e com movimento, pensados para o seu negócio ser lembrado." data-t-attrs="content">
 <meta name="theme-color" content="#0F1626">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arthur Souza — Desenvolvedor front-end">
-<meta property="og:description" content="Desenvolvedor front-end: sites rápidos, acessíveis e com movimento, pensados para o seu negócio ser lembrado.">
+<meta property="og:title" content="Arthur Souza — Desenvolvedor front-end" data-t-attrs="content">
+<meta property="og:description" content="Desenvolvedor front-end: sites rápidos, acessíveis e com movimento, pensados para o seu negócio ser lembrado." data-t-attrs="content">
 <meta property="og:url" content="https://pedroathur29.github.io/portfolio/">
 <link rel="canonical" href="https://pedroathur29.github.io/portfolio/">
 <meta property="og:locale" content="pt_BR">
@@ -18,7 +18,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Portfólio de Arthur Souza, desenvolvedor front-end, com telas dos projetos">
+<meta property="og:image:alt" content="Portfólio de Arthur Souza, desenvolvedor front-end, com telas dos projetos" data-t-attrs="content">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Arthur Souza","jobTitle":"Desenvolvedor front-end","url":"https://pedroathur29.github.io/portfolio/","address":{"@type":"PostalAddress","addressLocality":"Nova Odessa","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://github.com/pedroathur29"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236EE7C8'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%230F1626'%3EAS%3C/text%3E%3C/svg%3E">
@@ -28,6 +28,8 @@
   document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
   try { localStorage.removeItem('palette2'); } catch (e) {} // key left by the old colour menu
   try { if (localStorage.getItem('motion') === 'paused') document.documentElement.classList.add('motion-paused'); } catch (e) {}
+  // a returning English reader sees nothing until the English text is in place
+  try { if (localStorage.getItem('lang') === 'en') document.documentElement.classList.add('lang-pending'); } catch (e) {}
   // A refresh always starts at the top; links shared with #section still open there.
   try {
     history.scrollRestoration = 'manual';
@@ -37,12 +39,13 @@
       scrollTo(0, 0);
     }
   } catch (e) {}
-  setTimeout(function () { if (!window.__mainReady) document.documentElement.classList.add('reveal-all'); }, 2500);
+  setTimeout(function () { if (!window.__mainReady) document.documentElement.classList.add('reveal-all'); document.documentElement.classList.remove('lang-pending'); }, 2500);
 </script>
-<script src="assets/js/main.js" defer></script>
+<link rel="modulepreload" href="assets/js/work.js">
+<script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
-<a class="skip" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<a class="skip" href="#conteudo" data-t>Pular para o conteúdo</a>
 <div class="spotlight" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span></span></div>
 
@@ -52,23 +55,23 @@
       <span class="brand-mark" aria-hidden="true">AS</span>
       <span class="brand-name">Arthur Souza</span>
     </a>
-    <nav class="site-nav" aria-label="Principal" data-pt-label="Principal" data-en-label="Main">
+    <nav class="site-nav" aria-label="Principal" data-t-attrs="aria-label">
       <ul role="list">
-        <li><a href="#diferenciais" data-pt="Diferenciais" data-en="Why">Diferenciais</a></li>
-        <li><a href="#projetos" data-pt="Projetos" data-en="Work">Projetos</a></li>
-        <li><a href="#habilidades" data-pt="Habilidades" data-en="Skills">Habilidades</a></li>
-        <li><a href="#contato" data-pt="Contato" data-en="Contact">Contato</a></li>
+        <li><a href="#diferenciais" data-t>Diferenciais</a></li>
+        <li><a href="#projetos" data-t>Projetos</a></li>
+        <li><a href="#habilidades" data-t>Habilidades</a></li>
+        <li><a href="#contato" data-t>Contato</a></li>
       </ul>
     </nav>
     <div class="header-tools">
-      <button type="button" class="motion-toggle" aria-pressed="false" aria-label="Pausar animações" data-pt-label="Pausar animações" data-en-label="Pause animations"></button>
+      <button type="button" class="motion-toggle" aria-pressed="false" aria-label="Pausar animações" data-t-attrs="aria-label"></button>
       <div class="lang" role="group" aria-label="Idioma / Language">
         <button type="button" data-lang="pt" aria-pressed="true">PT</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu">
         <span class="menu-icon" aria-hidden="true"></span>
-        <span data-pt="Menu" data-en="Menu">Menu</span>
+        <span data-t>Menu</span>
       </button>
     </div>
   </div>
@@ -77,10 +80,10 @@
 <div class="mobile-menu" id="mobile-menu" hidden>
   <nav aria-label="Menu">
     <ol role="list">
-      <li style="--i:0"><a href="#diferenciais"><span class="mm-num">02</span><span data-pt="Diferenciais" data-en="Why">Diferenciais</span></a></li>
-      <li style="--i:1"><a href="#projetos"><span class="mm-num">03</span><span data-pt="Projetos" data-en="Work">Projetos</span></a></li>
-      <li style="--i:2"><a href="#habilidades"><span class="mm-num">04</span><span data-pt="Habilidades" data-en="Skills">Habilidades</span></a></li>
-      <li style="--i:3"><a href="#contato"><span class="mm-num">05</span><span data-pt="Contato" data-en="Contact">Contato</span></a></li>
+      <li style="--i:0"><a href="#diferenciais"><span class="mm-num">02</span><span data-t>Diferenciais</span></a></li>
+      <li style="--i:1"><a href="#projetos"><span class="mm-num">03</span><span data-t>Projetos</span></a></li>
+      <li style="--i:2"><a href="#habilidades"><span class="mm-num">04</span><span data-t>Habilidades</span></a></li>
+      <li style="--i:3"><a href="#contato"><span class="mm-num">05</span><span data-t>Contato</span></a></li>
     </ol>
   </nav>
   <div class="mm-foot">
@@ -114,7 +117,7 @@
 
       <div class="container hero-inner">
         <div class="hero-main">
-          <p class="hero-kicker"><span data-pt="Desenvolvedor front-end · Nova Odessa, SP" data-en="Front-end developer · Nova Odessa, SP">Desenvolvedor front-end · Nova Odessa, SP</span></p>
+          <p class="hero-kicker"><span data-t>Desenvolvedor front-end · Nova Odessa, SP</span></p>
           <div data-depth="8">
             <h1 class="hero-title" id="hero-title">
             <span class="sr-only">Arthur Souza</span>
@@ -122,10 +125,10 @@
             <span class="line" aria-hidden="true"><span class="hl"><span class="char" style="--i:7">S</span><span class="char" style="--i:8">o</span><span class="char" style="--i:9">u</span><span class="char" style="--i:10">z</span><span class="char" style="--i:11">a</span></span></span>
           </h1>
           </div>
-          <p class="hero-headline" data-pt="Seu negócio não é igual aos outros." data-en="Your business isn't like the others.">Seu negócio não é igual aos outros.</p>
+          <p class="hero-headline" data-t>Seu negócio não é igual aos outros.</p>
           <div class="hero-ctas">
             <a class="btn btn-primary" href="#projetos">
-              <span class="roll"><span data-pt="Ver na prática" data-en="See it live">Ver na prática</span></span>
+              <span class="roll"><span data-t>Ver na prática</span></span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
           </div>
@@ -142,28 +145,28 @@
         <span class="marquee-item">Interfaces</span><span class="marquee-sep"></span>
         <span class="marquee-item">Motion</span><span class="marquee-sep"></span>
         <span class="marquee-item">Performance</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-pt="Acessibilidade" data-en="Accessibility">Acessibilidade</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-pt="3D no navegador" data-en="3D in the browser">3D no navegador</span><span class="marquee-sep"></span>
+        <span class="marquee-item" data-t>Acessibilidade</span><span class="marquee-sep"></span>
+        <span class="marquee-item" data-t>3D no navegador</span><span class="marquee-sep"></span>
         <span class="marquee-item">Front-end</span><span class="marquee-sep"></span>
         <span class="marquee-item">Interfaces</span><span class="marquee-sep"></span>
         <span class="marquee-item">Motion</span><span class="marquee-sep"></span>
         <span class="marquee-item">Performance</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-pt="Acessibilidade" data-en="Accessibility">Acessibilidade</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-pt="3D no navegador" data-en="3D in the browser">3D no navegador</span><span class="marquee-sep"></span>
+        <span class="marquee-item" data-t>Acessibilidade</span><span class="marquee-sep"></span>
+        <span class="marquee-item" data-t>3D no navegador</span><span class="marquee-sep"></span>
         <span class="marquee-item">Front-end</span><span class="marquee-sep"></span>
       </div>
       <div class="marquee-group">
         <span class="marquee-item">Interfaces</span><span class="marquee-sep"></span>
         <span class="marquee-item">Motion</span><span class="marquee-sep"></span>
         <span class="marquee-item">Performance</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-pt="Acessibilidade" data-en="Accessibility">Acessibilidade</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-pt="3D no navegador" data-en="3D in the browser">3D no navegador</span><span class="marquee-sep"></span>
+        <span class="marquee-item" data-t>Acessibilidade</span><span class="marquee-sep"></span>
+        <span class="marquee-item" data-t>3D no navegador</span><span class="marquee-sep"></span>
         <span class="marquee-item">Front-end</span><span class="marquee-sep"></span>
         <span class="marquee-item">Interfaces</span><span class="marquee-sep"></span>
         <span class="marquee-item">Motion</span><span class="marquee-sep"></span>
         <span class="marquee-item">Performance</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-pt="Acessibilidade" data-en="Accessibility">Acessibilidade</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-pt="3D no navegador" data-en="3D in the browser">3D no navegador</span><span class="marquee-sep"></span>
+        <span class="marquee-item" data-t>Acessibilidade</span><span class="marquee-sep"></span>
+        <span class="marquee-item" data-t>3D no navegador</span><span class="marquee-sep"></span>
         <span class="marquee-item">Front-end</span><span class="marquee-sep"></span>
       </div>
     </div>
@@ -176,49 +179,47 @@
     <div class="container">
       <header class="section-head" data-inview>
         <div>
-          <span class="eyebrow" data-reveal>02 — <span data-pt="Diferenciais" data-en="Why">Diferenciais</span></span>
-          <h2 class="sr-only" id="about-title" data-pt="Diferenciais" data-en="Why it works">Diferenciais</h2>
+          <span class="eyebrow" data-reveal>02 — <span data-t>Diferenciais</span></span>
+          <h2 class="sr-only" id="about-title" data-t="Diferenciais (título da seção)">Diferenciais</h2>
         </div>
-        <p class="section-note" data-reveal style="--d:1" data-pt="Por que faz diferença" data-en="Why it matters">Por que faz diferença</p>
+        <p class="section-note" data-reveal style="--d:1" data-t>Por que faz diferença</p>
       </header>
 
-      <p class="statement" data-fill
-         data-pt="Um site tem *segundos* para convencer. Os detalhes certos fazem o visitante *ficar,* explorar e chamar você."
-         data-en="A website has *seconds* to convince. The right details make visitors *stay,* explore and get in touch.">Um site tem segundos para convencer. Os detalhes certos fazem o visitante ficar, explorar e chamar você.</p>
+      <p class="statement" data-fill="Um site tem *segundos* para convencer. Os detalhes certos fazem o visitante *ficar,* explorar e chamar você.">Um site tem segundos para convencer. Os detalhes certos fazem o visitante ficar, explorar e chamar você.</p>
 
       <div class="about-grid">
-        <p class="about-bio" data-reveal data-pt="Do primeiro esboço à última animação, cada escolha pensa em quem visita: abrir sem espera, funcionar em qualquer tela e deixar claro o próximo passo." data-en="From first sketch to final animation, every choice is about the visitor: no waiting, works on any screen and makes the next step obvious.">Do primeiro esboço à última animação, cada escolha pensa em quem visita: abrir sem espera, funcionar em qualquer tela e deixar claro o próximo passo.</p>
+        <p class="about-bio" data-reveal data-t>Do primeiro esboço à última animação, cada escolha pensa em quem visita: abrir sem espera, funcionar em qualquer tela e deixar claro o próximo passo.</p>
         <ul class="principles" role="list">
           <li class="principle principle--load">
             <div class="demo" data-demo="load">
               <div class="demo-stage" aria-hidden="true">
-                <figure class="race race--heavy"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-page"><b class="m-nav"></b><b class="m-pic"></b><b class="m-title"></b><b class="m-text"></b><b class="m-btn"></b></div></div><figcaption data-pt="Pesado" data-en="Heavy">Pesado</figcaption></figure>
-                <figure class="race race--light"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-page"><b class="m-nav"></b><b class="m-pic"></b><b class="m-title"></b><b class="m-text"></b><b class="m-btn"></b></div></div><figcaption data-pt="Leve" data-en="Light">Leve</figcaption></figure>
+                <figure class="race race--heavy"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-page"><b class="m-nav"></b><b class="m-pic"></b><b class="m-title"></b><b class="m-text"></b><b class="m-btn"></b></div></div><figcaption data-t>Pesado</figcaption></figure>
+                <figure class="race race--light"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-page"><b class="m-nav"></b><b class="m-pic"></b><b class="m-title"></b><b class="m-text"></b><b class="m-btn"></b></div></div><figcaption data-t>Leve</figcaption></figure>
               </div>
-              <div class="demo-controls"><button type="button" class="demo-btn" data-replay><span data-pt="Comparar de novo" data-en="Compare again">Comparar de novo</span></button></div>
+              <div class="demo-controls"><button type="button" class="demo-btn" data-replay><span data-t>Comparar de novo</span></button></div>
             </div>
-            <h3 data-pt="Abre sem enrolar" data-en="Loads without the wait">Abre sem enrolar</h3>
-            <p data-pt="Quem espera, desiste. Imagens leves e só o código necessário." data-en="People who wait, leave. Light images and only the code that is needed.">Quem espera, desiste. Imagens leves e só o código necessário.</p>
+            <h3 data-t>Abre sem enrolar</h3>
+            <p data-t>Quem espera, desiste. Imagens leves e só o código necessário.</p>
           </li>
           <li class="principle principle--adapt">
             <div class="demo" data-demo="adapt">
               <div class="demo-stage" aria-hidden="true">
                 <div class="adapt"><div class="adapt-screen"><div class="adapt-page"><b class="a-nav"></b><b class="a-pic"></b><span class="a-copy"><b></b><b></b><b class="a-btn"></b></span><span class="a-cards"><b></b><b></b><b></b></span></div></div></div>
               </div>
-              <div class="demo-controls"><button type="button" class="demo-btn" data-device="desk" aria-pressed="true"><span data-pt="Computador" data-en="Desktop">Computador</span></button><button type="button" class="demo-btn" data-device="phone" aria-pressed="false"><span data-pt="Celular" data-en="Phone">Celular</span></button></div>
+              <div class="demo-controls"><button type="button" class="demo-btn" data-device="desk" aria-pressed="true"><span data-t>Computador</span></button><button type="button" class="demo-btn" data-device="phone" aria-pressed="false"><span data-t>Celular</span></button></div>
             </div>
-            <h3 data-pt="Funciona para todo mundo" data-en="Works for everyone">Funciona para todo mundo</h3>
-            <p data-pt="Celular, computador ou teclado: texto fácil de ler e menos movimento para quem prefere." data-en="Phone, desktop or keyboard: readable text, and less motion for those who prefer it.">Celular, computador ou teclado: texto fácil de ler e menos movimento para quem prefere.</p>
+            <h3 data-t>Funciona para todo mundo</h3>
+            <p data-t>Celular, computador ou teclado: texto fácil de ler e menos movimento para quem prefere.</p>
           </li>
           <li class="principle principle--guide">
             <div class="demo" data-demo="guide">
               <div class="demo-stage" aria-hidden="true">
-                <div class="mini guide"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-page"><b class="g-1"></b><b class="g-2"></b><b class="g-3"></b><span class="g-btn" data-pt="Chamar no WhatsApp" data-en="Message on WhatsApp">Chamar no WhatsApp</span></div></div>
+                <div class="mini guide"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-page"><b class="g-1"></b><b class="g-2"></b><b class="g-3"></b><span class="g-btn" data-t>Chamar no WhatsApp</span></div></div>
               </div>
-              <div class="demo-controls"><button type="button" class="demo-btn" data-replay><span data-pt="Ver de novo" data-en="Watch again">Ver de novo</span></button></div>
+              <div class="demo-controls"><button type="button" class="demo-btn" data-replay><span data-t>Ver de novo</span></button></div>
             </div>
-            <h3 data-pt="Fica na memória" data-en="Sticks in memory">Fica na memória</h3>
-            <p data-pt="Movimento na medida, que guia o olhar sem esconder o que importa." data-en="Just enough motion to guide the eye without hiding what matters.">Movimento na medida, que guia o olhar sem esconder o que importa.</p>
+            <h3 data-t>Fica na memória</h3>
+            <p data-t>Movimento na medida, que guia o olhar sem esconder o que importa.</p>
           </li>
         </ul>
       </div>
@@ -231,33 +232,33 @@
     <div class="work-pin">
       <div class="work-track">
         <header class="work-intro">
-          <span class="eyebrow">03 — <span data-pt="Projetos" data-en="Work">Projetos</span></span>
-          <h2 class="section-title" id="work-title" data-pt="Veja funcionando" data-en="See them working">Veja funcionando</h2>
-          <p class="section-note" data-pt="Três para experimentar, dois a caminho" data-en="Three to try, two on the way">Três para experimentar, dois a caminho</p>
+          <span class="eyebrow">03 — <span data-t>Projetos</span></span>
+          <h2 class="section-title" id="work-title" data-t>Veja funcionando</h2>
+          <p class="section-note" data-t>Três para experimentar, dois a caminho</p>
         </header>
 
         <article class="panel" id="proj-estadio" data-id="estadio" tabindex="-1" style="--tone:#35C477" aria-labelledby="name-estadio">
           <header class="panel-head">
-            <p class="panel-top"><span>01 / 03</span><span data-pt="Ingressos (demo)" data-en="Ticketing (demo)">Ingressos (demo)</span></p>
+            <p class="panel-top"><span>01 / 03</span><span data-t>Ingressos (demo)</span></p>
             <h3 class="panel-name" id="name-estadio">Estádio</h3>
           </header>
           <div class="panel-body">
             <a class="cover" href="https://pedroathur29.github.io/Estadio/" target="_blank" rel="noopener" tabindex="-1">
-              <img src="assets/img/projetos/estadio-inicio.webp" srcset="assets/img/projetos/estadio-inicio-640.webp 640w, assets/img/projetos/estadio-inicio-960.webp 960w, assets/img/projetos/estadio-inicio.webp 1280w" sizes="(min-width: 1500px) 760px, (min-width: 901px) 45vw, calc(100vw - 100px)" width="1280" height="800" loading="lazy" decoding="async" alt="Tela inicial do Arena Pass com o estádio em 3D" data-pt-alt="Tela inicial do Arena Pass com o estádio em 3D" data-en-alt="Arena Pass home screen with the 3D stadium">
+              <img src="assets/img/projetos/estadio-inicio.webp" srcset="assets/img/projetos/estadio-inicio-640.webp 640w, assets/img/projetos/estadio-inicio-960.webp 960w, assets/img/projetos/estadio-inicio.webp 1280w" sizes="(min-width: 1500px) 760px, (min-width: 901px) 45vw, calc(100vw - 100px)" width="1280" height="800" loading="lazy" decoding="async" alt="Tela inicial do Arena Pass com o estádio em 3D" data-t-attrs="alt">
             </a>
             <div class="panel-text">
-              <p class="panel-desc" data-pt="Escolha o setor, espie a vista do assento e simule a compra em um estádio 3D. Demonstração Arena Pass, sem vendas reais." data-en="Pick a section, peek at the view from your seat and simulate a purchase in a 3D stadium. Arena Pass demo, no real sales.">Escolha o setor, espie a vista do assento e simule a compra em um estádio 3D. Demonstração Arena Pass, sem vendas reais.</p>
+              <p class="panel-desc" data-t>Escolha o setor, espie a vista do assento e simule a compra em um estádio 3D. Demonstração Arena Pass, sem vendas reais.</p>
               <dl class="panel-case">
-                <div><dt data-pt="Desafio" data-en="Challenge">Desafio</dt>
-                <dd data-pt="Um estádio inteiro em 3D rodando no navegador." data-en="A whole 3D stadium running in the browser.">Um estádio inteiro em 3D rodando no navegador.</dd></div>
-                <div><dt data-pt="Solução" data-en="Solution">Solução</dt>
-                <dd data-pt="Modelo gerado por código, com mais de 16 mil cadeiras instanciadas e mapa plano para aparelhos sem 3D." data-en="A model generated by code, with over 16,000 instanced seats and a flat map for devices without 3D.">Modelo gerado por código, com mais de 16 mil cadeiras instanciadas e mapa plano para aparelhos sem 3D.</dd></div>
+                <div><dt data-t>Desafio</dt>
+                <dd data-t>Um estádio inteiro em 3D rodando no navegador.</dd></div>
+                <div><dt data-t>Solução</dt>
+                <dd data-t>Modelo gerado por código, com mais de 16 mil cadeiras instanciadas e mapa plano para aparelhos sem 3D.</dd></div>
               </dl>
               <dl class="panel-meta">
-                    <dt data-pt="Status" data-en="Status">Status</dt><dd><span class="status status--live"><span data-pt="No ar" data-en="Live">No ar</span></span></dd>
-                    <dt data-pt="Tecnologia" data-en="Tech">Tecnologia</dt><dd>React · Three.js</dd>
+                    <dt data-t>Status</dt><dd><span class="status status--live"><span data-t>No ar</span></span></dd>
+                    <dt data-t>Tecnologia</dt><dd>React · Three.js</dd>
                   </dl>
-              <a class="btn btn-visit" href="https://pedroathur29.github.io/Estadio/" target="_blank" rel="noopener"><span class="roll"><span data-pt="Visitar o site" data-en="Visit the site">Visitar o site</span></span><span aria-hidden="true">↗</span><span class="sr-only"> — Estádio</span></a>
+              <a class="btn btn-visit" href="https://pedroathur29.github.io/Estadio/" target="_blank" rel="noopener"><span class="roll"><span data-t>Visitar o site</span></span><span aria-hidden="true">↗</span><span class="sr-only"> — Estádio</span></a>
             </div>
           </div>
           <span class="p-letter" aria-hidden="true">E</span>
@@ -265,26 +266,26 @@
 
         <article class="panel" id="proj-dgl" data-id="dgl" tabindex="-1" style="--tone:#FF7448" aria-labelledby="name-dgl">
           <header class="panel-head">
-            <p class="panel-top"><span>02 / 03</span><span data-pt="Site institucional" data-en="Business website">Site institucional</span></p>
+            <p class="panel-top"><span>02 / 03</span><span data-t>Site institucional</span></p>
             <h3 class="panel-name" id="name-dgl">DGL Telhadista</h3>
           </header>
           <div class="panel-body">
             <a class="cover" href="https://pedroathur29.github.io/DGL-Telhadista/" target="_blank" rel="noopener" tabindex="-1">
-              <img src="assets/img/projetos/dgl-inicio.webp" srcset="assets/img/projetos/dgl-inicio-640.webp 640w, assets/img/projetos/dgl-inicio-960.webp 960w, assets/img/projetos/dgl-inicio.webp 1280w" sizes="(min-width: 1500px) 760px, (min-width: 901px) 45vw, calc(100vw - 100px)" width="1280" height="800" loading="lazy" decoding="async" alt="Tela inicial da DGL Telhadista: Telhados no prazo" data-pt-alt="Tela inicial da DGL Telhadista: Telhados no prazo" data-en-alt="DGL Telhadista home screen with a 3D house">
+              <img src="assets/img/projetos/dgl-inicio.webp" srcset="assets/img/projetos/dgl-inicio-640.webp 640w, assets/img/projetos/dgl-inicio-960.webp 960w, assets/img/projetos/dgl-inicio.webp 1280w" sizes="(min-width: 1500px) 760px, (min-width: 901px) 45vw, calc(100vw - 100px)" width="1280" height="800" loading="lazy" decoding="async" alt="Tela inicial da DGL Telhadista: Telhados no prazo" data-t-attrs="alt">
             </a>
             <div class="panel-text">
-              <p class="panel-desc" data-pt="Um telhado em 3D logo de cara e o orçamento a um toque no WhatsApp. Feito para uma empresa real de telhados." data-en="A 3D roof up front and a quote one tap away on WhatsApp. Built for a real roofing company.">Um telhado em 3D logo de cara e o orçamento a um toque no WhatsApp. Feito para uma empresa real de telhados.</p>
+              <p class="panel-desc" data-t>Um telhado em 3D logo de cara e o orçamento a um toque no WhatsApp. Feito para uma empresa real de telhados.</p>
               <dl class="panel-case">
-                <div><dt data-pt="Desafio" data-en="Challenge">Desafio</dt>
-                <dd data-pt="Mostrar a casa em 3D sem travar em aparelhos mais simples." data-en="Showing the 3D house without stalling on modest devices.">Mostrar a casa em 3D sem travar em aparelhos mais simples.</dd></div>
-                <div><dt data-pt="Solução" data-en="Solution">Solução</dt>
-                <dd data-pt="O 3D carrega depois da página e ajusta a qualidade ao aparelho. Sem placa de vídeo, entram imagens." data-en="The 3D loads after the page and adapts its quality to the device. With no graphics card, images step in.">O 3D carrega depois da página e ajusta a qualidade ao aparelho. Sem placa de vídeo, entram imagens.</dd></div>
+                <div><dt data-t>Desafio</dt>
+                <dd data-t>Mostrar a casa em 3D sem travar em aparelhos mais simples.</dd></div>
+                <div><dt data-t>Solução</dt>
+                <dd data-t>O 3D carrega depois da página e ajusta a qualidade ao aparelho. Sem placa de vídeo, entram imagens.</dd></div>
               </dl>
               <dl class="panel-meta">
-                    <dt data-pt="Status" data-en="Status">Status</dt><dd><span class="status status--live"><span data-pt="No ar" data-en="Live">No ar</span></span></dd>
-                    <dt data-pt="Tecnologia" data-en="Tech">Tecnologia</dt><dd>Three.js · GSAP</dd>
+                    <dt data-t>Status</dt><dd><span class="status status--live"><span data-t>No ar</span></span></dd>
+                    <dt data-t>Tecnologia</dt><dd>Three.js · GSAP</dd>
                   </dl>
-              <a class="btn btn-visit" href="https://pedroathur29.github.io/DGL-Telhadista/" target="_blank" rel="noopener"><span class="roll"><span data-pt="Visitar o site" data-en="Visit the site">Visitar o site</span></span><span aria-hidden="true">↗</span><span class="sr-only"> — DGL Telhadista</span></a>
+              <a class="btn btn-visit" href="https://pedroathur29.github.io/DGL-Telhadista/" target="_blank" rel="noopener"><span class="roll"><span data-t>Visitar o site</span></span><span aria-hidden="true">↗</span><span class="sr-only"> — DGL Telhadista</span></a>
             </div>
           </div>
           <span class="p-letter" aria-hidden="true">D</span>
@@ -292,43 +293,43 @@
 
         <article class="panel" id="proj-ella" data-id="ella" tabindex="-1" style="--tone:#D9B8F0" aria-labelledby="name-ella">
           <header class="panel-head">
-            <p class="panel-top"><span>03 / 03</span><span data-pt="Boutique virtual" data-en="Online boutique">Boutique virtual</span></p>
+            <p class="panel-top"><span>03 / 03</span><span data-t>Boutique virtual</span></p>
             <h3 class="panel-name" id="name-ella">Ella's &amp; Co.</h3>
           </header>
           <div class="panel-body">
             <a class="cover" href="https://pedroathur29.github.io/ellaseco/" target="_blank" rel="noopener" tabindex="-1">
-              <img src="assets/img/projetos/ella-inicio.webp" srcset="assets/img/projetos/ella-inicio-640.webp 640w, assets/img/projetos/ella-inicio-960.webp 960w, assets/img/projetos/ella-inicio.webp 1280w" sizes="(min-width: 1500px) 760px, (min-width: 901px) 45vw, calc(100vw - 100px)" width="1280" height="800" loading="lazy" decoding="async" alt="Tela inicial da Ella’s &amp; Co. com as peças da boutique" data-pt-alt="Tela inicial da Ella’s &amp; Co. com as peças da boutique" data-en-alt="Ella’s &amp; Co. home screen with the boutique pieces">
+              <img src="assets/img/projetos/ella-inicio.webp" srcset="assets/img/projetos/ella-inicio-640.webp 640w, assets/img/projetos/ella-inicio-960.webp 960w, assets/img/projetos/ella-inicio.webp 1280w" sizes="(min-width: 1500px) 760px, (min-width: 901px) 45vw, calc(100vw - 100px)" width="1280" height="800" loading="lazy" decoding="async" alt="Tela inicial da Ella’s &amp; Co. com as peças da boutique" data-t-attrs="alt">
             </a>
             <div class="panel-text">
-              <p class="panel-desc" data-pt="Das peças direto para a conversa no WhatsApp. A vitrine de uma boutique real de Nova Odessa, em fase final." data-en="From the pieces straight into a WhatsApp chat. The showcase of a real Nova Odessa boutique, nearly finished.">Das peças direto para a conversa no WhatsApp. A vitrine de uma boutique real de Nova Odessa, em fase final.</p>
+              <p class="panel-desc" data-t>Das peças direto para a conversa no WhatsApp. A vitrine de uma boutique real de Nova Odessa, em fase final.</p>
               <dl class="panel-case">
-                <div><dt data-pt="Desafio" data-en="Challenge">Desafio</dt>
-                <dd data-pt="Fotos das peças com boa qualidade sem deixar o site lento." data-en="Good-quality product photos without slowing the site down.">Fotos das peças com boa qualidade sem deixar o site lento.</dd></div>
-                <div><dt data-pt="Solução" data-en="Solution">Solução</dt>
-                <dd data-pt="Cada foto das peças em dois tamanhos WebP, com as primeiras baixadas antes das outras." data-en="Each product photo in two WebP sizes, with the first ones downloaded ahead of the rest.">Cada foto das peças em dois tamanhos WebP, com as primeiras baixadas antes das outras.</dd></div>
+                <div><dt data-t>Desafio</dt>
+                <dd data-t>Fotos das peças com boa qualidade sem deixar o site lento.</dd></div>
+                <div><dt data-t>Solução</dt>
+                <dd data-t>Cada foto das peças em dois tamanhos WebP, com as primeiras baixadas antes das outras.</dd></div>
               </dl>
               <dl class="panel-meta">
-                    <dt data-pt="Status" data-en="Status">Status</dt><dd><span class="status"><span data-pt="Em finalização" data-en="Being finished">Em finalização</span></span></dd>
-                    <dt data-pt="Tecnologia" data-en="Tech">Tecnologia</dt><dd>HTML · CSS · JavaScript</dd>
+                    <dt data-t>Status</dt><dd><span class="status"><span data-t>Em finalização</span></span></dd>
+                    <dt data-t>Tecnologia</dt><dd>HTML · CSS · JavaScript</dd>
                   </dl>
-              <a class="btn btn-visit" href="https://pedroathur29.github.io/ellaseco/" target="_blank" rel="noopener"><span class="roll"><span data-pt="Visitar o site" data-en="Visit the site">Visitar o site</span></span><span aria-hidden="true">↗</span><span class="sr-only"> — Ella's &amp; Co.</span></a>
+              <a class="btn btn-visit" href="https://pedroathur29.github.io/ellaseco/" target="_blank" rel="noopener"><span class="roll"><span data-t>Visitar o site</span></span><span aria-hidden="true">↗</span><span class="sr-only"> — Ella's &amp; Co.</span></a>
             </div>
           </div>
           <span class="p-letter" aria-hidden="true">E</span>
         </article>
 
         <article class="panel panel-soon" id="proj-embreve" data-id="embreve" aria-labelledby="name-embreve">
-          <h3 class="soon-title" id="name-embreve" data-pt="Em breve" data-en="Coming soon">Em breve</h3>
+          <h3 class="soon-title" id="name-embreve" data-t>Em breve</h3>
           <ul class="soon-list" role="list">
             <li class="soon-card" id="proj-aurelle" style="--tone:#FFB0C8">
-              <p class="soon-top"><span data-pt="Loja virtual" data-en="Online store">Loja virtual</span><span class="status"><span data-pt="Em planejamento" data-en="Planned">Em planejamento</span></span></p>
+              <p class="soon-top"><span data-t>Loja virtual</span><span class="status"><span data-t>Em planejamento</span></span></p>
               <h4>AURELLE</h4>
-              <p data-pt="Uma loja em que a vitrine chama atenção e a compra não atrapalha." data-en="A store where the window draws you in and checkout stays out of the way.">Uma loja em que a vitrine chama atenção e a compra não atrapalha.</p>
+              <p data-t>Uma loja em que a vitrine chama atenção e a compra não atrapalha.</p>
             </li>
             <li class="soon-card" id="proj-verita" style="--tone:#F4E3B8">
-              <p class="soon-top"><span data-pt="Restaurante" data-en="Restaurant">Restaurante</span><span class="status"><span data-pt="Em planejamento" data-en="Planned">Em planejamento</span></span></p>
+              <p class="soon-top"><span data-t>Restaurante</span><span class="status"><span data-t>Em planejamento</span></span></p>
               <h4>VÉRITÀ</h4>
-              <p data-pt="Um restaurante que abre o apetite antes da mesa, com reserva em poucos toques." data-en="A restaurant that whets the appetite, with booking in a few taps.">Um restaurante que abre o apetite antes da mesa, com reserva em poucos toques.</p>
+              <p data-t>Um restaurante que abre o apetite antes da mesa, com reserva em poucos toques.</p>
             </li>
           </ul>
         </article>
@@ -343,26 +344,21 @@
     <div class="container">
       <header class="section-head" data-inview>
         <div>
-          <span class="eyebrow" data-reveal>04 — <span data-pt="Habilidades" data-en="Skills">Habilidades</span></span>
-          <h2 class="section-title" id="skills-title" data-inview><span class="mask"><span data-pt="O que sustenta cada site" data-en="What holds each site up">O que sustenta cada site</span></span></h2>
+          <span class="eyebrow" data-reveal>04 — <span data-t>Habilidades</span></span>
+          <h2 class="section-title" id="skills-title" data-inview><span class="mask"><span data-t>O que sustenta cada site</span></span></h2>
         </div>
-        <p class="section-note" data-reveal style="--d:1" data-pt="Tecnologia escolhida pelo que o projeto pede" data-en="Technology chosen by what the project needs">Tecnologia escolhida pelo que o projeto pede</p>
+        <p class="section-note" data-reveal style="--d:1" data-t>Tecnologia escolhida pelo que o projeto pede</p>
       </header>
 
       <div class="stack-bar">
-        <ul class="stack-chips" role="list">
-          <li><button type="button" class="stack-chip" data-project="estadio" aria-pressed="false" style="--tone:#35C477"><span data-pt="Estádio" data-en="Estádio">Estádio</span></button></li>
-          <li><button type="button" class="stack-chip" data-project="dgl" aria-pressed="false" style="--tone:#FF7448"><span data-pt="DGL Telhadista" data-en="DGL Telhadista">DGL Telhadista</span></button></li>
-          <li><button type="button" class="stack-chip" data-project="ella" aria-pressed="false" style="--tone:#D9B8F0"><span data-pt="Ella's &amp; Co." data-en="Ella's &amp; Co.">Ella's &amp; Co.</span></button></li>
-          <li><button type="button" class="stack-chip" data-project="site" aria-pressed="false" style="--tone:var(--accent)"><span data-pt="Este site" data-en="This site">Este site</span></button></li>
-        </ul>
+        <ul class="stack-chips" role="list"></ul>
         <p class="stack-readout"></p>
         <p class="sr-only" id="stack-status" role="status"></p>
       </div>
 
       <div class="skills-grid">
         <div class="skill-group" data-reveal style="--d:0">
-          <h3 class="skill-cat"><span class="cat-key" aria-hidden="true">A</span><span data-pt="Linguagens" data-en="Languages">Linguagens</span></h3>
+          <h3 class="skill-cat"><span class="cat-key" aria-hidden="true">A</span><span data-t>Linguagens</span></h3>
           <ul class="skill-list" role="list">
             <li data-used="estadio dgl ella site"><button type="button"><span>HTML</span></button></li>
             <li data-used="estadio dgl ella site"><button type="button"><span>CSS</span></button></li>
@@ -370,14 +366,14 @@
           </ul>
         </div>
         <div class="skill-group" data-reveal style="--d:1">
-          <h3 class="skill-cat"><span class="cat-key" aria-hidden="true">B</span><span data-pt="Frameworks e bibliotecas" data-en="Frameworks &amp; libraries">Frameworks e bibliotecas</span></h3>
+          <h3 class="skill-cat"><span class="cat-key" aria-hidden="true">B</span><span data-t>Frameworks e bibliotecas</span></h3>
           <ul class="skill-list" role="list">
             <li data-used="estadio"><button type="button"><span>React</span></button></li>
             <li data-used="estadio dgl"><button type="button"><span>Three.js</span></button></li>
           </ul>
         </div>
         <div class="skill-group" data-reveal style="--d:2">
-          <h3 class="skill-cat"><span class="cat-key" aria-hidden="true">C</span><span data-pt="Ferramentas" data-en="Tools">Ferramentas</span></h3>
+          <h3 class="skill-cat"><span class="cat-key" aria-hidden="true">C</span><span data-t>Ferramentas</span></h3>
           <ul class="skill-list" role="list">
             <li data-used="estadio dgl ella site"><button type="button"><span>Git</span></button></li>
             <li data-used="estadio dgl ella site"><button type="button"><span>GitHub</span></button></li>
@@ -385,12 +381,12 @@
           </ul>
         </div>
         <div class="skill-group" data-reveal style="--d:3">
-          <h3 class="skill-cat"><span class="cat-key" aria-hidden="true">D</span><span data-pt="Práticas" data-en="Practices">Práticas</span></h3>
+          <h3 class="skill-cat"><span class="cat-key" aria-hidden="true">D</span><span data-t>Práticas</span></h3>
           <ul class="skill-list" role="list">
-            <li data-used="estadio dgl ella site"><button type="button"><span data-pt="Acessibilidade" data-en="Accessibility">Acessibilidade</span></button></li>
-            <li data-used="estadio dgl ella site"><button type="button"><span data-pt="Performance web" data-en="Web performance">Performance web</span></button></li>
-            <li data-used="estadio dgl ella site"><button type="button"><span data-pt="Design responsivo" data-en="Responsive design">Design responsivo</span></button></li>
-            <li data-used="dgl ella site"><button type="button"><span data-pt="SEO técnico" data-en="Technical SEO">SEO técnico</span></button></li>
+            <li data-used="estadio dgl ella site"><button type="button"><span data-t>Acessibilidade</span></button></li>
+            <li data-used="estadio dgl ella site"><button type="button"><span data-t>Performance web</span></button></li>
+            <li data-used="estadio dgl ella site"><button type="button"><span data-t>Design responsivo</span></button></li>
+            <li data-used="dgl ella site"><button type="button"><span data-t>SEO técnico</span></button></li>
           </ul>
         </div>
       </div>
@@ -401,22 +397,22 @@
   <section class="contact" id="contato" aria-labelledby="contact-title" data-inview>
     <div class="contact-bg" aria-hidden="true"></div>
     <div class="container">
-      <span class="eyebrow">05 — <span data-pt="Contato" data-en="Contact">Contato</span></span>
+      <span class="eyebrow">05 — <span data-t>Contato</span></span>
       <h2 class="contact-title" id="contact-title">
-        <span class="mask"><span data-pt="Sua ideia merece" data-en="Your idea deserves">Sua ideia merece</span></span>
-        <span class="mask"><span data-pt="sair do papel." data-en="to go live.">sair do papel.</span></span>
+        <span class="mask"><span data-t>Sua ideia merece</span></span>
+        <span class="mask"><span data-t>sair do papel.</span></span>
       </h2>
-      <p class="contact-lede" data-reveal data-pt="Loja, restaurante, serviço ou algo novo: conte o que você precisa. Tudo começa com uma mensagem." data-en="Store, restaurant, service or something new: say what you need. It all starts with one message.">Loja, restaurante, serviço ou algo novo: conte o que você precisa. Tudo começa com uma mensagem.</p>
+      <p class="contact-lede" data-reveal data-t>Loja, restaurante, serviço ou algo novo: conte o que você precisa. Tudo começa com uma mensagem.</p>
       <div class="contact-actions" data-reveal style="--d:1">
         <a class="email-link" id="email-link" href="mailto:arthurmoiadesouza@gmail.com">arthurmoiadesouza@gmail.com</a>
         <button type="button" class="btn btn-ink" id="copy-email" data-email="arthurmoiadesouza@gmail.com" hidden>
-          <span class="roll"><span data-pt="Copiar e-mail" data-en="Copy email">Copiar e-mail</span></span>
+          <span class="roll"><span data-t>Copiar e-mail</span></span>
         </button>
         <span class="sr-only" aria-live="polite" id="copy-status"></span>
       </div>
       <ul class="contact-links" role="list" data-reveal style="--d:2">
         <li><a class="link-u" href="https://github.com/pedroathur29" target="_blank" rel="noopener"><span class="roll"><span>GitHub ↗</span></span></a></li>
-        <li><a class="link-u" href="#inicio"><span class="roll"><span data-pt="Voltar ao topo ↑" data-en="Back to top ↑">Voltar ao topo ↑</span></span></a></li>
+        <li><a class="link-u" href="#inicio"><span class="roll"><span data-t>Voltar ao topo ↑</span></span></a></li>
       </ul>
     </div>
   </section>
@@ -426,8 +422,8 @@
 <footer class="site-footer">
   <div class="container">
     <span>© 2026 Arthur Souza</span>
-    <span data-pt="HTML, CSS e JavaScript — sem framework" data-en="HTML, CSS and JavaScript — no framework">HTML, CSS e JavaScript — sem framework</span>
-    <a href="https://github.com/pedroathur29/portfolio" target="_blank" rel="noopener" data-pt="Código no GitHub ↗" data-en="Source on GitHub ↗">Código no GitHub ↗</a>
+    <span data-t>HTML, CSS e JavaScript — sem framework</span>
+    <a href="https://github.com/pedroathur29/portfolio" target="_blank" rel="noopener" data-t>Código no GitHub ↗</a>
   </div>
 </footer>
 

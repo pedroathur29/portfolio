@@ -1,550 +1,424 @@
-(() => {
-  'use strict';
-  window.__mainReady = true;
+/* Entry point. Everything the first screen needs lives here; the rest is loaded when it is about to be seen:
+     work.js   projects row (loaded with this file)
+     demos.js  the three small demos in "Diferenciais"
+     skills.js project/technology links in "Habilidades"
+     i18n/en.js  English text
+   Sections below: helpers · language · statement · scroll frame · opening · marquee · reveal ·
+   pause · contact · menu · spotlight · lazy parts · start. */
 
-  const root = document.documentElement;
-  const $ = (s, c = document) => c.querySelector(s);
-  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+import initWork from './work.js';
 
-  let lang = 'pt';
-  let menuOpen = false;
-  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => location.reload());
+window.__mainReady = true; // tells the page's safety timer that scripts arrived
 
-  /* One rAF loop shared by every smoothed effect; it sleeps once nothing moves. */
-  const tickers = new Set();
-  let ticking = false;
-  const wake = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
-  function frame() {
-    let busy = false;
-    tickers.forEach((fn) => { if (fn()) busy = true; });
-    if (busy) requestAnimationFrame(frame); else ticking = false;
+const root = document.documentElement;
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => location.reload());
+
+/* ---------- smoothing loop: one requestAnimationFrame loop for every eased effect; it sleeps when nothing moves ---------- */
+const tickers = new Set();
+let ticking = false;
+const wake = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+function frame() {
+  let busy = false;
+  tickers.forEach((fn) => { if (fn()) busy = true; });
+  if (busy) requestAnimationFrame(frame); else ticking = false;
+}
+
+/* ---------- language ----------
+   Portuguese is the text in index.html. English comes from i18n/en.js, keyed by the Portuguese text.
+     data-t               the element's text is translatable (value = optional key when the text alone is ambiguous)
+     data-t-attrs="a b"   these attributes are translatable (alt, aria-label, content)
+     data-fill="..."      the scroll-lit statement (its *emphasis* markers are part of the key) */
+const state = { lang: 'pt' };
+let dict = null;
+const langListeners = [];
+const onLang = (fn) => langListeners.push(fn);
+const tr = (pt) => (state.lang === 'en' && dict && dict[pt] != null ? dict[pt] : pt);
+
+const texts = $$('[data-t]').map((el) => ({ el, pt: el.textContent.trim(), key: el.getAttribute('data-t') || el.textContent.trim() }));
+const attrs = $$('[data-t-attrs]').map((el) => ({ el, list: el.dataset.tAttrs.split(' ').map((name) => [name, el.getAttribute(name)]) }));
+
+const readLang = () => { try { return localStorage.getItem('lang'); } catch (e) { return null; } };
+const saveLang = (l) => { try { localStorage.setItem('lang', l); } catch (e) { /* storage blocked */ } };
+
+let dictRequest = null;
+function loadDict() {
+  if (!dictRequest) dictRequest = import('./i18n/en.js').then((m) => { dict = m.default; }).catch(() => { dict = null; });
+  return dictRequest;
+}
+
+function applyLang(l) {
+  state.lang = l === 'en' && dict ? 'en' : 'pt';
+  root.lang = state.lang === 'pt' ? 'pt-BR' : 'en';
+  texts.forEach(({ el, key }) => { el.textContent = tr(key); });
+  attrs.forEach(({ el, list }) => list.forEach(([name, pt]) => el.setAttribute(name, tr(pt))));
+  $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
+  buildStatement();
+  langListeners.forEach((fn) => fn());
+}
+
+// Both languages reserve the same space, so switching never moves anything.
+function lockLangSizes() {
+  if (!dict) return;
+  const boxes = texts
+    .filter(({ el }) => !el.closest('.marquee, .mobile-menu, head'))
+    .map(({ el, key, pt }) => ({ el, key, pt, box: el.parentElement.classList.contains('roll') ? el.parentElement : el, w: 0, h: 0 }));
+  boxes.forEach((b) => {
+    b.box.style.minWidth = '';
+    b.box.style.minHeight = '';
+    if (getComputedStyle(b.box).display === 'inline') b.box.style.display = 'inline-block'; // min sizes need a box
+  });
+  [false, true].forEach((en) => {
+    boxes.forEach((b) => { b.el.textContent = en && dict[b.key] != null ? dict[b.key] : b.pt; });
+    boxes.forEach((b) => { b.w = Math.max(b.w, b.box.offsetWidth); b.h = Math.max(b.h, b.box.offsetHeight); });
+  });
+  boxes.forEach((b) => {
+    b.el.textContent = tr(b.key);
+    if (b.w) b.box.style.minWidth = b.w + 'px';
+    if (b.h) b.box.style.minHeight = b.h + 'px';
+  });
+  buildStatement();
+}
+
+$$('.lang button').forEach((b) => b.addEventListener('click', async () => {
+  if (b.dataset.lang === 'en') await loadDict();
+  applyLang(b.dataset.lang);
+  saveLang(state.lang);
+  work.layout();
+}));
+
+/* ---------- statement: words light up as the section scrolls ---------- */
+const statement = $('[data-fill]');
+let words = [];
+let lit = -1;
+
+function buildStatement() {
+  if (!statement) return;
+  const text = tr(statement.dataset.fill);
+  statement.textContent = '';
+  const frag = document.createDocumentFragment();
+  text.split(/\s+/).forEach((raw, i, arr) => {
+    const span = document.createElement('span');
+    span.className = raw.startsWith('*') ? 'w w-accent' : 'w';
+    span.textContent = raw.replace(/\*/g, '');
+    frag.appendChild(span);
+    if (i < arr.length - 1) frag.appendChild(document.createTextNode(' '));
+  });
+  statement.appendChild(frag);
+  words = $$('.w', statement);
+  lit = -1;
+  if (reduced) words.forEach((w) => w.classList.add('is-lit'));
+  else fillStatement(statement.getBoundingClientRect());
+}
+
+function fillStatement(r) {
+  if (!words.length || reduced) return;
+  const start = innerHeight * 0.85;
+  const end = innerHeight * 0.35;
+  const next = Math.round(clamp((start - r.top) / (r.height + start - end), 0, 1) * words.length);
+  if (next === lit) return;
+  const [from, to] = lit < 0 ? [0, words.length] : [Math.min(lit, next), Math.max(lit, next)];
+  for (let i = from; i < to; i++) words[i].classList.toggle('is-lit', i < next);
+  lit = next;
+}
+
+/* ---------- scroll frame: every scroll-linked effect, reads first and writes after ---------- */
+const header = $('.site-header');
+const bar = $('.progress span');
+const contact = $('.contact');
+const contactBg = $('.contact-bg');
+const workSurface = $('.work-bg');
+let lastY = scrollY;
+let dir = 1;
+let scrollQueued = false;
+let menuOpen = false;
+
+const easeOut = (p) => 1 - Math.pow(1 - p, 3);
+// how far a block has opened as it comes up from the bottom of the screen
+const entering = (r) => clamp((innerHeight - r.top) / (innerHeight * 0.75), 0, 1);
+
+const work = initWork({ $, $$, clamp, root, reduced });
+
+function onScrollFrame() {
+  scrollQueued = false;
+  // reads
+  const y = scrollY;
+  const max = root.scrollHeight - innerHeight;
+  const statementRect = statement ? statement.getBoundingClientRect() : null;
+  const contactRect = contact && !reduced ? contact.getBoundingClientRect() : null;
+  const snap = work.read();
+  const headerHasFocus = !!header && header.contains(document.activeElement);
+  // writes
+  const dy = y - lastY;
+  lastY = y;
+  if (bar) bar.style.transform = `scaleX(${max > 0 ? (y / max).toFixed(4) : 0})`;
+  if (header) {
+    header.classList.toggle('is-scrolled', y > 16);
+    if (!menuOpen && !headerHasFocus) {
+      if (dy > 4 && y > innerHeight * 0.5) header.classList.add('is-hidden');
+      else if (dy < -4 || y <= innerHeight * 0.5) header.classList.remove('is-hidden');
+    }
   }
-
-  /* ---------- statement: words light up as the section scrolls ---------- */
-  const statement = $('[data-fill]');
-  let words = [];
-
-  function buildStatement() {
-    if (!statement) return;
-    const text = statement.getAttribute('data-' + lang) || statement.textContent;
-    statement.textContent = '';
-    const frag = document.createDocumentFragment();
-    text.split(/\s+/).forEach((raw, i, arr) => {
-      const span = document.createElement('span');
-      span.className = raw.startsWith('*') ? 'w w-accent' : 'w';
-      span.textContent = raw.replace(/\*/g, '');
-      frag.appendChild(span);
-      if (i < arr.length - 1) frag.appendChild(document.createTextNode(' '));
-    });
-    statement.appendChild(frag);
-    words = $$('.w', statement);
-    updateFill();
+  if (dy !== 0) { dir = dy > 0 ? 1 : -1; marqueeKick(dy); }
+  if (statementRect) fillStatement(statementRect);
+  if (contactRect && contactBg) {
+    // the contact block opens up as it arrives
+    const e = easeOut(entering(contactRect));
+    contactBg.style.transform = `scale(${(0.9 + 0.1 * e).toFixed(4)})`;
+    contactBg.style.borderRadius = ((1 - e) * 36).toFixed(1) + 'px';
   }
-
-  function updateFill() {
-    if (!words.length) return;
-    if (reduced) { words.forEach((w) => w.classList.add('is-lit')); return; }
-    const r = statement.getBoundingClientRect();
-    const start = innerHeight * 0.85;
-    const end = innerHeight * 0.35;
-    const p = clamp((start - r.top) / (r.height + start - end), 0, 1);
-    const lit = Math.round(p * words.length);
-    words.forEach((w, i) => w.classList.toggle('is-lit', i < lit));
-  }
-
-  /* ---------- both languages reserve the same space, so switching moves nothing ---------- */
-  function lockLangSizes() {
-    const items = $$('[data-pt]').filter((el) => !el.closest('.marquee, .mobile-menu'));
-    const boxes = items.map((el) => {
-      const box = el.parentElement.classList.contains('roll') ? el.parentElement : el;
-      return { el, box, w: 0, h: 0 };
-    });
-    // min-width/height are ignored by plain inline boxes.
-    boxes.forEach((b) => {
-      b.box.style.minWidth = '';
-      b.box.style.minHeight = '';
-      if (getComputedStyle(b.box).display === 'inline') b.box.style.display = 'inline-block';
-    });
-    ['pt', 'en'].forEach((l) => {
-      boxes.forEach((b) => { const v = b.el.getAttribute('data-' + l); if (v != null) b.el.textContent = v.replace(/\*/g, ''); });
-      boxes.forEach((b) => { b.w = Math.max(b.w, b.box.offsetWidth); b.h = Math.max(b.h, b.box.offsetHeight); });
-    });
-    boxes.forEach((b) => {
-      const v = b.el.getAttribute('data-' + lang);
-      if (v != null && !b.el.hasAttribute('data-fill')) b.el.textContent = v;
-      if (b.w) b.box.style.minWidth = b.w + 'px';
-      if (b.h) b.box.style.minHeight = b.h + 'px';
-    });
-    buildStatement();
-  }
-
-  /* ---------- i18n ---------- */
-  const TITLES = {
-    pt: 'Arthur Souza — Desenvolvedor front-end',
-    en: 'Arthur Souza — Front-end developer',
-  };
-  const readLang = () => { try { return localStorage.getItem('lang'); } catch (e) { return null; } };
-  const saveLang = (l) => { try { localStorage.setItem('lang', l); } catch (e) { /* storage blocked */ } };
-
-  function applyLang(l) {
-    lang = l === 'en' ? 'en' : 'pt';
-    root.lang = lang === 'pt' ? 'pt-BR' : 'en';
-    document.title = TITLES[lang];
-    $$('[data-pt]').forEach((el) => {
-      if (el.hasAttribute('data-fill')) return;
-      const v = el.getAttribute('data-' + lang);
-      if (v != null) el.textContent = v;
-    });
-    $$('[data-pt-label]').forEach((el) => el.setAttribute('aria-label', el.getAttribute('data-' + lang + '-label')));
-    $$('[data-pt-alt]').forEach((el) => { el.alt = el.getAttribute('data-' + lang + '-alt'); });
-    $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    buildStatement();
-  }
-
-  $$('.lang button').forEach((b) => b.addEventListener('click', () => {
-    applyLang(b.dataset.lang);
-    saveLang(lang);
-    renderStack();
-    layoutWork();
-  }));
-
-  /* ---------- header, progress bar and every scroll-linked effect ---------- */
-  const header = $('.site-header');
-  const bar = $('.progress span');
-  const contact = $('.contact');
-  let lastY = scrollY;
-  let dir = 1;
-  let scrollQueued = false;
-
-  const easeOut = (p) => 1 - Math.pow(1 - p, 3);
-  // how far a block has opened as it comes up from the bottom of the screen
-  const entering = (r) => clamp((innerHeight - r.top) / (innerHeight * 0.75), 0, 1);
-
-  function updateContact() {
-    if (!contact || reduced) return;
-    const e = easeOut(entering(contact.getBoundingClientRect()));
-    contact.style.setProperty('--cs', (0.9 + 0.1 * e).toFixed(4));
-    contact.style.setProperty('--cr', ((1 - e) * 36).toFixed(1) + 'px');
-  }
-
-  // The projects surface opens to full width on the way in and folds back on the way out.
-  const workSurface = $('.work-bg');
-  function updateSurface() {
-    if (!workSurface || reduced) return;
-    const r = workSurface.parentElement.getBoundingClientRect();
-    const leaving = clamp((r.bottom - innerHeight * 0.25) / (innerHeight * 0.75), 0, 1);
-    const e = easeOut(Math.min(entering(r), leaving));
+  if (snap && workSurface && !reduced) {
+    // the projects surface opens to full width on the way in and folds back on the way out
+    const leaving = clamp((snap.r.bottom - innerHeight * 0.25) / (innerHeight * 0.75), 0, 1);
+    const e = easeOut(Math.min(entering(snap.r), leaving));
     workSurface.style.transform = `scaleX(${(0.88 + 0.12 * e).toFixed(4)})`;
     workSurface.style.borderRadius = ((1 - e) * 44).toFixed(1) + 'px';
   }
+  work.write(snap);
+}
+const onScroll = () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScrollFrame); } };
 
-  /* ---------- projects: pinned horizontal scroll on large screens ---------- */
-  const work = $('.work');
-  const workTrack = $('.work-track');
-  const workBar = $('.work-bar span');
-  const panels = $$('.panel');
-  const wideMq = matchMedia('(min-width: 901px) and (min-height: 560px)');
-  let travel = 0;
+if (header) header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 
-  const pin = $('.work-pin');
-  const viewH = () => pin.offsetHeight;
-  let lastPanel = null;
-
-  function panelTop(panel) {
-    const x = clamp(panel.offsetLeft - (root.clientWidth - panel.offsetWidth) / 2, 0, travel);
-    return work.getBoundingClientRect().top + scrollY + (x / travel) * (work.offsetHeight - viewH());
-  }
-  function goToPanel(panel, behavior) {
-    pin.scrollLeft = 0;
-    scrollTo({ top: panelTop(panel), behavior });
-  }
-
-  function layoutWork() {
-    if (!work) return;
-    const on = wideMq.matches && !reduced;
-    const keep = on !== work.classList.contains('is-horizontal') ? lastPanel : null;
-    work.classList.toggle('is-horizontal', on);
-    if (!on) {
-      travel = 0;
-      work.style.removeProperty('--work-h');
-      workTrack.style.transform = '';
-      panels.forEach((p) => p.style.removeProperty('--lx'));
-      if (keep) keep.scrollIntoView({ behavior: 'auto' });
-      return;
-    }
-    travel = Math.max(0, workTrack.scrollWidth - root.clientWidth);
-    work.style.setProperty('--work-h', travel + viewH() + 'px');
-    if (keep) goToPanel(keep, 'auto');
-    updateWork();
-  }
-  function updateWork() {
-    const r = work.getBoundingClientRect();
-    const inView = r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5;
-    if (travel) {
-      const p = clamp(-r.top / Math.max(1, r.height - viewH()), 0, 1);
-      workTrack.style.transform = `translate3d(${(-p * travel).toFixed(1)}px,0,0)`;
-      if (workBar) workBar.style.transform = `scaleX(${p.toFixed(4)})`;
-    }
-    if (!inView) { lastPanel = null; return; }
-    let best = Infinity;
-    panels.forEach((panel) => {
-      const b = panel.getBoundingClientRect();
-      const d = Math.hypot(b.left + b.width / 2 - innerWidth / 2, b.top + b.height / 2 - innerHeight / 2);
-      if (d < best) { best = d; lastPanel = panel; }
-      if (travel && b.right > 0 && b.left < innerWidth) {
-        panel.style.setProperty('--lx', ((b.left + b.width / 2 - innerWidth / 2) * 0.18).toFixed(1) + 'px');
-      }
-    });
-  }
-
-  // Anchors point at vertical positions; inside the pinned section they must become horizontal progress.
-  function goToHash() {
-    const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
-    if (!target) return;
-    if (travel && target.classList.contains('panel')) goToPanel(target, 'auto');
-    else target.scrollIntoView({ behavior: 'auto' });
-  }
-
-  /* ---------- opening: the light that follows the pointer, and a slight depth on the title ----------
-     Both are written straight onto the elements they move. Setting a custom property on a parent made the
-     browser re-check every element below it on each frame. */
-  const pinEl = $('.hero-pin');
-  const lightEl = $('.mural-color');
-  const depthEls = $$('[data-depth]').map((el) => ({ el, depth: parseFloat(el.dataset.depth) || 0 }));
-  if (pinEl && finePointer && !reduced) {
-    let x = innerWidth * 0.72; let y = innerHeight * 0.42; let tx = x; let ty = y; // light
-    let dx = 0; let dy = 0; let tdx = 0; let tdy = 0; // depth, -1..1
-    pinEl.addEventListener('pointermove', (e) => {
-      const r = pinEl.getBoundingClientRect();
-      tx = e.clientX - r.left; ty = e.clientY - r.top;
-      tdx = (tx / r.width) * 2 - 1; tdy = (ty / r.height) * 2 - 1;
-      wake();
-    });
-    pinEl.addEventListener('pointerleave', () => { tdx = 0; tdy = 0; wake(); });
-    tickers.add(() => {
-      x = lerp(x, tx, 0.14);
-      y = lerp(y, ty, 0.14);
-      dx = lerp(dx, tdx, 0.07);
-      dy = lerp(dy, tdy, 0.07);
-      if (lightEl) lightEl.style.clipPath = `circle(${clamp(innerWidth * 0.15, 130, 230)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
-      depthEls.forEach(({ el, depth }) => { el.style.transform = `translate3d(${(dx * depth).toFixed(2)}px,${(dy * depth).toFixed(2)}px,0)`; });
-      return Math.abs(x - tx) > 0.3 || Math.abs(y - ty) > 0.3 || Math.abs(dx - tdx) > 0.0005 || Math.abs(dy - tdy) > 0.0005;
-    });
-  }
-
-  function onScrollFrame() {
-    scrollQueued = false;
-    const y = scrollY;
-    const dy = y - lastY;
-    lastY = y;
-    const max = root.scrollHeight - innerHeight;
-    if (bar) bar.style.transform = `scaleX(${max > 0 ? (y / max).toFixed(4) : 0})`;
-    if (header) {
-      header.classList.toggle('is-scrolled', y > 16);
-      if (!menuOpen && !header.contains(document.activeElement)) {
-        if (dy > 4 && y > innerHeight * 0.5) header.classList.add('is-hidden');
-        else if (dy < -4 || y <= innerHeight * 0.5) header.classList.remove('is-hidden');
-      }
-    }
-    if (dy !== 0) { dir = dy > 0 ? 1 : -1; marqueeKick(dy); }
-    updateFill();
-    updateContact();
-    updateSurface();
-    updateWork();
-  }
-  const onScroll = () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScrollFrame); } };
-
-  if (header) header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
-
-  /* ---------- marquee: speeds up with scroll velocity and follows its direction ---------- */
-  const track = $('.marquee-track');
-  let mAnim = null;
-  let mRate = 1;
-  let mBoost = 0;
-  if (track && !reduced && track.getAnimations) {
-    mAnim = track.getAnimations()[0] || null;
-    // Start deep into the timeline so a negative playbackRate never hits the start and stops.
-    if (mAnim) mAnim.currentTime = 80000 * 500;
-  }
-  function marqueeKick(dy) {
-    if (!mAnim) return;
-    mBoost = clamp(mBoost + Math.abs(dy) * 0.03, 0, 6);
+/* ---------- opening: the light that follows the pointer, and a slight depth on the title ----------
+   Both are written straight onto the elements they move. Setting a custom property on a parent made the
+   browser re-check every element below it on each frame. */
+const pinEl = $('.hero-pin');
+const lightEl = $('.mural-color');
+const depthEls = $$('[data-depth]').map((el) => ({ el, depth: parseFloat(el.dataset.depth) || 0 }));
+if (pinEl && finePointer && !reduced) {
+  let x = innerWidth * 0.72; let y = innerHeight * 0.42; let tx = x; let ty = y; // light
+  let dx = 0; let dy = 0; let tdx = 0; let tdy = 0; // depth, -1..1
+  pinEl.addEventListener('pointermove', (e) => {
+    const r = pinEl.getBoundingClientRect();
+    tx = e.clientX - r.left; ty = e.clientY - r.top;
+    tdx = (tx / r.width) * 2 - 1; tdy = (ty / r.height) * 2 - 1;
     wake();
-  }
-  if (mAnim) {
-    tickers.add(() => {
-      mBoost = lerp(mBoost, 0, 0.05);
-      mRate = lerp(mRate, dir * (1 + mBoost), 0.12);
-      mAnim.playbackRate = mRate;
-      return mBoost > 0.01 || Math.abs(mRate - dir) > 0.01;
-    });
-  }
+  });
+  pinEl.addEventListener('pointerleave', () => { tdx = 0; tdy = 0; wake(); });
+  tickers.add(() => {
+    x = lerp(x, tx, 0.14);
+    y = lerp(y, ty, 0.14);
+    dx = lerp(dx, tdx, 0.07);
+    dy = lerp(dy, tdy, 0.07);
+    if (lightEl) lightEl.style.clipPath = `circle(${clamp(innerWidth * 0.15, 130, 230)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
+    depthEls.forEach(({ el, depth }) => { el.style.transform = `translate3d(${(dx * depth).toFixed(2)}px,${(dy * depth).toFixed(2)}px,0)`; });
+    return Math.abs(x - tx) > 0.3 || Math.abs(y - ty) > 0.3 || Math.abs(dx - tdx) > 0.0005 || Math.abs(dy - tdy) > 0.0005;
+  });
+}
 
-  /* ---------- reveal on scroll + nav scrollspy ---------- */
-  const revealTargets = $$('[data-reveal], [data-inview]');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+/* ---------- marquee: speeds up with scroll velocity and follows its direction ---------- */
+const track = $('.marquee-track');
+let mAnim = null;
+let mRate = 1;
+let mBoost = 0;
+if (track && !reduced && track.getAnimations) {
+  mAnim = track.getAnimations()[0] || null;
+  // start deep into the timeline so a negative playbackRate never reaches the start and stops
+  if (mAnim) mAnim.currentTime = 80000 * 500;
+}
+function marqueeKick(dy) {
+  if (!mAnim) return;
+  mBoost = clamp(mBoost + Math.abs(dy) * 0.03, 0, 6);
+  wake();
+}
+if (mAnim) {
+  tickers.add(() => {
+    mBoost = lerp(mBoost, 0, 0.05);
+    mRate = lerp(mRate, dir * (1 + mBoost), 0.12);
+    mAnim.playbackRate = mRate;
+    return mBoost > 0.01 || Math.abs(mRate - dir) > 0.01;
+  });
+}
+
+/* ---------- reveal on scroll + which nav link is current ---------- */
+const revealTargets = $$('[data-reveal], [data-inview]');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  revealTargets.forEach((el) => io.observe(el));
+
+  const navLinks = $$('.site-nav a');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach((a) => {
+        const on = a.getAttribute('href') === '#' + en.target.id;
+        a.classList.toggle('is-active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    revealTargets.forEach((el) => io.observe(el));
-
-    const navLinks = $$('.site-nav a');
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        navLinks.forEach((a) => {
-          const on = a.getAttribute('href') === '#' + en.target.id;
-          a.classList.toggle('is-active', on);
-          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    $$('main > section[id]').forEach((s) => spy.observe(s));
-  } else {
-    revealTargets.forEach((el) => el.classList.add('is-in'));
-  }
-
-  // Keyboard focus on or inside a panel scrolls the page to that panel.
-  panels.forEach((panel) => panel.addEventListener('focusin', (e) => {
-    if (travel && e.target.matches(':focus-visible')) goToPanel(panel, 'auto');
-  }));
-
-  addEventListener('hashchange', goToHash);
-
-  /* ---------- infinite animations rest when off screen, or on request ---------- */
-  if ('IntersectionObserver' in window) {
-    const rest = new IntersectionObserver((entries) => {
-      entries.forEach((en) => en.target.classList.toggle('is-offscreen', !en.isIntersecting));
     });
-    $$('.hero, .marquee, .panel').forEach((el) => rest.observe(el));
-  }
-  const motionBtn = $('.motion-toggle');
-  if (motionBtn) {
-    motionBtn.setAttribute('aria-pressed', String(root.classList.contains('motion-paused')));
-    motionBtn.addEventListener('click', () => {
-      const paused = root.classList.toggle('motion-paused');
-      motionBtn.setAttribute('aria-pressed', String(paused));
-      try { localStorage.setItem('motion', paused ? 'paused' : 'on'); } catch (e) { /* storage blocked */ }
-    });
-  }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  $$('main > section[id]').forEach((s) => spy.observe(s));
 
-  /* ---------- contact: copy email ---------- */
-  const copyBtn = $('#copy-email');
-  const emailLink = $('#email-link');
-  const email = copyBtn ? copyBtn.dataset.email : '';
-  if (copyBtn && email) {
-    copyBtn.hidden = false;
-    if (emailLink) { emailLink.textContent = email; emailLink.href = 'mailto:' + email; }
-    const label = $('.roll > span', copyBtn);
-    const status = $('#copy-status');
-    copyBtn.addEventListener('click', async () => {
-      let ok = false;
-      try { await navigator.clipboard.writeText(email); ok = true; } catch (e) {
-        if (emailLink) {
-          const range = document.createRange();
-          range.selectNodeContents(emailLink);
-          const sel = getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-        }
+  // infinite animations rest while their block is off screen
+  const rest = new IntersectionObserver((entries) => {
+    entries.forEach((en) => en.target.classList.toggle('is-offscreen', !en.isIntersecting));
+  });
+  $$('.hero, .marquee, .panel').forEach((el) => rest.observe(el));
+} else {
+  revealTargets.forEach((el) => el.classList.add('is-in'));
+}
+
+addEventListener('hashchange', () => work.goToHash());
+
+/* ---------- pause: stops everything that moves on its own (the rule is in the CSS) ---------- */
+const motionBtn = $('.motion-toggle');
+if (motionBtn) {
+  motionBtn.setAttribute('aria-pressed', String(root.classList.contains('motion-paused')));
+  motionBtn.addEventListener('click', () => {
+    const paused = root.classList.toggle('motion-paused');
+    motionBtn.setAttribute('aria-pressed', String(paused));
+    try { localStorage.setItem('motion', paused ? 'paused' : 'on'); } catch (e) { /* storage blocked */ }
+  });
+}
+
+/* ---------- contact: copy e-mail ---------- */
+const copyBtn = $('#copy-email');
+const emailLink = $('#email-link');
+const email = copyBtn ? copyBtn.dataset.email : '';
+if (copyBtn && email) {
+  copyBtn.hidden = false;
+  if (emailLink) { emailLink.textContent = email; emailLink.href = 'mailto:' + email; }
+  const label = $('.roll > span', copyBtn);
+  const status = $('#copy-status');
+  const labelKey = texts.find((t) => t.el === label).key;
+  copyBtn.addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(email); ok = true; } catch (e) {
+      if (emailLink) {
+        const range = document.createRange();
+        range.selectNodeContents(emailLink);
+        const sel = getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
       }
-      const msg = ok
-        ? (lang === 'pt' ? 'E-mail copiado' : 'Email copied')
-        : (lang === 'pt' ? 'Selecionado — use Ctrl+C' : 'Selected — press Ctrl+C');
-      label.textContent = msg;
-      if (status) status.textContent = msg;
-      clearTimeout(copyBtn._reset);
-      copyBtn._reset = setTimeout(() => { label.textContent = label.getAttribute('data-' + lang); }, 2200);
-    });
-  }
-
-  /* ---------- mobile menu ---------- */
-  const menuBtn = $('.menu-toggle');
-  const menu = $('#mobile-menu');
-  function setMenu(open) {
-    menuOpen = open;
-    menuBtn.setAttribute('aria-expanded', String(open));
-    document.body.classList.toggle('menu-open', open);
-    $$('main, .site-footer, .skip').forEach((el) => { el.inert = open; });
-    if (open) {
-      menu.hidden = false;
-      if (header) header.classList.remove('is-hidden');
-      requestAnimationFrame(() => menu.classList.add('is-open'));
-      const first = $('a', menu);
-      if (first) first.focus({ preventScroll: true });
-    } else {
-      menu.classList.remove('is-open');
-      setTimeout(() => { if (!menuOpen) menu.hidden = true; }, reduced ? 0 : 380);
     }
-  }
-  if (menuBtn && menu) {
-    menuBtn.addEventListener('click', () => setMenu(!menuOpen));
-    $('.brand').addEventListener('click', () => { if (menuOpen) setMenu(false); });
-    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menuOpen) { setMenu(false); menuBtn.focus(); }
-    });
-    matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches && menuOpen) setMenu(false); });
-  }
-
-  /* ---------- spotlight follows the pointer ---------- */
-  const spot = $('.spotlight');
-  if (spot && finePointer && !reduced) {
-    let x = innerWidth * 0.28; let y = innerHeight * 0.32; let tx = x; let ty = y;
-    addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; wake(); }, { passive: true });
-    tickers.add(() => {
-      x = lerp(x, tx, 0.1);
-      y = lerp(y, ty, 0.1);
-      spot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      return Math.abs(x - tx) > 0.3 || Math.abs(y - ty) > 0.3;
-    });
-  }
-
-  /* ---------- differentials: small demos that play once in view, and again on request ---------- */
-  const demos = $$('.demo');
-  const play = (demo) => {
-    demo.classList.remove('is-waiting', 'is-playing');
-    void demo.offsetWidth; // restart the CSS animations
-    demo.classList.add('is-playing');
-  };
-  const setDevice = (demo, device) => {
-    demo.classList.toggle('is-phone', device === 'phone');
-    $$('[data-device]', demo).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.device === device)));
-  };
-  demos.forEach((demo) => {
-    const replay = $('[data-replay]', demo);
-    if (replay) replay.addEventListener('click', () => play(demo));
-    $$('[data-device]', demo).forEach((b) => b.addEventListener('click', () => {
-      demo.dataset.touched = '1';
-      setDevice(demo, b.dataset.device);
-    }));
+    const msg = ok ? tr('E-mail copiado') : tr('Selecionado — use Ctrl+C');
+    label.textContent = msg;
+    if (status) status.textContent = msg;
+    clearTimeout(copyBtn._reset);
+    copyBtn._reset = setTimeout(() => { label.textContent = tr(labelKey); }, 2200);
   });
-  if ('IntersectionObserver' in window && !reduced) {
-    const seen = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        const demo = en.target;
-        seen.unobserve(demo);
-        if (demo.dataset.demo !== 'adapt') play(demo);
-        else setTimeout(() => { if (!demo.dataset.touched) setDevice(demo, 'phone'); }, 1400);
-      });
-    }, { threshold: 0.6 });
-    demos.forEach((demo) => {
-      if (demo.dataset.demo !== 'adapt') demo.classList.add('is-waiting');
-      seen.observe(demo);
-    });
+}
+
+/* ---------- mobile menu ---------- */
+const menuBtn = $('.menu-toggle');
+const menu = $('#mobile-menu');
+function setMenu(open) {
+  menuOpen = open;
+  menuBtn.setAttribute('aria-expanded', String(open));
+  document.body.classList.toggle('menu-open', open);
+  $$('main, .site-footer, .skip').forEach((el) => { el.inert = open; });
+  if (open) {
+    menu.hidden = false;
+    if (header) header.classList.remove('is-hidden');
+    requestAnimationFrame(() => menu.classList.add('is-open'));
+    const first = $('a', menu);
+    if (first) first.focus({ preventScroll: true });
+  } else {
+    menu.classList.remove('is-open');
+    setTimeout(() => { if (!menuOpen) menu.hidden = true; }, reduced ? 0 : 380);
   }
-
-  /* ---------- skills: which projects use each one, in both directions ---------- */
-  const stack = $('#habilidades');
-  const chips = $$('.stack-chip');
-  const skillItems = $$('.skill-list li[data-used]');
-  const readout = $('.stack-readout');
-  const status = $('#stack-status');
-  let pinnedPick = null;
-  let hoverPick = null;
-
-  skillItems.forEach((li) => {
-    const marks = document.createElement('span');
-    marks.className = 'marks';
-    marks.setAttribute('aria-hidden', 'true');
-    li.dataset.used.split(' ').forEach((id) => {
-      const chip = chips.find((x) => x.dataset.project === id);
-      if (!chip) return;
-      const mark = document.createElement('i');
-      mark.dataset.project = id;
-      mark.style.background = chip.style.getPropertyValue('--tone');
-      marks.appendChild(mark);
-    });
-    // the coloured shapes are decoration; assistive tech gets the same information as words
-    const said = document.createElement('span');
-    said.className = 'sr-only';
-    li._said = said;
-    $('button', li).append(marks, said);
+}
+if (menuBtn && menu) {
+  menuBtn.addEventListener('click', () => setMenu(!menuOpen));
+  $('.brand').addEventListener('click', () => { if (menuOpen) setMenu(false); });
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuOpen) { setMenu(false); menuBtn.focus(); }
   });
-  let saidLang = '';
-  function updateSaid() {
-    if (saidLang === lang) return;
-    saidLang = lang;
-    skillItems.forEach((li) => {
-      const names = li.dataset.used.split(' ').map((id) => chips.find((x) => x.dataset.project === id)).filter(Boolean).map((x) => x.textContent.trim());
-      li._said.textContent = (lang === 'pt' ? ' Usado em: ' : ' Used in: ') + names.join(', ') + '.';
-    });
-  }
+  matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches && menuOpen) setMenu(false); });
+}
 
-  function renderStack() {
-    if (!stack || !readout) return;
-    updateSaid();
-    const pick = hoverPick || pinnedPick;
-    const isChip = !!pick && pick.classList.contains('stack-chip');
-    stack.classList.toggle('is-picking', !!pick);
-    skillItems.forEach((li) => {
-      const on = !!pick && (isChip ? li.dataset.used.split(' ').includes(pick.dataset.project) : li.contains(pick));
-      li.classList.toggle('is-on', on);
-      $('button', li).setAttribute('aria-pressed', String(!!pinnedPick && li.contains(pinnedPick)));
-    });
-    const ids = pick && !isChip ? pick.parentElement.dataset.used.split(' ') : [];
-    chips.forEach((chip) => {
-      chip.classList.toggle('is-on', !!pick && (chip === pick || ids.includes(chip.dataset.project)));
-      chip.setAttribute('aria-pressed', String(chip === pinnedPick));
-    });
-    let text = lang === 'pt'
-      ? 'Escolha um projeto ou uma tecnologia para ver a ligação.'
-      : 'Pick a project or a technology to see how they connect.';
-    if (isChip) {
-      const name = pick.textContent.trim().replace(/\.$/, '');
-      text = lang === 'pt' ? `Em destaque: o que foi usado em ${name}.` : `Highlighted: what went into ${name}.`;
-    } else if (pick) {
-      const names = chips.filter((x) => ids.includes(x.dataset.project)).map((x) => x.textContent.trim());
-      const skill = $('span', pick).textContent;
-      text = `${skill}: ${names.join(', ')}.`;
-    }
-    readout.textContent = text;
-  }
-
-  chips.concat(skillItems.map((li) => $('button', li))).forEach((el) => {
-    el.addEventListener('click', () => {
-      pinnedPick = pinnedPick === el ? null : el;
-      hoverPick = null;
-      renderStack();
-      if (status) status.textContent = readout.textContent; // announced on click only, not on every hover
-    });
-    if (finePointer) {
-      el.addEventListener('pointerenter', () => { hoverPick = el; renderStack(); });
-      el.addEventListener('pointerleave', () => { hoverPick = null; renderStack(); });
-    }
-    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) { hoverPick = el; renderStack(); } });
-    el.addEventListener('blur', () => { if (hoverPick === el) { hoverPick = null; renderStack(); } });
+/* ---------- spotlight: a soft light follows the pointer across the page ---------- */
+const spot = $('.spotlight');
+if (spot && finePointer && !reduced) {
+  let x = innerWidth * 0.28; let y = innerHeight * 0.32; let tx = x; let ty = y;
+  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; wake(); }, { passive: true });
+  tickers.add(() => {
+    x = lerp(x, tx, 0.1);
+    y = lerp(y, ty, 0.1);
+    spot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    return Math.abs(x - tx) > 0.3 || Math.abs(y - ty) > 0.3;
   });
+}
 
-  /* ---------- init ---------- */
-  const saved = readLang();
-  applyLang(saved || 'pt');
-  renderStack();
-  layoutWork();
-  onScrollFrame();
-  wideMq.addEventListener('change', layoutWork);
-  addEventListener('resize', layoutWork, { passive: true });
-  let lockedWidth = innerWidth;
-  addEventListener('resize', () => {
-    if (innerWidth === lockedWidth) return;
-    lockedWidth = innerWidth;
+/* ---------- parts loaded when they are about to be seen ---------- */
+// what the lazy parts may use; relock() re-measures language sizes after a part adds content that takes room
+const ctx = {
+  $, $$, clamp, lerp, root, reduced, finePointer, state, tr, onLang,
+  relock: () => { lockLangSizes(); work.layout(); onScrollFrame(); },
+};
+
+function whenNear(selector, margin, load) {
+  const el = $(selector);
+  if (!el) return;
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((en) => en.isIntersecting)) { io.disconnect(); load(); }
+  }, { rootMargin: margin + 'px 0px' });
+  io.observe(el);
+}
+
+// the demos that wait for their first play are hidden until then
+if ('IntersectionObserver' in window && !reduced) {
+  $$('.demo').forEach((demo) => { if (demo.dataset.demo !== 'adapt') demo.classList.add('is-waiting'); });
+}
+whenNear('.about-grid', 400, () => {
+  import('./demos.js').then((m) => m.default(ctx)).catch(() => $$('.demo').forEach((d) => d.classList.remove('is-waiting')));
+});
+whenNear('#habilidades', 700, () => {
+  import('./skills.js').then((m) => m.default(ctx)).catch(() => { /* the lists still read fine without the links */ });
+});
+
+/* ---------- start ---------- */
+applyLang('pt');
+if (readLang() === 'en') {
+  loadDict().then(() => {
+    applyLang('en');
     lockLangSizes();
-    renderStack();
-    layoutWork();
-  }, { passive: true });
-  // Re-apply an incoming anchor once fonts and images have settled the layout.
-  const fontsDone = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  const loaded = new Promise((done) => {
-    if (document.readyState === 'complete') done(); else addEventListener('load', done, { once: true });
+    work.layout();
+    onScrollFrame();
+  }).finally(() => root.classList.remove('lang-pending'));
+}
+work.layout();
+onScrollFrame();
+
+// one place handles every window change: language sizes only when the width changed, then the projects row
+let resizeQueued = false;
+let lockedWidth = innerWidth;
+function onResize() {
+  if (resizeQueued) return;
+  resizeQueued = true;
+  requestAnimationFrame(() => {
+    resizeQueued = false;
+    const anchor = work.current(); // the project on screen before the window changed
+    if (innerWidth !== lockedWidth) { lockedWidth = innerWidth; lockLangSizes(); }
+    work.layout(anchor);
+    onScrollFrame();
   });
-  Promise.all([fontsDone, loaded]).then(() => { lockLangSizes(); renderStack(); layoutWork(); requestAnimationFrame(goToHash); });
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll, { passive: true });
-})();
+}
+addEventListener('resize', onResize, { passive: true });
+addEventListener('scroll', onScroll, { passive: true });
+
+// once fonts and images have settled the layout: reserve language sizes (English loads now if it has not yet)
+// and re-apply an incoming link such as #projetos
+const fontsDone = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+const loaded = new Promise((done) => {
+  if (document.readyState === 'complete') done(); else addEventListener('load', done, { once: true });
+});
+Promise.all([fontsDone, loaded]).then(() => loadDict()).then(() => {
+  lockLangSizes();
+  work.layout();
+  onScrollFrame();
+  requestAnimationFrame(() => work.goToHash());
+});
