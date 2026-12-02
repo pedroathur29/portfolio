@@ -584,6 +584,20 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .cover img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:filter .2s ease}
 .cover:hover img{filter:brightness(1.08)}
 
+/* the same site on a phone, over the corner of the picture (decorative: the picture already carries the description) */
+.cover{position:relative}
+.cover .phone{position:absolute;aspect-ratio:1 / 2;border:2px solid rgba(255,255,255,.22);pointer-events:none}
+.panel:not(.panel-soon) .cover img.phone{
+  width:calc((100% - 2 * var(--pad)) * .22);height:auto;aspect-ratio:1 / 2;border-radius:12px;
+  right:calc(var(--pad) + 3%);bottom:calc(clamp(20px,6vw,36px) + 12px);
+}
+.work.is-horizontal .panel:not(.panel-soon) .cover img.phone{
+  --iw:min(100cqw,160cqh);
+  width:calc(var(--iw) * .17);height:auto;aspect-ratio:1 / 2;border-radius:12px;
+  right:calc((100cqw - var(--iw)) / 2 + var(--iw) * .035);
+  bottom:calc((100cqh - var(--iw) * .625) / 2 + var(--iw) * .04);
+}
+
 /* planned work sits together in one smaller panel */
 .panel-soon{display:flex;flex-direction:column;gap:20px;background:var(--bg);color:var(--fg);border:1px solid var(--line)}
 .soon-title{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1}
