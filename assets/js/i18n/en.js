@@ -79,7 +79,7 @@ export default {
   "Tela inicial da DGL Telhadista: Telhados no prazo": "DGL Telhadista home screen with a 3D house",
   "Tela inicial da Ella’s & Co. com as peças da boutique": "Ella’s & Co. home screen with the boutique pieces",
   "Arthur Souza — Desenvolvedor front-end": "Arthur Souza — Front-end developer",
-  "Desenvolvedor front-end: sites rápidos, acessíveis e com movimento, pensados para o seu negócio ser lembrado.": "Front-end developer: fast, accessible sites with motion, built so your business is remembered.",
+  "Desenvolvedor front-end em Nova Odessa, SP: sites rápidos, acessíveis e com movimento para o seu negócio ser lembrado. Atendimento online, de qualquer lugar.": "Front-end developer in Nova Odessa, SP, Brazil: fast, accessible sites with motion so your business is remembered. Working online, from anywhere.",
   "Portfólio de Arthur Souza, desenvolvedor front-end, com telas dos projetos": "Arthur Souza's front-end developer portfolio, with screens from the projects",
   "E-mail copiado": "Email copied",
   "Selecionado — use Ctrl+C": "Selected — press Ctrl+C",

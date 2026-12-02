@@ -7,15 +7,16 @@ Site pessoal de página única, bilíngue (PT/EN), em HTML, CSS e JavaScript —
 ## Estrutura
 
 ```
-index.html              página única: Início, Diferenciais, Projetos, Habilidades, Contato
+index.html              página única: Início, Diferenciais, Projetos, Como funciona, Habilidades, Contato
 assets/css/main.css     um só arquivo, com sumário no topo
 assets/js/main.js       ponto de entrada: idioma, rolagem, abertura, menu, contato
 assets/js/work.js       a fileira de projetos (carregado junto com o main.js)
 assets/js/demos.js      as três demonstrações de "Diferenciais" (carregado perto da tela)
 assets/js/skills.js     ligação habilidade ↔ projeto (carregado perto da tela)
+assets/js/contact-form.js  formulário curto que monta a mensagem do WhatsApp (carregado perto do Contato)
 assets/js/i18n/en.js    todo o texto em inglês (carregado depois da página)
 assets/fonts/           Bricolage Grotesque e JetBrains Mono (SIL Open Font License)
-assets/img/             mural da abertura, capas dos projetos (640, 960 e 1280 px) e imagem de compartilhamento
+assets/img/             mural da abertura, capas dos projetos (640, 960 e 1280 px) e o celular de cada projeto (`*-celular.webp`) e imagem de compartilhamento
 tools/check.mjs         conferência de conteúdo (não faz parte do site)
 ```
 
@@ -36,6 +37,9 @@ e abra http://localhost:5173. Depois de alterar um arquivo, recarregue sem cache
 - **Projeto novo:** copie um `<article class="panel">` em "Projetos", troque `id`, `data-id`, `--tone`, textos e links. Os botões de projeto em "Habilidades" são montados a partir dos painéis; cada habilidade diz quais projetos a usam em `data-used="estadio dgl"`.
 - **Mural da abertura:** imagens de 512×320 em `assets/img/mural/`. O bloco aparece duas vezes (`.mural-dim` e `.mural-color`) e os dois precisam ter as mesmas imagens, na mesma ordem.
 - **Capas:** três tamanhos por projeto (`-640`, `-960` e o original de 1280 px), todos em WebP.
+- **WhatsApp:** o número está só nos links `wa.me` do `index.html` (todos com `data-wa`) e escrito em `.contact-phone`; o `main.js` lê o número do primeiro link e troca a mensagem conforme o idioma. O número não entra nos dados estruturados (JSON-LD).
+- **Rótulos dos projetos:** `.badge` (`badge--real` para empresa/loja real).
+- **Como funciona:** serviços, passos e perguntas em `#como-funciona`; preço, pagamento e prazo são textos do `index.html` e do `en.js`.
 - **E-mail de contato:** `data-email` no botão `#copy-email`; o link e o botão de copiar aparecem sozinhos.
 - **Cores e tamanhos:** variáveis em `:root`, no topo do CSS (`--accent` é a cor da marca; cada projeto tem sua `--tone`).
 
@@ -45,7 +49,7 @@ e abra http://localhost:5173. Depois de alterar um arquivo, recarregue sem cache
 node tools/check.mjs
 ```
 
-Aponta texto sem inglês, entradas de inglês sem uso, âncoras e `id` com problema e arquivos que faltam. Não altera nada.
+Aponta texto sem inglês, número de WhatsApp diferente entre os links, entradas de inglês sem uso, âncoras e `id` com problema e arquivos que faltam. Não altera nada.
 
 ## Como o site foi pensado
 

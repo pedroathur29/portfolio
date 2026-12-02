@@ -68,6 +68,16 @@ for (const word of ['palette', 'cursor-toggle', 'cursor-dot']) {
   }
 }
 
+/* ---- WhatsApp: one number everywhere, and the same one written out in the page ---- */
+const waNumbers = new Set([...page.matchAll(/wa\.me\/(\d+)/g)].map((m) => m[1]));
+if (waNumbers.size > 1) problem('whatsapp', 'more than one number in wa.me links: ' + [...waNumbers].join(', '));
+for (const n of waNumbers) {
+  const local = n.slice(2); // without the country code
+  const written = `(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7)}`;
+  if (!page.includes(written)) problem('whatsapp', `the page does not show ${written}`);
+}
+if (/"telephone"/.test(page)) problem('privacy', 'telephone is in the structured data');
+
 if (problems.length) {
   console.log(problems.join('\n'));
   console.log(`\n${problems.length} thing(s) to look at.`);
