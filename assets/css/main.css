@@ -460,11 +460,9 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
   background:var(--tone);color:var(--tone-ink);
 }
 .panel :focus-visible{outline-color:var(--tone-ink)}
-.panel-top{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 12px;
+.panel-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;
   font-family:var(--font-mono);font-size:13px;font-weight:500;letter-spacing:.07em;text-transform:uppercase}
-.panel-top span:first-child{grid-column:1;grid-row:1;white-space:nowrap}
-.panel-top span:last-child{grid-column:2;grid-row:1;text-align:right}
-.panel-top .badge{grid-column:1 / -1;grid-row:2;justify-self:start}
+.panel-top > span:last-child{margin-left:auto;text-align:right}
 /* what the project is: filled when it was made for a real business, outlined for demonstrations and concepts */
 .badge{
   display:inline-flex;align-items:center;padding:3px 10px;border:1.5px solid currentColor;border-radius:999px;
@@ -484,9 +482,10 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .panel-case{display:grid;gap:14px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--tone-ink) 30%,transparent)}
 .panel-case dt{margin-bottom:3px;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
 .panel-case dd{max-width:46ch;margin:0;font-size:16px;line-height:1.45}
-.panel-meta{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;padding-top:16px;
-  border-top:2px solid var(--tone-ink);font-family:var(--font-mono);font-size:14px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
-.panel-meta dt{opacity:1}
+.panel-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding-top:14px;
+  border-top:1px solid color-mix(in srgb,var(--tone-ink) 30%,transparent);font-family:var(--font-mono);font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.panel-meta dt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* the labels stay for screen readers; the values explain themselves */
+.panel-meta dd{margin:0}
 /* phones and tablets (stacked cards): tighter vertical rhythm between summary, challenge, solution and details */
 @media (max-width:900px){
   .panel-text{gap:14px}
