@@ -292,7 +292,8 @@ const waLinks = $$('[data-wa]');
 const WA = ((waLinks[0] && waLinks[0].getAttribute('href').match(/wa\.me\/(\d+)/)) || [])[1];
 const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 const intro = () => tr('Olá, Arthur! Vi o seu portfólio e quero conversar sobre um projeto.');
-if (WA) onLang(() => waLinks.forEach((a) => { a.href = waLink(intro()); }));
+const waText = (a) => (a.dataset.waService ? `${intro()}\n\n${tr('Serviço')}: ${tr(a.dataset.waService)}` : intro());
+if (WA) onLang(() => waLinks.forEach((a) => { a.href = waLink(waText(a)); }));
 
 /* ---------- contact: copy e-mail ---------- */
 const copyBtn = $('#copy-email');

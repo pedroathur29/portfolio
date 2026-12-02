@@ -31,6 +31,7 @@ for (const m of page.matchAll(/<(\w+)([^>]*?)\sdata-t-attrs="([^"]*)"([^>]*)>/g)
     else used.add(decode(value));
   }
 }
+for (const m of page.matchAll(/data-wa-service="([^"]*)"/g)) used.add(decode(m[1]));
 const fill = page.match(/data-fill="([^"]*)"/);
 if (fill) used.add(decode(fill[1]));
 for (const file of readdirSync(join(root, 'assets/js')).filter((f) => f.endsWith('.js'))) {
