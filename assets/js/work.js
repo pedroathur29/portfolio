@@ -9,7 +9,7 @@ export default function initWork({ $, $$, clamp, root, reduced }) {
   const bar = $('.work-bar span');
   const pin = $('.work-pin');
   const panels = $$('.panel').map((el) => ({ el, letter: $('.p-letter', el) }));
-  const wideMq = matchMedia('(min-width: 901px) and (min-height: 560px)');
+  const wideMq = matchMedia('(min-width: 901px) and (min-height: 600px)');
   let travel = 0; // how far the row can slide; 0 when the panels are stacked
   let lastPanel = null; // the panel closest to the middle of the screen while the section is on screen
 
@@ -36,14 +36,27 @@ export default function initWork({ $, $$, clamp, root, reduced }) {
       travel = 0;
       work.style.removeProperty('--work-h');
       track.style.transform = '';
-      panels.forEach((p) => { if (p.letter) p.letter.style.transform = ''; });
+      panels.forEach((p) => { if (p.letter) p.letter.style.transform = ''; p.el.classList.remove('is-tight'); });
       if (keep && was) keep.scrollIntoView({ behavior: 'auto' });
       return;
     }
     travel = Math.max(0, track.scrollWidth - root.clientWidth);
     work.style.setProperty('--work-h', travel + viewH() + 'px');
+    fitSummaries();
     if (keep) goToPanel(keep, 'auto');
     write(read());
+  }
+
+  // A card whose summary would run into the details below it drops the summary (challenge and solution stay).
+  // Measured, not guessed, so it holds for any window height, any width and either language.
+  function fitSummaries() {
+    panels.forEach(({ el }) => el.classList.remove('is-tight'));
+    const tight = panels.map(({ el }) => {
+      const desc = $('.panel-desc', el);
+      const meta = $('.panel-meta', el);
+      return !!desc && !!meta && desc.getBoundingClientRect().bottom > meta.getBoundingClientRect().top - 8;
+    });
+    panels.forEach(({ el }, i) => el.classList.toggle('is-tight', tight[i]));
   }
 
   // reads for one frame (no writes in here)

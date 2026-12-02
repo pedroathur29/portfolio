@@ -102,4 +102,8 @@ export default {
   "Ou por e-mail": "Or by email",
   "Serviço": "Service",
   "Nome": "Name",
+  "Demonstração": "Demo",
+  "Empresa real": "Real company",
+  "Loja real": "Real shop",
+  "Conceito": "Concept",
 };
