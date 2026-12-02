@@ -287,6 +287,13 @@ if (motionBtn) {
   });
 }
 
+/* ---------- WhatsApp: the number lives in the page's links, the message follows the language ---------- */
+const waLinks = $$('[data-wa]');
+const WA = ((waLinks[0] && waLinks[0].getAttribute('href').match(/wa\.me\/(\d+)/)) || [])[1];
+const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+const intro = () => tr('Olá, Arthur! Vi o seu portfólio e quero conversar sobre um projeto.');
+if (WA) onLang(() => waLinks.forEach((a) => { a.href = waLink(intro()); }));
+
 /* ---------- contact: copy e-mail ---------- */
 const copyBtn = $('#copy-email');
 const emailLink = $('#email-link');
@@ -361,7 +368,7 @@ if (spot && finePointer && !reduced) {
 /* ---------- parts loaded when they are about to be seen ---------- */
 // what the lazy parts may use; relock() re-measures language sizes after a part adds content that takes room
 const ctx = {
-  $, $$, clamp, lerp, root, reduced, finePointer, state, tr, onLang,
+  $, $$, clamp, lerp, root, reduced, finePointer, state, tr, onLang, waLink, intro,
   relock: () => { lockLangSizes(); work.layout(); onScrollFrame(); },
 };
 
@@ -381,6 +388,9 @@ if ('IntersectionObserver' in window && !reduced) {
 }
 whenNear('.about-grid', 400, () => {
   import('./demos.js').then((m) => m.default(ctx)).catch(() => $$('.demo').forEach((d) => d.classList.remove('is-waiting')));
+});
+whenNear('#contato', 700, () => {
+  import('./contact-form.js').then((m) => m.default(ctx)).catch(() => { /* the button above still opens WhatsApp */ });
 });
 whenNear('#habilidades', 700, () => {
   import('./skills.js').then((m) => m.default(ctx)).catch(() => { /* the lists still read fine without the links */ });
