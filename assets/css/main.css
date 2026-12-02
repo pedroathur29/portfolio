@@ -616,28 +616,18 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 }
 .svc-list li{
   display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3.2fr);gap:8px 32px;align-items:start;
-  padding:22px 0;border-bottom:1px solid var(--line);
+  position:relative;padding:22px 0;
 }
 .svc-list h4{margin:0;font-size:clamp(1.25rem,1.9vw,1.55rem);font-weight:700;letter-spacing:-.01em;line-height:1.2}
 .svc-list p{max-width:48ch;font-size:16px;line-height:1.55;color:var(--fg-dim)}
-.svc-links{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px 14px}
-.svc-links .link-u{flex-basis:100%;display:flex;justify-content:flex-end;font-size:15px;font-weight:600}
-/* a finished project that shows the service, in the project's own colour and shape (the same marks as in Habilidades) */
-.eg{text-decoration:none;
-  display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:0 14px 0 12px;border:1.5px solid var(--c);border-radius:999px;
-  font-size:14px;font-weight:600;line-height:1;transition:background-color .2s,color .2s;
-}
-.eg i{width:10px;height:10px;flex:none;border-radius:2px;background:var(--c)}
-.eg[data-project="estadio"] i{border-radius:50%}
-.eg[data-project="ella"] i{border-radius:1px;transform:rotate(45deg) scale(.82)}
-.eg:hover{background:var(--c);color:var(--ink)}
-.eg:hover i{background:var(--ink)}
-.svc-links .roll{text-align:left}
+.svc-links{display:flex;justify-content:flex-end}
+.svc-links .link-u{font-size:15px;font-weight:600}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,32px);padding-top:30px}
 /* one mint line runs through the four steps; the last one ends in a filled dot, because that is when the site goes live */
-.step{position:relative;padding-top:30px;border-top:2px solid var(--accent)}
+.step{position:relative;padding-top:32px}
+.step::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--accent)}
 .step-num{
-  position:absolute;top:-15px;left:0;display:grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;
+  position:absolute;z-index:1;top:-13px;left:0;display:grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;
   background:var(--bg);border:2px solid var(--accent);font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--accent);
 }
 .step:last-child .step-num{background:var(--accent);color:var(--ink)}
@@ -658,18 +648,47 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 }
 .faq details[open] summary::after{content:"–";background:var(--accent);border-color:var(--accent);color:var(--ink)}
 .faq details p{max-width:62ch;padding:0 44px 18px 0;font-size:16px;line-height:1.6;color:var(--fg-dim)}
+/* motion for this section, in the site's own vocabulary: lines that draw themselves, text that arrives after them */
+.svc-list li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform-origin:0 50%}
+.svc-list h4,.svc-list p,.svc-links{transition:transform .7s var(--ease-expo),opacity .6s ease}
+.js .svc-list li::after{transform:scaleX(0);transition:transform 1.3s var(--ease-expo),background-color .25s ease}
+.js .svc-list li.is-in::after,.reveal-all .svc-list li::after{transform:none}
+.js .svc-list li:not(.is-in) h4{opacity:0;transform:translateX(-36px)}
+.js .svc-list li:not(.is-in) p{opacity:0;transform:translateY(18px)}
+.js .svc-list li:not(.is-in) .svc-links{opacity:0;transform:translateX(24px)}
+.js .svc-list li.is-in p{transition-delay:.12s}
+.js .svc-list li.is-in .svc-links{transition-delay:.22s}
+.reveal-all .svc-list li :is(h4,p,.svc-links){opacity:1!important;transform:none!important}
+@media (hover:hover){
+  .svc-list li:hover::after{background:var(--accent)}
+  .js .svc-list li.is-in:hover h4{transform:translateX(8px)}
+}
+/* the line runs from one step to the next, and each number pops as the line reaches it */
+.js .step::before{transform:scaleX(0);transform-origin:0 50%;transition:transform .7s ease;transition-delay:calc(var(--d,0) * .45s + .25s)}
+.js .step-num{transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--d,0) * .45s + .1s)}
+.js .step.is-in::before,.reveal-all .step::before,.js .step.is-in .step-num,.reveal-all .step-num{transform:none}
+@media (max-width:900px){
+  .js .step::before{transform:scaleY(0);transform-origin:50% 0}
+  .js .step.is-in::before,.reveal-all .step::before{transform:none}
+  .js .step{transition-delay:0s}
+  .js .step::before{transition-delay:.25s}
+  .js .step-num{transition-delay:.1s}
+}
+.faq details[open] p{animation:pop .35s ease}
+.faq summary::after{transition:background-color .2s,color .2s,border-color .2s,transform .35s var(--ease-expo)}
+.faq details[open] summary::after{transform:rotate(180deg)}
 @media (max-width:900px){
   .howto-block--faq{grid-template-columns:minmax(0,1fr)}
   .howto-block--faq .howto-sub{padding:0 0 12px}
   .svc-list li{grid-template-columns:minmax(0,1fr);padding:18px 0}
   .svc-links{justify-content:flex-start}
-  .svc-links{margin-top:8px}
-  .svc-links .link-u{justify-content:flex-start}
   .steps{grid-template-columns:minmax(0,1fr);gap:0}
   .steps{padding-top:0}
-  .step{padding:0 0 26px 48px;border-top:0;border-left:2px solid var(--accent);margin-left:14px}
-  .step:last-child{padding-bottom:0;border-left-color:transparent}
-  .step-num{top:0;left:-16px}
+  .step{padding:0 0 26px 50px;margin-left:14px}
+  .step::before{right:auto;bottom:0;width:2px;height:auto}
+  .step:last-child{padding-bottom:0}
+  .step:last-child::before{display:none}
+  .step-num{top:0;left:-13px}
   .step h4{margin:2px 0 4px}
   .faq details p{padding-right:0}
 }
