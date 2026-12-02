@@ -325,8 +325,10 @@ ul,ol{padding:0;list-style:none}
 .motion-toggle:hover{color:var(--fg);border-color:var(--fg-dim)}
 .motion-toggle::before{content:"";width:8px;height:10px;border-inline:2.5px solid currentColor}
 .motion-toggle[aria-pressed="true"]::before{width:0;height:0;border:5px solid transparent;border-right:0;border-left:9px solid currentColor}
-/* one rule stops everything that moves on its own */
-html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{animation-play-state:paused!important}
+/* pause stops only what keeps moving; entrances still run, otherwise their content would stay hidden */
+html.motion-paused :is(.mural-col,.mural-color,.marquee-track),
+html.motion-paused .status--live::before,
+.no-js :is(.mural-col,.mural-color,.marquee-track),.no-js .status--live::before{animation-play-state:paused!important}
 .is-offscreen,.is-offscreen *,.is-offscreen *::before,.is-offscreen *::after{animation-play-state:paused!important}
 
 /* ---------- sections ---------- */
@@ -574,7 +576,7 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 /* a card that is too short for its summary (set by work.js) lets challenge and solution take its place */
 .work.is-horizontal .panel.is-tight .panel-desc{display:none}
 /* small and short window: the challenge and solution take the place of the summary */
-@media (max-height:620px), (max-height:700px) and (max-width:1200px){
+@media (max-height:620px){
   .work.is-horizontal .panel-desc{display:none}
 }
 
@@ -796,7 +798,7 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .chip span{
   display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;
-  border:1.5px solid color-mix(in srgb,var(--ink) 45%,transparent);font-size:15px;font-weight:600;
+  border:1.5px solid color-mix(in srgb,var(--ink) 60%,transparent);font-size:15px;font-weight:600;
   transition:background-color .2s,color .2s,border-color .2s;
 }
 .chip input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--accent)}
@@ -804,7 +806,7 @@ html.motion-paused,html.motion-paused *,html.motion-paused *::before,html.motion
 .quick-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .quick-fields label{display:grid;gap:6px;font-size:14px;font-weight:600}
 .quick-fields input{
-  min-height:48px;padding:0 14px;border:1.5px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:12px;
+  min-height:48px;padding:0 14px;border:1.5px solid color-mix(in srgb,var(--ink) 60%,transparent);border-radius:12px;
   background:color-mix(in srgb,#fff 35%,transparent);color:var(--ink);font:inherit;font-weight:500;
 }
 .quick-fields input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
