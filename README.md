@@ -15,7 +15,7 @@ assets/js/demos.js      as três demonstrações de "Diferenciais" (carregado pe
 assets/js/skills.js     ligação habilidade ↔ projeto (carregado perto da tela)
 assets/js/contact-form.js  formulário curto que monta a mensagem do WhatsApp (carregado perto do Contato)
 assets/js/i18n/en.js    todo o texto em inglês (carregado depois da página)
-assets/fonts/           Bricolage Grotesque e JetBrains Mono (SIL Open Font License)
+assets/fonts/           Bricolage Grotesque (SIL Open Font License)
 assets/img/             mural da abertura, capas dos projetos (640, 960 e 1280 px) e o celular de cada projeto (`*-celular.webp`) e imagem de compartilhamento
 tools/check.mjs         conferência de conteúdo (não faz parte do site)
 ```
