@@ -66,7 +66,7 @@ function applyLang(l) {
 function lockLangSizes() {
   if (!dict) return;
   const boxes = texts
-    .filter(({ el }) => !el.closest('.marquee, .mobile-menu, head, .contact-title, .section-title, .skill-list, .hero-offer, .site-nav')) // headings and list rows would keep an empty line
+    .filter(({ el }) => !el.closest('.marquee, .mobile-menu, head, .contact-title, .section-title, .skill-list, .hero-offer, .site-nav, .faq')) // headings and list rows would keep an empty line
     .map(({ el, key, pt }) => ({ el, key, pt, box: el.parentElement.classList.contains('roll') ? el.parentElement : el, w: 0, h: 0 }));
   boxes.forEach((b) => {
     b.box.style.minWidth = '';
@@ -89,7 +89,7 @@ $$('.lang button').forEach((b) => b.addEventListener('click', async () => {
   if (b.dataset.lang === 'en') await loadDict();
   applyLang(b.dataset.lang);
   saveLang(state.lang);
-  work.layout();
+
 }));
 
 /* ---------- statement: words light up as the section scrolls ---------- */
@@ -179,36 +179,28 @@ function onScrollFrame() {
     workSurface.style.transform = `scaleX(${(0.88 + 0.12 * e).toFixed(4)})`;
     workSurface.style.borderRadius = ((1 - e) * 44).toFixed(1) + 'px';
   }
-  work.write(snap);
 }
 const onScroll = () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScrollFrame); } };
 
 if (header) header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 
-/* ---------- opening: the light that follows the pointer, and a slight depth on the title ----------
-   Both are written straight onto the elements they move. Setting a custom property on a parent made the
-   browser re-check every element below it on each frame. */
+/* ---------- opening: the light that follows the pointer ----------
+   Written straight onto the element it moves. Setting a custom property on a parent made the browser
+   re-check every element below it on each frame. */
 const pinEl = $('.hero-pin');
 const lightEl = $('.mural-color');
-const depthEls = $$('[data-depth]').map((el) => ({ el, depth: parseFloat(el.dataset.depth) || 0 }));
-if (pinEl && finePointer && !reduced) {
-  let x = innerWidth * 0.72; let y = innerHeight * 0.42; let tx = x; let ty = y; // light
-  let dx = 0; let dy = 0; let tdx = 0; let tdy = 0; // depth, -1..1
+if (pinEl && lightEl && finePointer && !reduced) {
+  let x = innerWidth * 0.72; let y = innerHeight * 0.42; let tx = x; let ty = y;
   pinEl.addEventListener('pointermove', (e) => {
     const r = pinEl.getBoundingClientRect();
     tx = e.clientX - r.left; ty = e.clientY - r.top;
-    tdx = (tx / r.width) * 2 - 1; tdy = (ty / r.height) * 2 - 1;
     wake();
   });
-  pinEl.addEventListener('pointerleave', () => { tdx = 0; tdy = 0; wake(); });
   tickers.add(() => {
     x = lerp(x, tx, 0.14);
     y = lerp(y, ty, 0.14);
-    dx = lerp(dx, tdx, 0.07);
-    dy = lerp(dy, tdy, 0.07);
-    if (lightEl) lightEl.style.clipPath = `circle(${clamp(innerWidth * 0.15, 130, 230)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
-    depthEls.forEach(({ el, depth }) => { el.style.transform = `translate3d(${(dx * depth).toFixed(2)}px,${(dy * depth).toFixed(2)}px,0)`; });
-    return Math.abs(x - tx) > 0.3 || Math.abs(y - ty) > 0.3 || Math.abs(dx - tdx) > 0.0005 || Math.abs(dy - tdy) > 0.0005;
+    lightEl.style.clipPath = `circle(${clamp(innerWidth * 0.15, 130, 230)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
+    return Math.abs(x - tx) > 0.3 || Math.abs(y - ty) > 0.3;
   });
 }
 
@@ -382,7 +374,7 @@ if (spot && finePointer && !reduced) {
 // what the lazy parts may use; relock() re-measures language sizes after a part adds content that takes room
 const ctx = {
   $, $$, clamp, lerp, root, reduced, finePointer, state, tr, onLang, waLink, intro,
-  relock: () => { lockLangSizes(); work.layout(); onScrollFrame(); },
+  relock: () => { lockLangSizes(); onScrollFrame(); },
 };
 
 function whenNear(selector, margin, load) {
@@ -415,14 +407,12 @@ if (readLang() === 'en') {
   loadDict().then(() => {
     applyLang('en');
     lockLangSizes();
-    work.layout();
     onScrollFrame();
   }).finally(() => root.classList.remove('lang-pending'));
 }
-work.layout();
 onScrollFrame();
 
-// one place handles every window change: language sizes only when the width changed, then the projects row
+// one place handles every window change: language sizes only when the width changed
 let resizeQueued = false;
 let lockedWidth = innerWidth;
 function onResize() {
@@ -430,9 +420,7 @@ function onResize() {
   resizeQueued = true;
   requestAnimationFrame(() => {
     resizeQueued = false;
-    const anchor = work.current(); // the project on screen before the window changed
     if (innerWidth !== lockedWidth) { lockedWidth = innerWidth; lockLangSizes(); }
-    work.layout(anchor);
     onScrollFrame();
   });
 }
@@ -447,7 +435,6 @@ const loaded = new Promise((done) => {
 });
 Promise.all([fontsDone, loaded]).then(() => loadDict()).then(() => {
   lockLangSizes();
-  work.layout();
   onScrollFrame();
   requestAnimationFrame(() => work.goToHash());
 });

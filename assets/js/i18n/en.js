@@ -111,6 +111,8 @@ export default {
   "Serviços": "Services",
   "Passo a passo": "Step by step",
   "Dúvidas frequentes": "Common questions",
+  "Ficou outra dúvida?": "Another question?",
+  "Perguntar no WhatsApp": "Ask on WhatsApp",
   "Páginas com a cara do negócio, rápidas e pensadas primeiro para o celular.": "Pages that look like the business, fast and designed phone-first.",
   "Uma página enxuta para uma oferta ou campanha, do primeiro olhar ao botão de contato.": "A lean page for an offer or campaign, from the first glance to the contact button.",
   "A vitrine do que o negócio vende, com fotos e descrições claras e o contato a um toque.": "A showcase of what the business sells, with clear photos and descriptions and contact one tap away.",

@@ -4,8 +4,8 @@
    Sections, in order: fonts · tokens · base · scroll progress · header · mobile menu · shared bits · hero ·
    marquee · sections · about · demos · projects · covers · skills · contact · footer · spotlight ·
    keyframes · touch targets · without JavaScript · reduced motion.
-   Pointer light, title depth, scroll progress and the sliding project row are moved by assets/js/main.js and
-   work.js, which write transforms straight onto the elements (no custom properties on parents). */
+   Pointer light and scroll progress are moved by assets/js/main.js, which writes straight onto the elements
+   (no custom properties on parents). */
 
 /* fonts served by the site itself (SIL Open Font License), latin subset */
 @font-face{
@@ -252,22 +252,9 @@ ul,ol{padding:0;list-style:none}
 .hero-kicker{display:grid;gap:2px;margin-bottom:clamp(20px,3.5vh,32px);animation:rise .9s var(--ease-expo) both .15s}
 .hero-kicker span:first-child{font-size:1.15rem;font-weight:700;letter-spacing:-.01em;color:var(--fg)}
 .hero-kicker span+span{font-size:1rem;color:var(--accent)}
-.hero-title{
-  font-weight:800;font-optical-sizing:auto;
-  font-size:clamp(4.2rem,min(10.5vw,21vh),10rem);line-height:.88;letter-spacing:-.035em;
-}
-.hero-title .line{display:block;overflow:hidden;padding-bottom:.03em}
-.hero-title .char{display:inline-block;animation:char-up 1.15s var(--ease-expo) both;animation-delay:calc(.25s + var(--i,0) * 45ms)}
-.hero-title .hl{animation:wipe 1s var(--ease-expo) both .55s}
-.hero-headline{
-  margin-top:clamp(28px,5vh,48px);max-width:22ch;font-size:clamp(1.35rem,2vw,1.9rem);font-weight:400;
-  line-height:1.25;letter-spacing:-.015em;color:var(--fg);text-wrap:balance;animation:rise .9s var(--ease-expo) both .9s;
-}
 .hero-ctas{display:flex;flex-wrap:wrap;margin-top:clamp(24px,4vh,40px);animation:rise .9s var(--ease-expo) both 1.05s}
 @media (max-height:520px){
   .hero-kicker{margin-bottom:12px}
-  .hero-title{font-size:clamp(2.6rem,17vh,4.4rem)}
-  .hero-headline{margin-top:14px;font-size:clamp(1.05rem,3.8vh,1.3rem)}
   .hero-ctas{margin-top:16px}
   .hero-ctas .btn{min-height:46px}
 }
@@ -578,19 +565,21 @@ html.motion-paused .status--live::before,
 .step p{font-size:15px;line-height:1.55;color:var(--fg-dim)}
 .howto-block--faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 clamp(24px,4vw,64px);align-items:start}
 .howto-block--faq .howto-sub{border-bottom:0;padding-top:18px;font-family:var(--font-display);font-size:clamp(1.4rem,2.4vw,2rem);font-weight:700;letter-spacing:-.02em;text-transform:none;color:var(--fg)}
-.faq{border-top:1px solid var(--line-2)}
-.faq details{border-bottom:1px solid var(--line)}
+/* the question is a bubble on the right; opening it brings the answer as a reply on the left */
+.faq{display:flex;flex-direction:column;gap:14px}
+.faq details{display:flex;flex-direction:column}
 .faq summary{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0;cursor:pointer;list-style:none;
-  font-size:clamp(1.05rem,1.5vw,1.25rem);font-weight:600;letter-spacing:-.005em;
+  display:flex;align-items:center;gap:14px;width:fit-content;max-width:88%;min-height:52px;margin-left:auto;padding:12px 14px 12px 20px;
+  border:1px solid var(--line-2);border-radius:22px 22px 6px 22px;cursor:pointer;list-style:none;font-size:clamp(1rem,1.5vw,1.15rem);font-weight:600;line-height:1.35;
+  transition:border-color .2s,background-color .2s;
 }
+.faq summary:hover{border-color:var(--accent)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{
-  content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line-2);border-radius:50%;
-  font-weight:500;line-height:1;transition:background-color .2s,color .2s,border-color .2s;
-}
-.faq details[open] summary::after{content:"–";background:var(--accent);border-color:var(--accent);color:var(--ink)}
-.faq details p{max-width:62ch;padding:0 44px 18px 0;font-size:16px;line-height:1.6;color:var(--fg-dim)}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--line);color:var(--accent);font-size:18px;line-height:1}
+.faq details[open] summary{background:var(--line);border-color:transparent}
+.faq details[open] summary::after{content:"–"}
+.faq details p{width:fit-content;max-width:min(52ch,88%);margin-top:8px;padding:14px 18px;border-radius:22px 22px 22px 6px;background:#1F4B3F;color:var(--fg);font-size:16px;line-height:1.55}
+.faq-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:14px;margin-top:14px;color:var(--fg-dim)}
 /* motion for this section, in the site's own vocabulary: lines that draw themselves, text that arrives after them */
 .svc-list li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform-origin:0 50%}
 .svc-list h4,.svc-list p,.svc-links{transition:transform .7s var(--ease-expo),opacity .6s ease}
@@ -618,8 +607,6 @@ html.motion-paused .status--live::before,
   .js .step-num{transition-delay:.1s}
 }
 .faq details[open] p{animation:pop .35s ease}
-.faq summary::after{transition:background-color .2s,color .2s,border-color .2s,transform .35s var(--ease-expo)}
-.faq details[open] summary::after{transform:rotate(180deg)}
 @media (max-width:900px){
   .howto-block--faq{grid-template-columns:minmax(0,1fr)}
   .howto-block--faq .howto-sub{padding:0 0 12px}
@@ -633,8 +620,7 @@ html.motion-paused .status--live::before,
   .step:last-child::before{display:none}
   .step-num{top:0;left:-13px}
   .step h4{margin:2px 0 4px}
-  .faq details p{padding-right:0}
-}
+  }
 
 /* ---------- skills ---------- */
 .skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(16px,2.4vw,32px)}
@@ -806,13 +792,9 @@ html.motion-paused .status--live::before,
 @keyframes flow-on{0%,32%{color:var(--fg);border-color:var(--accent)}34%,100%{color:var(--fg-dim);border-color:var(--line-2)}}
 @keyframes tap{0%,66%{opacity:0;transform:scale(1.6)}70%{opacity:1;transform:scale(1)}74%{opacity:1;transform:scale(.8)}78%,100%{opacity:0;transform:scale(1.4)}}
 @keyframes chat{0%,76%{transform:translateY(101%)}81%,97%{transform:none}100%{transform:translateY(101%)}}
-@keyframes grow-y{from{transform:scaleY(0)}}
-@keyframes fade-in{from{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes mural{to{transform:translate3d(0,-50%,0)}}
 @keyframes drift{0%{clip-path:circle(120px at 80% 14%)}50%{clip-path:circle(150px at 22% 24%)}100%{clip-path:circle(130px at 72% 38%)}}
-@keyframes char-up{from{transform:translateY(108%)}}
-@keyframes wipe{from{clip-path:inset(0 100% 0 0)}}
 @keyframes marquee{to{transform:translateX(-50%)}}
 @keyframes pulse{50%{opacity:.35}}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}

@@ -10,10 +10,7 @@ export default function initWork({ $ }) {
   }
 
   return {
-    layout() {},
     read: () => (work ? { r: work.getBoundingClientRect() } : null),
-    write() {},
-    current: () => null,
     goToHash,
   };
 }
