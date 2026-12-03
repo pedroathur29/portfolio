@@ -104,7 +104,7 @@ ul,ol{padding:0;list-style:none}
 
 .site-nav ul{display:flex;gap:clamp(18px,2.6vw,36px)}
 .site-nav a{
-  position:relative;display:inline-block;padding:6px 0;
+  position:relative;display:inline-block;padding:6px 0;white-space:nowrap;
   font-size:15px;font-weight:500;letter-spacing:-.005em;
   text-decoration:none;color:var(--fg-dim);transition:color .25s ease;
 }
@@ -325,14 +325,22 @@ ul,ol{padding:0;list-style:none}
   .hero-kicker span+span{grid-column:2}
   .hero-kicker span+span::before{content:none}
 }
-@media (max-width:900px) and (prefers-reduced-motion:reduce){
-  .flow{display:block}
-  .flow li{opacity:1!important}
-}
+/* paused, without JavaScript or with reduced motion: a still picture with the three steps readable and the message in place */
 @media (prefers-reduced-motion:reduce){
   .flow li{animation:none!important;color:var(--fg);border-color:var(--accent)}
   .demo-chat{animation:none!important;top:auto;height:auto;padding-top:12px}
   .demo-tap{animation:none!important}
+}
+:is(.motion-paused,.no-js) .flow li{animation:none;color:var(--fg);border-color:var(--accent)}
+:is(.motion-paused,.no-js) .demo-chat{animation:none;top:auto;height:auto;padding-top:12px}
+:is(.motion-paused,.no-js) .demo-tap{animation:none}
+@media (max-width:900px){
+  :is(.motion-paused,.no-js) .flow{display:block}
+  :is(.motion-paused,.no-js) .flow li{grid-area:auto}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){
+  .flow{display:block}
+  .flow li{grid-area:auto;opacity:1!important}
 }
 
 /* two identical walls: a faded one, and a full-colour one seen through the pointer */
@@ -552,10 +560,10 @@ html.motion-paused .status--live::before,
 .panel-meta dd{margin:0}
 .panel .status::before{background:var(--tone)}
 @media (min-width:901px){
-  .panel:not(.panel-soon){display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;gap:0 clamp(32px,4vw,64px)}
-  .panel:not(.panel-soon) .cover{grid-column:1;grid-row:1 / -1;align-self:center}
-  .panel:not(.panel-soon) .panel-head{grid-column:2;grid-row:2}
-  .panel:not(.panel-soon) .panel-text{grid-column:2;grid-row:3;margin-top:18px}
+  .panel:not(.panel-soon){display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 clamp(32px,4vw,64px)}
+  .panel:not(.panel-soon) .cover{grid-column:1;grid-row:1 / -1;align-self:start}
+  .panel:not(.panel-soon) .panel-head{grid-column:2;grid-row:1}
+  .panel:not(.panel-soon) .panel-text{grid-column:2;grid-row:2;margin-top:18px}
   .panel#proj-dgl{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
   .panel#proj-dgl .cover{grid-column:2}
   .panel#proj-dgl :is(.panel-head,.panel-text){grid-column:1}
@@ -800,8 +808,8 @@ html.motion-paused .status--live::before,
 /* ---------- keyframes ---------- */
 @keyframes flow-on{0%,32%{color:var(--fg);border-color:var(--accent)}34%,100%{color:var(--fg-dim);border-color:var(--line-2)}}
 @keyframes flow-solo{0%,32%{opacity:1;color:var(--fg)}34%,100%{opacity:0;color:var(--fg)}}
-@keyframes tap{0%,40%{opacity:0;transform:scale(1.6)}48%{opacity:1;transform:scale(1)}56%{opacity:1;transform:scale(.8)}64%,100%{opacity:0;transform:scale(1.4)}}
-@keyframes chat{0%,64%{transform:translateY(101%)}70%,96%{transform:none}100%{transform:translateY(101%)}}
+@keyframes tap{0%,66%{opacity:0;transform:scale(1.6)}70%{opacity:1;transform:scale(1)}74%{opacity:1;transform:scale(.8)}78%,100%{opacity:0;transform:scale(1.4)}}
+@keyframes chat{0%,76%{transform:translateY(101%)}81%,97%{transform:none}100%{transform:translateY(101%)}}
 @keyframes grow-y{from{transform:scaleY(0)}}
 @keyframes fade-in{from{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
@@ -843,7 +851,7 @@ html.motion-paused .status--live::before,
 .no-js :is(.menu-toggle,.lang,.motion-toggle,.demo-controls,.quick){display:none}
 @media (max-width:900px){
   .no-js .site-nav{display:block}
-  .no-js .site-header{position:absolute;height:auto}
+  .no-js .site-header{position:relative;height:auto}
   .no-js .site-header .container{flex-wrap:wrap;padding-block:12px;gap:8px}
   .no-js .site-nav ul{flex-wrap:wrap;gap:14px}
 }
@@ -859,4 +867,6 @@ html.motion-paused .status--live::before,
   .motion-toggle{display:none}
   .js [data-reveal]{opacity:1;transform:none}
   .js [data-inview] .mask>span{transform:none}
+  .js .svc-list li :is(h4,p,.svc-links){opacity:1!important;transform:none!important}
+  .js .svc-list li::after,.js .step::before,.js .step-num{transform:none!important}
 }

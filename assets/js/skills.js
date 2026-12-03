@@ -31,7 +31,8 @@ export default function initSkills({ $, $$, finePointer, tr, onLang, relock }) {
     chipList.appendChild(li);
     return btn;
   });
-  const chipName = (chip) => $('span', chip).textContent.trim();
+  // this page is the one entry without a name: capitalised on its button, lower case inside a sentence
+  const chipName = (chip) => projects[chips.indexOf(chip)].name || tr('este site');
   const sentence = (names) => names.join(', ').replace(/\.?$/, '.'); // one full stop, even after "Co."
   const setChipNames = () => chips.forEach((chip, i) => { $('span', chip).textContent = projects[i].name || tr('Este site'); });
 
@@ -80,7 +81,9 @@ export default function initSkills({ $, $$, finePointer, tr, onLang, relock }) {
     });
     let text = tr('Escolha um projeto ou uma tecnologia para ver a ligação.');
     if (isChip) {
-      text = `${tr('Em destaque: o que foi usado em')} ${sentence([chipName(pick)])}`;
+      text = projects[chips.indexOf(pick)].name
+        ? `${tr('Em destaque: o que foi usado em')} ${sentence([chipName(pick)])}`
+        : tr('Em destaque: o que foi usado neste site.');
     } else if (pick) {
       const names = chips.filter((x) => ids.includes(x.dataset.project)).map(chipName);
       text = `${$('span', pick).textContent}: ${sentence(names)}`;
