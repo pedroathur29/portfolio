@@ -29,7 +29,7 @@ export default {
   "Veja funcionando": "See them working",
   "Três para experimentar, dois a caminho": "Three to try, two on the way",
   "Ingressos (demo)": "Ticketing (demo)",
-  "Escolha o setor, espie a vista do assento e simule a compra em um estádio 3D. Demonstração Arena Pass, sem vendas reais.": "Pick a section, peek at the view from your seat and simulate a purchase in a 3D stadium. Arena Pass demo, no real sales.",
+  "Escolha o setor, espie a vista do assento e simule a compra em um estádio 3D. É uma demonstração, sem vendas reais.": "Pick a section, peek at the view from your seat and simulate a purchase in a 3D stadium. It is a demo, with no real sales.",
   "Desafio": "Challenge",
   "Um estádio inteiro em 3D rodando no navegador.": "A whole 3D stadium running in the browser.",
   "Solução": "Solution",
@@ -148,4 +148,7 @@ export default {
   "Feito para a DGL Telhadista": "Made for DGL Telhadista, a roofing company",
   "Ver os projetos": "See the projects",
   "Como foi feito": "How it was made",
+  "Quem fez": "Who made it",
+  "Arthur Souza, usando inteligência artificial.": "Arthur Souza, using artificial intelligence.",
+  "Arthur Souza e o sócio Pedro, usando inteligência artificial.": "Arthur Souza and business partner Pedro, using artificial intelligence.",
 };

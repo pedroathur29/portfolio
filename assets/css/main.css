@@ -535,9 +535,9 @@ html.motion-paused .status--live::before,
   .panel:not(.panel-soon) .cover{grid-column:1;grid-row:1 / -1;align-self:start}
   .panel:not(.panel-soon) .panel-head{grid-column:2;grid-row:1}
   .panel:not(.panel-soon) .panel-text{grid-column:2;grid-row:2;margin-top:18px}
-  .panel#proj-dgl{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
-  .panel#proj-dgl .cover{grid-column:2}
-  .panel#proj-dgl :is(.panel-head,.panel-text){grid-column:1}
+  .panel#proj-estadio{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+  .panel#proj-estadio .cover{grid-column:2}
+  .panel#proj-estadio :is(.panel-head,.panel-text){grid-column:1}
 }
 
 /* planned work sits together in one smaller panel */
