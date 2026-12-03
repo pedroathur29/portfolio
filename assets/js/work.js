@@ -28,7 +28,7 @@ export default function initWork({ $, $$, clamp, root, reduced }) {
   /* Decides between the sliding row and the stacked list, and sizes the section for it.
      `anchor` is the panel that was on screen before a resize; it stays on screen afterwards. */
   function layout(anchor) {
-    const on = wideMq.matches && !reduced;
+    const on = false; // prototype: projects are stacked at every size
     const was = work.classList.contains('is-horizontal');
     const keep = anchor || (on !== was ? lastPanel : null);
     work.classList.toggle('is-horizontal', on);

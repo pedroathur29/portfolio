@@ -145,4 +145,5 @@ export default {
   "mensagem de exemplo": "sample message",
   "Feito para a DGL Telhadista": "Made for DGL Telhadista, a roofing company",
   "Ver os projetos": "See the projects",
+  "Como foi feito": "How it was made",
 };
