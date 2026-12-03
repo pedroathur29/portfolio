@@ -105,11 +105,11 @@ ul,ol{padding:0;list-style:none}
 .site-nav ul{display:flex;gap:clamp(18px,2.6vw,36px)}
 .site-nav a{
   position:relative;display:inline-block;padding:6px 0;
-  font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  font-size:15px;font-weight:500;letter-spacing:-.005em;
   text-decoration:none;color:var(--fg-dim);transition:color .25s ease;
 }
 .site-nav a::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--accent);
   transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s var(--ease-expo);
 }
 .site-nav a:hover,.site-nav a.is-active{color:var(--fg)}
@@ -117,12 +117,12 @@ ul,ol{padding:0;list-style:none}
 
 .header-tools{display:flex;align-items:center;gap:10px}
 .header-cta{
-  display:none;align-items:center;justify-content:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;
-  background:var(--accent);color:var(--ink);text-decoration:none;
-  font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:filter .2s;
+  display:none;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 20px 0 6px;border-radius:999px;
+  background:var(--accent);color:var(--ink);text-decoration:none;font-size:15px;font-weight:700;letter-spacing:-.005em;transition:filter .2s;
 }
 .header-cta:hover{filter:brightness(1.1)}
-.header-cta svg{width:16px;height:16px;flex:none}
+.header-cta svg{width:32px;height:32px;flex:none;padding:7px;border-radius:50%;background:var(--ink);color:var(--accent);transition:transform .4s var(--ease-expo)}
+.header-cta:hover svg{transform:rotate(-12deg)}
 @media (min-width:901px){ .header-cta{display:inline-flex} }
 /* between 901 and 1099 px the header is full: the button keeps only its icon (the word stays for assistive tech) */
 @media (min-width:901px) and (max-width:1099px){
@@ -132,7 +132,7 @@ ul,ol{padding:0;list-style:none}
 
 .lang{display:flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden}
 .lang button{
-  font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--fg-dim);
+  font-size:13px;font-weight:600;color:var(--fg-dim);
   min-width:38px;height:32px;padding:0 10px;transition:color .2s,background-color .2s;
 }
 .lang button:hover{color:var(--fg)}
@@ -265,6 +265,15 @@ ul,ol{padding:0;list-style:none}
 .hero-headline{
   margin-top:clamp(28px,5vh,48px);max-width:22ch;font-size:clamp(1.35rem,2vw,1.9rem);font-weight:400;
   line-height:1.25;letter-spacing:-.015em;color:var(--fg);text-wrap:balance;animation:rise .9s var(--ease-expo) both .9s;
+}
+.hero-headline .swap{display:grid;overflow:hidden;font-size:1.5em;font-weight:800;line-height:1.2;letter-spacing:-.025em;white-space:nowrap}
+.hero-headline .swap b{grid-area:1 / 1;color:var(--c);font-weight:800;opacity:0;animation:swap 9s var(--ease-expo) infinite;animation-delay:calc(var(--i) * 3s + 1.2s)}
+.hero-headline .swap b:first-child{animation-name:swap-first;animation-delay:1.2s}
+.no-js .hero-headline .swap b:first-child{animation:none;opacity:1}
+.hero-headline .swap-after{display:block}
+@media (prefers-reduced-motion:reduce){
+  .hero-headline .swap{display:flex;flex-wrap:wrap;gap:0 .4em;font-size:1.1em;white-space:normal}
+  .hero-headline .swap b{opacity:1;animation:none!important}
 }
 .hero-ctas{display:flex;flex-wrap:wrap;margin-top:clamp(24px,4vh,40px);animation:rise .9s var(--ease-expo) both 1.05s}
 @media (max-height:520px){
@@ -836,6 +845,8 @@ html.motion-paused .status--live::before,
 @media (max-width:900px){ .wa-float{display:grid} }
 
 /* ---------- keyframes ---------- */
+@keyframes swap{0%{opacity:0;transform:translateY(100%)}5%,31%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-100%)}}
+@keyframes swap-first{0%,31%{opacity:1;transform:none}36%{opacity:0;transform:translateY(-100%)}95%{opacity:0;transform:translateY(100%)}100%{opacity:1;transform:none}}
 @keyframes grow-y{from{transform:scaleY(0)}}
 @keyframes fade-in{from{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
