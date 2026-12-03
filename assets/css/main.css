@@ -266,15 +266,6 @@ ul,ol{padding:0;list-style:none}
   margin-top:clamp(28px,5vh,48px);max-width:22ch;font-size:clamp(1.35rem,2vw,1.9rem);font-weight:400;
   line-height:1.25;letter-spacing:-.015em;color:var(--fg);text-wrap:balance;animation:rise .9s var(--ease-expo) both .9s;
 }
-.hero-headline .swap{display:grid;overflow:hidden;font-size:1.5em;font-weight:800;line-height:1.2;letter-spacing:-.025em;white-space:nowrap}
-.hero-headline .swap b{grid-area:1 / 1;color:var(--c);font-weight:800;opacity:0;animation:swap 9s var(--ease-expo) infinite;animation-delay:calc(var(--i) * 3s + 1.2s)}
-.hero-headline .swap b:first-child{animation-name:swap-first;animation-delay:1.2s}
-.no-js .hero-headline .swap b:first-child{animation:none;opacity:1}
-.hero-headline .swap-after{display:block}
-@media (prefers-reduced-motion:reduce){
-  .hero-headline .swap{display:flex;flex-wrap:wrap;gap:0 .4em;font-size:1.1em;white-space:normal}
-  .hero-headline .swap b{opacity:1;animation:none!important}
-}
 .hero-ctas{display:flex;flex-wrap:wrap;margin-top:clamp(24px,4vh,40px);animation:rise .9s var(--ease-expo) both 1.05s}
 @media (max-height:520px){
   .hero-kicker{margin-bottom:12px}
@@ -845,8 +836,6 @@ html.motion-paused .status--live::before,
 @media (max-width:900px){ .wa-float{display:grid} }
 
 /* ---------- keyframes ---------- */
-@keyframes swap{0%{opacity:0;transform:translateY(100%)}5%,31%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-100%)}}
-@keyframes swap-first{0%,31%{opacity:1;transform:none}36%{opacity:0;transform:translateY(-100%)}95%{opacity:0;transform:translateY(100%)}100%{opacity:1;transform:none}}
 @keyframes grow-y{from{transform:scaleY(0)}}
 @keyframes fade-in{from{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
