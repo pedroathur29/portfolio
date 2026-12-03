@@ -565,10 +565,6 @@ html.motion-paused .status--live::before,
 .svc-list p{max-width:48ch;font-size:16px;line-height:1.55;color:var(--fg-dim)}
 .svc-links{display:flex;justify-content:flex-end}
 .svc-links .link-u{font-size:15px;font-weight:600}
-.price-line{display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px 56px;margin-top:28px;padding:24px 28px;border:1px solid var(--accent);border-radius:18px}
-.price-line dt{margin-bottom:4px;font-size:15px;color:var(--fg-dim)}
-.price-line dd{margin:0;font-size:clamp(1.25rem,2.4vw,1.9rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--accent);text-wrap:balance}
-.price-line p{flex-basis:100%;font-size:15px;color:var(--fg-dim)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,32px);padding-top:30px}
 /* one mint line runs through the four steps; the last one ends in a filled dot, because that is when the site goes live */
 .step{position:relative;padding-top:32px}
