@@ -295,6 +295,12 @@ const intro = () => tr('Olá, Arthur! Vi o seu portfólio e quero conversar sobr
 const waText = (a) => (a.dataset.waService ? `${intro()}\n\n${tr('Serviço')}: ${tr(a.dataset.waService)}` : intro());
 if (WA) onLang(() => waLinks.forEach((a) => { a.href = waLink(waText(a)); }));
 
+const waFloat = $('.wa-float');
+const contactSection = $('#contato');
+if (waFloat && contactSection && 'IntersectionObserver' in window) {
+  new IntersectionObserver((entries) => waFloat.classList.toggle('is-away', entries[0].isIntersecting), { rootMargin: '0px 0px -20% 0px' }).observe(contactSection);
+}
+
 /* ---------- contact: copy e-mail ---------- */
 const copyBtn = $('#copy-email');
 const emailLink = $('#email-link');
