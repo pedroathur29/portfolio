@@ -1,5 +1,5 @@
 /* Entry point. Everything the first screen needs lives here; the rest is loaded when it is about to be seen:
-     work.js   projects row (loaded with this file)
+     work.js   projects (loaded with this file)
      demos.js  the three small demos in "Diferenciais"
      skills.js project/technology links in "Habilidades"
      i18n/en.js  English text

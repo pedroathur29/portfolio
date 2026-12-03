@@ -512,12 +512,10 @@ html.motion-paused .status--live::before,
 .work-track{display:flex;flex-direction:column;gap:clamp(72px,11vw,150px);width:100%;max-width:1320px;margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
 .work-intro{display:flex;flex-direction:column;gap:20px;margin-bottom:calc(clamp(72px,11vw,150px) * -.4)}
 .work-intro .section-title{font-size:clamp(2.8rem,7vw,6.4rem)}
-.work-bar{display:none}
 
 .panel{position:relative;min-width:0;display:flex;flex-direction:column;gap:20px;color:var(--fg);--tone-ink:#0E0E0C}
 .panel:focus-visible{outline:3px solid var(--fg);outline-offset:8px;border-radius:12px}
 .panel-body{display:contents}
-.p-letter{display:none}
 .panel .cover{
   order:-1;position:relative;display:block;aspect-ratio:auto;overflow:visible;
   padding:clamp(18px,4vw,52px) clamp(18px,4vw,52px) clamp(34px,6vw,70px);border-radius:24px;background:var(--tone);

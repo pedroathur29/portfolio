@@ -10,7 +10,7 @@ Site pessoal de página única, bilíngue (PT/EN), em HTML, CSS e JavaScript —
 index.html              página única: Início, Diferenciais, Projetos, Como funciona, Habilidades, Contato
 assets/css/main.css     um só arquivo, com sumário no topo
 assets/js/main.js       ponto de entrada: idioma, rolagem, abertura, menu, contato
-assets/js/work.js       a fileira de projetos (carregado junto com o main.js)
+assets/js/work.js       os projetos (carregado junto com o main.js)
 assets/js/demos.js      as três demonstrações de "Diferenciais" (carregado perto da tela)
 assets/js/skills.js     ligação habilidade ↔ projeto (carregado perto da tela)
 assets/js/contact-form.js  formulário curto que monta a mensagem do WhatsApp (carregado perto do Contato)
