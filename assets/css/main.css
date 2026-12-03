@@ -687,6 +687,32 @@ html.motion-paused .status--live::before,
   .stack-readout{font-size:13px}
 }
 
+/* phones: the same content in less height. Smaller demonstrations without the opening paragraph that
+   repeats their captions, and the technologies side by side instead of one long list. */
+@media (max-width:560px){
+  .about-bio{display:none}
+  .about-grid{margin-top:40px}
+  .principles{gap:32px}
+  .principle{gap:8px}
+  .principle h3{margin-top:4px}
+  .demo{gap:8px}
+  .demo-stage{height:190px;padding:12px}
+  .demo-stage .m-pic{height:30px}
+  .race{gap:6px}
+  .demo-stage .a-pic{height:46px}
+  .a-cards b{height:30px}
+  .mini-page{gap:6px;padding:8px}
+  .guide .mini-page{gap:9px;padding:12px}
+  .skills-grid{gap:24px}
+  .skill-cat{border-bottom:0;padding-bottom:10px}
+  .skill-list{display:flex;flex-wrap:wrap;gap:8px}
+  .skill-list li{border:1px solid var(--line-2);border-radius:999px;font-size:15px}
+  .skill-list li:not([data-used]){display:flex;align-items:center;min-height:44px;padding:0 14px}
+  .skill-list button{min-height:44px;gap:10px;padding:0 14px}
+  .marks i{width:8px;height:8px}
+  .is-picking .skill-list li.is-on{border-color:var(--accent)}
+}
+
 /* ---------- contact ---------- */
 .contact{position:relative;isolation:isolate;color:var(--ink);padding-block:clamp(112px,18vh,200px)}
 .contact-bg{
