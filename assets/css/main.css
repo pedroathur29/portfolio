@@ -542,13 +542,13 @@ html.motion-paused .status--live::before,
 }
 
 /* planned work sits together in one smaller panel */
-.panel-soon{gap:20px;padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line-2)}
-.soon-title{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1}
-.soon-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.soon-card{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:20px;border-radius:14px;background:var(--tone);color:var(--tone-ink)}
+.panel-soon{gap:14px;padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line-2)}
+.soon-title{font-size:clamp(1.3rem,2vw,1.7rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.soon-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.soon-card{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:14px 16px;border-radius:12px;background:var(--tone);color:var(--tone-ink)}
 .soon-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:auto;font-family:var(--font-display);font-size:13px;}
-.soon-card h4{margin:0;font-size:clamp(1.8rem,3.2vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1}
-.soon-card p:last-child{max-width:34ch;font-size:15px;line-height:1.45}
+.soon-card h4{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.soon-card p:last-child{max-width:52ch;font-size:14px;line-height:1.4}
 .soon-card .status::before{background:var(--tone-ink)}
 
 /* ---------- how it works: services, steps, questions ---------- */
