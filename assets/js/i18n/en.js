@@ -149,6 +149,5 @@ export default {
   "Ver os projetos": "See the projects",
   "Como foi feito": "How it was made",
   "Quem fez": "Who made it",
-  "Arthur Souza, usando inteligência artificial.": "Arthur Souza, using artificial intelligence.",
-  "Arthur Souza e o sócio Pedro, usando inteligência artificial.": "Arthur Souza and business partner Pedro, using artificial intelligence.",
+  "Arthur Souza e o sócio Pedro.": "Arthur Souza and business partner Pedro.",
 };
