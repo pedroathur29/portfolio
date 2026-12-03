@@ -138,7 +138,7 @@ export default {
   "Seu cliente quer ver antes de": "They look first,",
   "chamar.": "then ask.",
   "Recebe o link do seu negócio": "Gets the link to your business",
-  "Vê fotos, serviços e onde você atende": "Sees photos, services and where you work",
+  "Vê fotos, serviços e onde você atende": "Sees photos, services, your area",
   "Toca no botão e já chega perguntando": "Taps the button and arrives with a question",
   "WhatsApp de quem vende": "The business's WhatsApp",
   "Olá! Vi o site e quero um orçamento.": "Hi! I saw the site and I'd like a quote.",
