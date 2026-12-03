@@ -297,8 +297,14 @@ if (WA) onLang(() => waLinks.forEach((a) => { a.href = waLink(waText(a)); }));
 
 const waFloat = $('.wa-float');
 const contactSection = $('#contato');
+// it also stays off the phone shown in the opening, so it never covers that picture
 if (waFloat && contactSection && 'IntersectionObserver' in window) {
-  new IntersectionObserver((entries) => waFloat.classList.toggle('is-away', entries[0].isIntersecting), { rootMargin: '0px 0px -20% 0px' }).observe(contactSection);
+  const covered = new Set();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => covered[en.isIntersecting ? 'add' : 'delete'](en.target));
+    waFloat.classList.toggle('is-away', covered.size > 0);
+  }, { rootMargin: '0px 0px -20% 0px' });
+  [contactSection, $('.demo-phone')].forEach((el) => el && io.observe(el));
 }
 
 /* ---------- contact: copy e-mail ---------- */

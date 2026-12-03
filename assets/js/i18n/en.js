@@ -136,7 +136,7 @@ export default {
   "Sim. O atendimento é online, para qualquer cidade.": "Yes. The service is online, for any city.",
   "O site funciona bem no celular?": "Does the site work well on a phone?",
   "Sim. Cada página é pensada primeiro para a tela pequena e testada em vários tamanhos.": "Yes. Every page is designed small-screen first and tested at many sizes.",
-  "Faz sites em Nova Odessa, SP": "Websites made in Nova Odessa, SP, Brazil",
+  "Criação de sites para negócios": "Websites for businesses",
   "Seu cliente quer ver antes de": "Your customer looks first,",
   "chamar.": "then asks.",
   "Recebe o link do seu negócio": "Gets the link to your business",
