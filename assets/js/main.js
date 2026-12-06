@@ -251,18 +251,6 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('main > section[id]').forEach((s) => spy.observe(s));
 
-  // the project index lights the project that is on screen
-  const idxLinks = $$('.work-index a');
-  if (idxLinks.length) {
-    const idxObs = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        idxLinks.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === '#' + en.target.id));
-      });
-    }, { rootMargin: '-40% 0px -50% 0px' });
-    $$('.panel[id^="proj-"]:not(.panel-soon)').forEach((el) => idxObs.observe(el));
-  }
-
   // the soft pointer light steps aside while the project cards are on screen (see .over-work in the CSS)
   const workEl = $('.work');
   if (workEl) {

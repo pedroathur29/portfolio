@@ -519,6 +519,61 @@ html.motion-paused .status--live::before,
 .panel .cover img.phone{position:absolute;right:clamp(10px,2.4vw,34px);bottom:clamp(10px,2vw,28px);width:21%;aspect-ratio:1 / 2;border:3px solid var(--bg);border-radius:14px}
 .panel .cover:hover img.phone{transform:translateY(-14px)}
 
+/* orbit: the screenshots of the three projects turn around the name of the one in front; a tap opens the full project in a dialog.
+   Without JavaScript the orbit stays hidden and the projects are the plain list below it. */
+.work.has-orbit .work-panels{display:none}
+.orbit{position:relative;margin-top:calc(clamp(72px,11vw,150px) * -.35)}
+.orbit-stage{
+  position:relative;height:clamp(520px,76vh,820px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;
+  margin-inline:calc(-1 * var(--gutter-l)) calc(-1 * var(--gutter-r));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+}
+.orbit-stage.is-drag{cursor:grabbing}
+.orbit-stage::before{content:"";position:absolute;left:50%;top:50%;width:min(70vw,760px);aspect-ratio:2/1;transform:translate(-50%,-50%);border-radius:50%;background:var(--tone,var(--accent));opacity:.1;filter:blur(70px);transition:background-color .6s ease;pointer-events:none}
+.orbit-tile{position:absolute;left:50%;top:50%;margin:0;padding:0;border:0;background:none;cursor:inherit;will-change:transform,opacity;transition:filter .35s ease}
+.orbit-tile img{display:block;height:auto;border-radius:10px;box-shadow:0 30px 60px -22px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.06);pointer-events:none;-webkit-user-drag:none}
+.orbit-tile.w img{width:clamp(150px,21vw,320px);aspect-ratio:8/5;object-fit:cover;object-position:top}
+.orbit-tile.p img{width:clamp(58px,6.6vw,100px);aspect-ratio:1/2;object-fit:cover;object-position:top;border:3px solid var(--bg);border-radius:14px}
+.orbit-stage.is-hover .orbit-tile:not(.is-hot){filter:brightness(.42) saturate(.6)}
+.orbit-center{position:absolute;left:50%;top:50%;z-index:1000;width:92%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.orbit-kind{margin-bottom:10px;font-size:15px;color:var(--fg-dim)}
+.orbit-name{font-weight:800;font-size:clamp(2.5rem,9.5vw,8.6rem);line-height:.86;letter-spacing:-.05em;color:var(--tone,var(--fg));text-wrap:balance;transition:color .5s ease}
+.orbit-ui{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin-top:8px}
+.orbit-list{display:flex;flex-wrap:wrap;gap:6px}
+.orbit-list button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:15px;font-weight:600;color:var(--fg-dim);white-space:nowrap;transition:color .25s,border-color .25s,background-color .25s}
+.orbit-list button span{font-size:12px;opacity:.7}
+.orbit-list button:hover{color:var(--fg);border-color:var(--line-2)}
+.orbit-list button[aria-current="true"]{color:#0E0E0C;background:var(--tone);border-color:var(--tone)}
+.orbit-hint{font-size:14px;color:var(--fg-dim)}
+@media (max-width:560px){
+  .orbit-stage{height:clamp(440px,70vh,600px)}
+  .orbit-name{font-size:11.5vw}
+  .orbit-list{width:100%}
+  .orbit-list button{flex:1 1 auto;justify-content:center;padding:0 12px;font-size:14px}
+  .orbit-list button span{display:none}
+  .orbit-hint{font-size:13px}
+}
+
+/* the full project opens over the page */
+.proj-dialog{
+  width:min(1180px,94vw);max-width:none;max-height:min(92vh,92dvh);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;
+  border:1px solid var(--line);border-radius:24px;background:var(--bg-2);color:var(--fg);
+}
+.proj-dialog::backdrop{background:rgba(6,10,20,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.proj-dialog[open]{animation:proj-in .5s var(--ease-expo)}
+@keyframes proj-in{from{opacity:0;transform:translateY(24px) scale(.985)}}
+.proj-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,3vw,32px);border-bottom:1px solid var(--line);background:var(--bg-2)}
+.proj-count{font-weight:700;font-size:15px}
+.proj-nav{display:flex;gap:8px}
+.proj-nav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;font-size:14px;font-weight:600;transition:border-color .2s}
+.proj-nav button:hover{border-color:var(--fg)}
+.proj-close{min-width:44px;justify-content:center;padding:0!important}
+.proj-slot{padding:clamp(28px,4vw,48px) clamp(16px,3vw,40px) clamp(36px,4vw,52px)}
+.proj-slot .panel .cover::before{display:none}
+.proj-slot .panel .cover img.phone{animation:none}
+@media (max-width:560px){.proj-nav button:not(.proj-close) span[data-t]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.proj-nav button{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){.proj-dialog[open]{animation:none}}
+
 /* depth: the phone sits half over the edge of the coloured block, a big number sits behind it, and the phone drifts a little as the block scrolls past */
 .panel .cover::before{
   content:attr(data-n);position:absolute;z-index:-1;right:clamp(10px,3vw,40px);top:calc(-1 * clamp(34px,5.6vw,78px));
@@ -533,20 +588,6 @@ html.motion-paused .status--live::before,
 }
 @keyframes phone-drift{from{translate:0 26px}to{translate:0 -26px}}
 
-/* index of projects: stays under the header while the three projects scroll past (desktop only) */
-.work-index{display:none}
-@media (min-width:901px){
-  .work-index{
-    display:flex;align-self:flex-start;position:sticky;z-index:4;top:calc(var(--header-h) + 20px);margin-top:calc(clamp(72px,11vw,150px) * -.5);
-    gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;
-    background:color-mix(in srgb,var(--bg-2) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  }
-  .work-index a{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--fg-dim);text-decoration:none;transition:color .25s,background-color .25s}
-  .work-index a span{font-size:12px;opacity:.7}
-  .work-index a:hover{color:var(--fg)}
-  .work-index a.is-current{background:var(--accent);color:var(--ink)}
-  .work-index a.is-current span{opacity:.75}
-}
 .panel-head{display:flex;flex-direction:column;gap:14px}
 .panel-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:15px;color:var(--fg-dim)}
 /* what the project is: filled when it was made for a real business, outlined for demonstrations and concepts */

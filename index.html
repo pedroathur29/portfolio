@@ -43,6 +43,7 @@
 </script>
 <link rel="modulepreload" href="assets/js/work.js">
 <script type="module" src="assets/js/main.js"></script>
+<script type="module" src="assets/js/orbit.js"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo" data-t>Pular para o conteúdo</a>
@@ -254,13 +255,22 @@
           <p class="section-note" data-t>Três para experimentar, dois a caminho</p>
         </header>
 
-        <nav class="work-index" aria-label="Projetos" data-t-attrs="aria-label">
-          <a href="#proj-dgl"><span>01</span>DGL</a>
-          <a href="#proj-estadio"><span>02</span>Arena Pass</a>
-          <a href="#proj-ella"><span>03</span>Ella</a>
-        </nav>
+        <div class="orbit" hidden>
+          <div class="orbit-stage" aria-hidden="true">
+            <div class="orbit-center"><p class="orbit-kind"></p><p class="orbit-name"></p></div>
+          </div>
+          <div class="orbit-ui">
+            <nav class="orbit-list" aria-label="Abrir um projeto" data-t-attrs="aria-label">
+              <button type="button" data-open="proj-dgl" style="--tone:#EA8D6E"><span>01</span>DGL Telhadista</button>
+              <button type="button" data-open="proj-estadio" style="--tone:#6CBB91"><span>02</span>Arena Pass</button>
+              <button type="button" data-open="proj-ella" style="--tone:#D3C0E4"><span>03</span>Ella's &amp; Co.</button>
+            </nav>
+            <p class="orbit-hint" data-t>Arraste para girar. Toque numa tela para abrir o projeto.</p>
+          </div>
+        </div>
 
-        <article class="panel" id="proj-dgl" data-id="dgl" tabindex="-1" style="--tone:#EA8D6E" aria-labelledby="name-dgl">
+        <div class="work-panels">
+        <article class="panel" id="proj-dgl" data-shots="w:assets/img/projetos/dgl-inicio-640.webp p:assets/img/projetos/dgl-celular.webp w:assets/img/projetos/dgl-etapa-construcao-640.webp w:assets/img/projetos/dgl-trabalhos-640.webp w:assets/img/mural/dgl-casa.webp" data-id="dgl" tabindex="-1" style="--tone:#EA8D6E" aria-labelledby="name-dgl">
           <header class="panel-head">
             <p class="panel-top"><span class="badge badge--real" data-t>Empresa real</span><span data-t>Site institucional</span></p>
             <h3 class="panel-name" id="name-dgl">DGL Telhadista</h3>
@@ -295,7 +305,7 @@
           </div>
         </article>
 
-        <article class="panel" id="proj-estadio" data-id="estadio" tabindex="-1" style="--tone:#6CBB91" aria-labelledby="name-estadio">
+        <article class="panel" id="proj-estadio" data-shots="w:assets/img/projetos/estadio-inicio-640.webp p:assets/img/projetos/estadio-celular.webp w:assets/img/mural/arena-estadio.webp w:assets/img/mural/arena-guia.webp w:assets/img/mural/arena-socio.webp" data-id="estadio" tabindex="-1" style="--tone:#6CBB91" aria-labelledby="name-estadio">
           <header class="panel-head">
             <p class="panel-top"><span class="badge" data-t>Demonstração</span><span data-t>Ingressos (demo)</span></p>
             <h3 class="panel-name" id="name-estadio">Arena Pass</h3>
@@ -327,7 +337,7 @@
           </div>
         </article>
 
-        <article class="panel" id="proj-ella" data-id="ella" tabindex="-1" style="--tone:#D3C0E4" aria-labelledby="name-ella">
+        <article class="panel" id="proj-ella" data-shots="w:assets/img/projetos/ella-inicio-640.webp p:assets/img/projetos/ella-celular.webp w:assets/img/mural/ella-pecas.webp" data-id="ella" tabindex="-1" style="--tone:#D3C0E4" aria-labelledby="name-ella">
           <header class="panel-head">
             <p class="panel-top"><span class="badge badge--real" data-t>Loja real</span><span data-t>Boutique virtual</span></p>
             <h3 class="panel-name" id="name-ella">Ella's &amp; Co.</h3>
@@ -359,6 +369,8 @@
           </div>
         </article>
 
+        </div>
+
         <article class="panel panel-soon" id="proj-embreve" data-id="embreve" aria-labelledby="name-embreve">
           <h3 class="soon-title" id="name-embreve" data-t>Em breve</h3>
           <ul class="soon-list" role="list">
@@ -376,6 +388,17 @@
         </article>
 
       </div>
+      <dialog class="proj-dialog" aria-label="Projeto" data-t-attrs="aria-label">
+        <div class="proj-bar">
+          <span class="proj-count"></span>
+          <div class="proj-nav">
+            <button type="button" data-step="-1"><span aria-hidden="true">←</span> <span data-t>Anterior</span></button>
+            <button type="button" data-step="1"><span data-t>Próximo</span> <span aria-hidden="true">→</span></button>
+            <button type="button" class="proj-close" aria-label="Fechar" data-t-attrs="aria-label">✕</button>
+          </div>
+        </div>
+        <div class="proj-slot"></div>
+      </dialog>
     </div>
   </section>
 
