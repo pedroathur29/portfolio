@@ -88,6 +88,20 @@ ul,ol{padding:0;list-style:none}
 }
 .site-header.is-hidden{transform:translateY(-100%)}
 
+/* desktop: after the first scroll the bar becomes a floating pill (same links, same tools) */
+@media (min-width:901px){
+  .site-header .container{transition:max-width .5s var(--ease-expo),margin-top .5s var(--ease-expo),height .5s var(--ease-expo),padding .5s var(--ease-expo),background-color .3s ease,border-color .3s ease,box-shadow .5s ease}
+  .site-header.is-scrolled{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
+  .site-header.is-scrolled .container{
+    max-width:min(1040px,calc(100% - 48px));height:calc(var(--header-h) - 14px);margin-top:8px;
+    padding-inline:18px 10px;border:1px solid var(--line);border-radius:999px;
+    background:color-mix(in srgb,var(--bg) 82%,transparent);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 18px 40px -18px rgba(0,0,0,.65);
+  }
+  .site-header.is-scrolled .site-nav ul{gap:clamp(14px,2vw,28px)}
+}
+
 .brand{position:relative;display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand::after,.site-nav a::before{content:"";position:absolute;inset:-9px -6px}
 .brand-mark{
@@ -504,6 +518,35 @@ html.motion-paused .status--live::before,
 .panel .cover:hover img:not(.phone){transform:translateY(-6px)}
 .panel .cover img.phone{position:absolute;right:clamp(10px,2.4vw,34px);bottom:clamp(10px,2vw,28px);width:21%;aspect-ratio:1 / 2;border:3px solid var(--bg);border-radius:14px}
 .panel .cover:hover img.phone{transform:translateY(-14px)}
+
+/* depth: the phone sits half over the edge of the coloured block, a big number sits behind it, and the phone drifts a little as the block scrolls past */
+.panel .cover::before{
+  content:attr(data-n);position:absolute;z-index:-1;right:clamp(10px,3vw,40px);top:calc(-1 * clamp(34px,5.6vw,78px));
+  font-weight:800;font-size:clamp(4.4rem,10vw,9.5rem);line-height:1;letter-spacing:-.05em;color:var(--tone);opacity:.34;pointer-events:none;
+}
+.panel .cover img.phone{right:calc(-1 * clamp(8px,2vw,28px));bottom:calc(-1 * clamp(16px,2.6vw,34px));width:23%;box-shadow:0 26px 46px -16px rgba(0,0,0,.7)}
+.panel .cover img:not(.phone){position:relative}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    html:not(.motion-paused) .panel .cover img.phone{animation:phone-drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  }
+}
+@keyframes phone-drift{from{translate:0 26px}to{translate:0 -26px}}
+
+/* index of projects: stays under the header while the three projects scroll past (desktop only) */
+.work-index{display:none}
+@media (min-width:901px){
+  .work-index{
+    display:flex;align-self:flex-start;position:sticky;z-index:4;top:calc(var(--header-h) + 20px);margin-top:calc(clamp(72px,11vw,150px) * -.5);
+    gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;
+    background:color-mix(in srgb,var(--bg-2) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  }
+  .work-index a{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--fg-dim);text-decoration:none;transition:color .25s,background-color .25s}
+  .work-index a span{font-size:12px;opacity:.7}
+  .work-index a:hover{color:var(--fg)}
+  .work-index a.is-current{background:var(--accent);color:var(--ink)}
+  .work-index a.is-current span{opacity:.75}
+}
 .panel-head{display:flex;flex-direction:column;gap:14px}
 .panel-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:15px;color:var(--fg-dim)}
 /* what the project is: filled when it was made for a real business, outlined for demonstrations and concepts */
