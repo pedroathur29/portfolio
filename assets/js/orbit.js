@@ -24,35 +24,37 @@ function start() {
   const listBtns = $$('.orbit-list button');
   const TAU = Math.PI * 2;
 
-  /* ---- tiles: each project's screenshots sit side by side on the ring ---- */
+  /* ---- tiles: every screenshot gets an even slot on the ring, each project's side by side,
+     so there are no empty stretches between projects; they alternate above and below the name ---- */
   const tiles = [];
+  const shotsOf = panels.map((panel) => panel.dataset.shots.trim().split(/\s+/).map((s) => { const i = s.indexOf(':'); return [s.slice(0, i), s.slice(i + 1)]; }));
+  const total = shotsOf.reduce((n, s) => n + s.length, 0);
+  const step = TAU / total;
   const groups = panels.map((panel, pi) => {
-    const shots = panel.dataset.shots.trim().split(/\s+/).map((s) => { const i = s.indexOf(':'); return [s.slice(0, i), s.slice(i + 1)]; });
-    const centerAngle = (pi / panels.length) * TAU;
-    const spread = Math.min(1.5, 0.34 * shots.length);
-    shots.forEach(([kind, src], j) => {
+    const first = tiles.length;
+    shotsOf[pi].forEach(([kind, src]) => {
       const el = document.createElement('div');
       el.className = `orbit-tile ${kind}`;
       el.innerHTML = `<img src="${src}" alt="" loading="lazy" decoding="async" draggable="false">`;
       stage.insertBefore(el, center);
-      const t = shots.length > 1 ? j / (shots.length - 1) - 0.5 : 0;
       const k = tiles.length;
       tiles.push({
         el, pi,
-        base: centerAngle + t * spread,
-        y: [-0.33, 0.31, -0.29, 0.36, -0.38, 0.29][k % 6], // none crosses the name band in the middle
+        base: k * step,
+        y: (k % 2 ? 1 : -1) * [0.31, 0.35, 0.29, 0.37, 0.33][k % 5], // none crosses the name band in the middle
         tilt: [-5, 4, -2, 6, -4, 3][k % 6],
         phase: k * 1.7,
       });
     });
-    return { panel, angle: centerAngle, tone: panel.style.getPropertyValue('--tone').trim() };
+    // the project is in front when the middle of its screenshots is
+    return { panel, angle: ((first + tiles.length - 1) / 2) * step, tone: panel.style.getPropertyValue('--tone').trim() };
   });
 
   work.classList.add('has-orbit');
   orbit.hidden = false;
 
   /* ---- state ---- */
-  let rot = 0;            // ring angle
+  let rot = -groups[0].angle; // ring angle; starts with the first project in front
   let vel = 0;            // angular velocity after a drag
   let target = null;      // angle to ease to (buttons, snapping)
   let idleUntil = 0;      // no automatic turn until this time (after the visitor acts)
