@@ -177,10 +177,9 @@ export default {
   "Início do site da DGL Telhadista: uma casa em 3D e o título Telhados no prazo": "Start of the DGL Telhadista site: a 3D house and the title Roofs on schedule",
   "Galeria de obras da DGL com filtros por tipo de serviço": "DGL job gallery with filters by type of service",
   "Ver o caso": "Read the case",
-  "Arraste para girar. Toque numa tela para abrir o projeto.": "Drag to turn it. Tap a screen to open the project.",
+  "Clique ou toque num projeto para abrir.": "Click or tap a project to open it.",
   "Anterior": "Previous",
   "Próximo": "Next",
-  "Abrir um projeto": "Open a project",
   "Projeto": "Project",
   "Fechar": "Close",
 };
