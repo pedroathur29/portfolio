@@ -110,7 +110,7 @@ function start() {
       const z = Math.cos(a) * depth;
       const s = D / (D - z);
       const bob = bobOn ? Math.sin(time * 0.6 + tl.phase) * 7 : 0;
-      tl.el.style.transform = `translate(-50%,-50%) translate3d(${(x * s).toFixed(1)}px,${(tl.y * H * 0.84 * s + bob).toFixed(1)}px,0) scale(${(s * 0.9).toFixed(3)}) rotate(${(tl.tilt + Math.sin(a) * 5).toFixed(2)}deg)`;
+      tl.el.style.transform = `translate(-50%,-50%) translate3d(${(x * s).toFixed(1)}px,${(tl.y * H * 0.84 * s + bob).toFixed(1)}px,0) scale(${(s * 0.84).toFixed(3)}) rotate(${(tl.tilt + Math.sin(a) * 5).toFixed(2)}deg)`;
       tl.el.style.zIndex = String(Math.round(1000 + z));
       tl.el.style.opacity = String(Math.max(0.5, Math.min(1, (z / depth) * 0.35 + 0.85)).toFixed(2));
     });
