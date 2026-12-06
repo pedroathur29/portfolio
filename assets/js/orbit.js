@@ -40,7 +40,7 @@ function start() {
       tiles.push({
         el, pi,
         base: centerAngle + t * spread,
-        y: [-0.3, 0.27, -0.24, 0.33, -0.36, 0.22][k % 6], // none crosses the name band in the middle
+        y: [-0.33, 0.31, -0.29, 0.36, -0.38, 0.29][k % 6], // none crosses the name band in the middle
         tilt: [-5, 4, -2, 6, -4, 3][k % 6],
         phase: k * 1.7,
       });
@@ -110,9 +110,9 @@ function start() {
       const z = Math.cos(a) * depth;
       const s = D / (D - z);
       const bob = bobOn ? Math.sin(time * 0.6 + tl.phase) * 7 : 0;
-      tl.el.style.transform = `translate(-50%,-50%) translate3d(${(x * s).toFixed(1)}px,${(tl.y * H * 0.92 * s + bob).toFixed(1)}px,0) scale(${(s * 0.8).toFixed(3)}) rotate(${(tl.tilt + Math.sin(a) * 5).toFixed(2)}deg)`;
+      tl.el.style.transform = `translate(-50%,-50%) translate3d(${(x * s).toFixed(1)}px,${(tl.y * H * 0.84 * s + bob).toFixed(1)}px,0) scale(${(s * 0.9).toFixed(3)}) rotate(${(tl.tilt + Math.sin(a) * 5).toFixed(2)}deg)`;
       tl.el.style.zIndex = String(Math.round(1000 + z));
-      tl.el.style.opacity = String(Math.max(0.22, Math.min(1, (z / depth) * 0.45 + 0.72)).toFixed(2));
+      tl.el.style.opacity = String(Math.max(0.5, Math.min(1, (z / depth) * 0.35 + 0.85)).toFixed(2));
     });
     groups.forEach((g, pi) => { const c = Math.cos(g.angle + rot); if (c > best) { best = c; bestPi = pi; } });
     setFront(bestPi);
