@@ -1,0 +1,75 @@
+/* Case page (one project told in order). Loaded after main.css, which brings the header, buttons, badge and footer. */
+.case .site-header{--x:0}
+.case-back{font-size:14px;font-weight:600;color:var(--fg-dim);text-decoration:none;padding:10px 4px;white-space:nowrap;transition:color .2s}
+.case-back:hover{color:var(--fg)}
+@media (max-width:560px){.case-back span:last-child{display:none}.case-back{font-size:18px;min-width:44px;text-align:center}}
+
+.case main{padding-top:calc(var(--header-h) + env(safe-area-inset-top,0px))}
+.case-h2{font-weight:800;font-size:clamp(1.9rem,4.2vw,3.4rem);line-height:1;letter-spacing:-.03em;max-width:18ch;margin-bottom:clamp(28px,4vw,56px)}
+
+/* opening: name in the project colour, the site over a coloured block with the phone half outside it */
+.case-hero{padding-block:clamp(36px,7vw,96px) clamp(56px,9vw,120px)}
+.case-hero-grid{display:grid;gap:clamp(36px,5vw,64px);align-items:center}
+.case-hero-text{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.case-title{font-weight:800;font-size:clamp(2.8rem,6.2vw,6rem);line-height:.92;letter-spacing:-.045em;color:var(--tone)}
+.case-title{font-size:clamp(2.8rem,12vw,6rem)}
+@media (min-width:901px){.case-title{font-size:clamp(3.4rem,6.2vw,6rem)}}
+.case-lead{max-width:34ch;font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.45}
+.case-cover{position:relative;padding:clamp(16px,3.4vw,44px) clamp(16px,3.4vw,44px) clamp(30px,5vw,60px);border-radius:24px;background:var(--tone)}
+.case-cover>img:first-child{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:center top;border-radius:10px;box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+.case-cover .phone{position:absolute;right:calc(-1 * clamp(8px,2vw,28px));bottom:calc(-1 * clamp(16px,2.6vw,34px));width:22%;height:auto;aspect-ratio:1/2;border:3px solid var(--bg);border-radius:14px;box-shadow:0 26px 46px -16px rgba(0,0,0,.7)}
+@media (min-width:901px){.case-hero-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+
+/* story: the picture stays, the text moves; the step in view picks the picture */
+.case-story,.case-solution,.case-works,.case-sheet{padding-block:clamp(56px,9vw,120px);border-top:1px solid var(--line)}
+.story-grid{display:grid;gap:24px}
+.story-stage{position:sticky;top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 8px);z-index:2;align-self:start}
+.story-frames{position:relative;aspect-ratio:1190/794;border-radius:18px;overflow:hidden;background:var(--bg-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.story-frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.story-frames img.is-on{opacity:1}
+.story-count{margin-top:12px;font-size:14px;font-weight:600;color:var(--fg-dim)}
+.story-now{color:var(--tone)}
+.story-steps{display:flex;flex-direction:column;gap:0}
+.story-step{display:flex;flex-direction:column;gap:12px;padding-block:clamp(36px,12vh,120px);opacity:.38;transition:opacity .4s ease}
+.story-step.is-on{opacity:1}
+.story-num{font-weight:800;font-size:14px;color:var(--tone)}
+.story-step h3{font-weight:800;font-size:clamp(2rem,4.4vw,3.6rem);line-height:.95;letter-spacing:-.035em}
+.story-step p{max-width:36ch;font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.5;color:var(--fg-dim)}
+.story-step.is-on p{color:var(--fg)}
+@media (min-width:901px){
+  .story-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,72px)}
+  .story-stage{top:calc(var(--header-h) + 28px)}
+  .story-step{min-height:62vh;justify-content:center}
+}
+@media (max-width:900px){
+  .story-stage{top:calc(var(--header-h) + env(safe-area-inset-top,0px));margin-inline:calc(-1 * var(--gutter-l)) calc(-1 * var(--gutter-r));padding:8px var(--gutter-r) 8px var(--gutter-l);background:var(--bg)}
+  .story-frames{aspect-ratio:16/9}
+  .story-step{padding-block:clamp(48px,14vh,90px)}
+}
+
+.case-trio{display:grid;gap:clamp(24px,3vw,40px)}
+.case-trio div{padding-top:18px;border-top:1px solid var(--line-2)}
+.case-trio dt{margin-bottom:8px;font-size:14px;font-weight:700;color:var(--tone)}
+.case-trio dd{margin:0;max-width:34ch;font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.5}
+@media (min-width:901px){.case-trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.case-works-grid{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+.case-works-text p{max-width:38ch;font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.5;color:var(--fg-dim)}
+.case-shot img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+@media (min-width:901px){.case-works-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+
+.sheet{display:grid;gap:0;margin-bottom:clamp(28px,4vw,48px)}
+.sheet div{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.sheet div:last-child{border-bottom:1px solid var(--line)}
+.sheet dt{color:var(--fg-dim);font-size:15px}
+.sheet dd{margin:0;font-weight:600;text-align:right}
+.sheet .status::before{background:var(--tone)}
+@media (min-width:901px){.sheet{max-width:640px}}
+.case-end{align-items:center}
+.case-ghost{min-height:48px;border:1px solid var(--line-2);color:var(--fg);background:none}
+.case-ghost:hover{border-color:var(--fg)}
+
+@media (prefers-reduced-motion:reduce){.story-frames img,.story-step{transition:none}}
+html.motion-paused :is(.story-frames img,.story-step){transition:none}
+.no-js .story-stage{position:static}
+.no-js .story-step{opacity:1}

@@ -561,6 +561,8 @@ html.motion-paused .status--live::before,
 .panel-desc{max-width:36ch;font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.45;color:var(--fg)}
 .panel-actions{display:flex;flex-wrap:wrap;gap:12px}
 .btn-visit{min-height:48px;background:var(--tone);color:#0E0E0C}
+.btn-case{min-height:48px;border:1px solid var(--line-2);color:var(--fg)}
+.btn-case:hover{border-color:var(--tone)}
 .how{width:100%;border-top:1px solid var(--line-2)}
 .how summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer;list-style:none;font-weight:600}
 .how summary::-webkit-details-marker{display:none}

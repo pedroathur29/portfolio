@@ -2,12 +2,15 @@
 //   node tools/check.mjs
 // No dependencies, nothing is changed. Exit code 1 when something needs attention.
 
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const page = readFileSync(join(root, 'index.html'), 'utf8');
+// project case pages (projetos/<name>/index.html): their text and files are checked too
+const caseDirs = existsSync(join(root, 'projetos')) ? readdirSync(join(root, 'projetos')).filter((d) => statSync(join(root, 'projetos', d)).isDirectory()) : [];
+const cases = caseDirs.map((d) => ({ dir: join(root, 'projetos', d), name: `projetos/${d}`, text: readFileSync(join(root, 'projetos', d, 'index.html'), 'utf8') }));
 const problems = [];
 const problem = (kind, text) => problems.push(`${kind.padEnd(14)} ${text}`);
 
@@ -19,12 +22,13 @@ const { default: en } = await import(pathToFileURL(join(root, 'assets/js/i18n/en
 const used = new Set();
 
 // an element marked data-t holds only text, so its text runs up to the next tag
-for (const m of page.matchAll(/<(\w+)\b([^>]*)>([^<]*)(?=<)/g)) {
+const allPages = [page, ...cases.map((c) => c.text)].join('\n');
+for (const m of allPages.matchAll(/<(\w+)\b([^>]*)>([^<]*)(?=<)/g)) {
   if (!/\sdata-t(?=[\s=]|$)/.test(m[2])) continue;
   const explicit = m[2].match(/\sdata-t="([^"]*)"/);
   used.add(explicit ? decode(explicit[1]) : decode(m[3].trim()));
 }
-for (const m of page.matchAll(/<(\w+)([^>]*?)\sdata-t-attrs="([^"]*)"([^>]*)>/g)) {
+for (const m of allPages.matchAll(/<(\w+)([^>]*?)\sdata-t-attrs="([^"]*)"([^>]*)>/g)) {
   for (const attr of m[3].split(' ')) {
     const value = (m[0].match(new RegExp(`\\s${attr}="([^"]*)"`)) || [])[1];
     if (value == null) problem('attribute', `data-t-attrs lists "${attr}" but ${m[1]} has none`);
@@ -54,6 +58,14 @@ const refs = new Set();
 for (const m of page.matchAll(/\s(?:src|href)="(?!https?:|#|mailto:|data:)([^"]+)"/g)) refs.add(m[1]);
 for (const m of page.matchAll(/\ssrcset="([^"]+)"/g)) m[1].split(',').forEach((p) => refs.add(p.trim().split(/\s+/)[0]));
 for (const f of refs) if (!existsSync(join(root, f))) problem('missing file', f);
+for (const c of cases) {
+  const found = new Set();
+  for (const m of c.text.matchAll(/\s(?:src|href)="(?!https?:|#|mailto:|data:)([^"#]+)/g)) found.add(m[1]);
+  for (const m of c.text.matchAll(/\ssrcset="([^"]+)"/g)) m[1].split(',').forEach((p) => found.add(p.trim().split(/\s+/)[0]));
+  for (const f of found) if (!existsSync(join(c.dir, f))) problem('missing file', `${f} (in ${c.name})`);
+  const ids2 = [...c.text.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  for (const m of c.text.matchAll(/aria-(?:controls|labelledby)="([^"]+)"/g)) if (!ids2.includes(m[1])) problem('broken aria', `${m[1]} (in ${c.name})`);
+}
 const css = readFileSync(join(root, 'assets/css/main.css'), 'utf8');
 for (const m of css.matchAll(/url\(([^)]+)\)/g)) {
   const f = m[1].replace(/['"]/g, '');
