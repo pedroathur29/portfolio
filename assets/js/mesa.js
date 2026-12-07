@@ -1,5 +1,6 @@
 /* Projects table: each project shows its site on a computer screen with the phone over it,
-   side by side. Pointing at one brings it forward and dims the others; the mouse moves the
+   side by side. Pointing at one brings it forward and dims the others, and its computer screen
+   goes down the site (on touch screens, the project in view does it by itself); the mouse moves the
    screenshots a little, by depth. A click or tap opens the full project, which is the same <article> as
    without JavaScript, moved into a <dialog> while it is open and put back when it closes.
    On narrow screens the piles become a row you swipe through. */
@@ -32,18 +33,45 @@ function start() {
     const shot = (cls, url, turn, depth) => `<img class="mesa-shot ${cls}" src="${url}" alt="" loading="lazy" decoding="async" draggable="false" data-d="${depth}" data-r="${turn}" style="transform:rotate(${turn}deg)">`;
     const tone = panel.style.getPropertyValue('--tone').trim();
 
+    // data-reel: the screens further down the same site, in order
+    const reel = (panel.dataset.reel || '').trim().split(/\s+/).filter(Boolean);
+    const wide = `<span class="mesa-shot wide" data-d="0.5" data-r="${turnW}" style="transform:rotate(${turnW}deg)">`
+      + `<span class="mesa-reel"><img src="${src.w}" alt="" loading="lazy" decoding="async" draggable="false"></span>`
+      + `<span class="mesa-bar" aria-hidden="true"><i style="height:${100 / (reel.length + 1)}%"></i></span></span>`;
+
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'mesa-pile';
     b.style.setProperty('--tone', tone);
     b.innerHTML = '<span class="mesa-art"><span class="mesa-glow" aria-hidden="true"></span>'
-      + shot('wide', src.w, turnW, 0.5) + shot('ph', src.p, turnP, 1.1)
+      + wide + shot('ph', src.p, turnP, 1.1)
       + '</span><span class="mesa-label"><span class="mesa-kind"></span><span class="mesa-name"></span></span>';
     $('.mesa-name', b).textContent = $('.panel-name', panel).textContent;
     $('.mesa-kind', b).textContent = kindOf(panel);
     desk.appendChild(b);
-    return { panel, tone, el: b };
+    return { panel, tone, el: b, ...player(b, reel) };
   });
+
+  /* ---- the computer screen goes down the site; the other screens load only when first needed ---- */
+  function player(el, urls) {
+    const reel = $('.mesa-reel', el);
+    const thumb = $('.mesa-bar i', el);
+    let at = 0, timer = 0, loaded = false;
+    const go = (n) => { at = n; reel.style.transform = `translateY(${-100 * n}%)`; thumb.style.transform = `translateY(${100 * n}%)`; };
+    const tick = () => { go((at + 1) % (urls.length + 1)); timer = setTimeout(tick, 1900); };
+    return {
+      play() {
+        if (timer || !urls.length || still()) return;
+        if (!loaded) {
+          loaded = true;
+          urls.forEach((url) => { const img = new Image(); img.alt = ''; img.draggable = false; img.src = url; reel.appendChild(img); });
+        }
+        el.classList.add('is-playing');
+        timer = setTimeout(tick, 450);
+      },
+      stop() { clearTimeout(timer); timer = 0; el.classList.remove('is-playing'); go(0); },
+    };
+  }
 
   work.classList.add('has-mesa');
   mesa.hidden = false;
@@ -52,9 +80,14 @@ function start() {
   $$('.lang button').forEach((btn) => btn.addEventListener('click', () => setTimeout(() => piles.forEach((p) => { $('.mesa-kind', p.el).textContent = kindOf(p.panel); }), 60)));
 
   /* ---- pointing at a pile brings it forward ---- */
+  const canPoint = matchMedia('(hover: hover)').matches;
   const focusPile = (el) => {
     desk.classList.toggle('has-focus', !!el);
-    piles.forEach((p) => p.el.classList.toggle('is-focus', p.el === el));
+    piles.forEach((p) => {
+      p.el.classList.toggle('is-focus', p.el === el);
+      if (!canPoint) return;
+      if (p.el === el) p.play(); else p.stop();
+    });
   };
   piles.forEach((p, pi) => {
     p.el.addEventListener('mouseenter', () => focusPile(p.el));
@@ -63,6 +96,17 @@ function start() {
     p.el.addEventListener('click', () => open(pi, p.el));
   });
   desk.addEventListener('mouseleave', () => { focusPile(null); resetShots(); });
+
+  /* ---- without a mouse, the project in view plays by itself ---- */
+  const inView = new Set();
+  const playInView = () => { if (!canPoint) inView.forEach((p) => p.play()); };
+  if (!canPoint && 'IntersectionObserver' in window) {
+    const watch = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      const p = piles.find((x) => x.el === entry.target);
+      if (entry.intersectionRatio >= 0.7) { inView.add(p); if (!dialog.open) p.play(); } else { inView.delete(p); p.stop(); }
+    }), { threshold: [0, 0.7] });
+    piles.forEach((p) => watch.observe(p.el));
+  }
 
   /* ---- the mouse moves the screenshots a little, the nearer ones more ---- */
   const shots = $$('.mesa-shot', desk);
@@ -78,7 +122,7 @@ function start() {
       shots.forEach((s) => { const d = +s.dataset.d; s.style.transform = `translate(${(-mx * d * 36).toFixed(1)}px,${(-my * d * 28).toFixed(1)}px) rotate(${s.dataset.r}deg)`; });
     });
   });
-  new MutationObserver(() => { if (still()) resetShots(); }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(() => { if (still()) { resetShots(); piles.forEach((p) => p.stop()); } else playInView(); }).observe(root, { attributes: true, attributeFilter: ['class'] });
 
   /* ---- dialog: the project's own article is shown inside it ---- */
   const slot = $('.proj-slot', dialog);
@@ -105,6 +149,7 @@ function start() {
   }
   function open(pi, from) {
     opener = from || piles[pi].el;
+    piles.forEach((p) => p.stop());
     show(pi);
     if (!dialog.open) dialog.showModal();
     const id = piles[pi].panel.id;
@@ -113,6 +158,7 @@ function start() {
   function close() { if (dialog.open) dialog.close(); }
   dialog.addEventListener('close', () => {
     putBack();
+    playInView();
     if (/^#proj-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + '#projetos');
     if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
   });

@@ -57,6 +57,9 @@ for (const m of page.matchAll(/aria-(?:controls|labelledby)="([^"]+)"/g)) if (!s
 const refs = new Set();
 for (const m of page.matchAll(/\s(?:src|href)="(?!https?:|#|mailto:|data:)([^"]+)"/g)) refs.add(m[1]);
 for (const m of page.matchAll(/\ssrcset="([^"]+)"/g)) m[1].split(',').forEach((p) => refs.add(p.trim().split(/\s+/)[0]));
+// screens the projects table loads from its data attributes
+for (const m of page.matchAll(/\sdata-shots="([^"]+)"/g)) m[1].trim().split(/\s+/).forEach((v) => refs.add(v.slice(v.indexOf(':') + 1)));
+for (const m of page.matchAll(/\sdata-reel="([^"]+)"/g)) m[1].trim().split(/\s+/).forEach((f) => refs.add(f));
 for (const f of refs) if (!existsSync(join(root, f))) problem('missing file', f);
 for (const c of cases) {
   const found = new Set();
