@@ -519,34 +519,37 @@ html.motion-paused .status--live::before,
 .panel .cover img.phone{position:absolute;right:clamp(10px,2.4vw,34px);bottom:clamp(10px,2vw,28px);width:21%;aspect-ratio:1 / 2;border:3px solid var(--bg);border-radius:14px}
 .panel .cover:hover img.phone{transform:translateY(-14px)}
 
-/* projects table: each project is a pile of its own screenshots; pointing at one brings it forward and a click opens
+/* projects table: each project shows one computer screen and its phone; pointing at one brings it forward and a click opens
    the full project in a dialog. Without JavaScript the table stays hidden and the projects are the plain list below it. */
 .work.has-mesa .work-panels{display:none}
-.mesa-desk{position:relative;height:min(64vh,580px);max-width:1400px;margin:clamp(8px,2vw,24px) auto 0}
-.mesa-pile{position:absolute;top:8%;width:23%;height:74%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:opacity .4s ease,transform .6s var(--ease-expo)}
-.mesa-pile:nth-child(1){left:1%}
-.mesa-pile:nth-child(2){left:26%;top:3%}
-.mesa-pile:nth-child(3){left:51%;top:11%}
-.mesa-pile:nth-child(4){left:76%;top:5%}
-.mesa-shot{position:absolute;height:auto;border-radius:10px;box-shadow:0 24px 50px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);transition:transform .5s var(--ease-expo);will-change:transform;-webkit-user-drag:none}
-.mesa-shot.wide{width:92%;aspect-ratio:8/5;object-fit:cover;object-position:top}
-.mesa-shot.det{width:54%;aspect-ratio:8/5;object-fit:cover}
-.mesa-shot.ph{width:30%;aspect-ratio:1/2;object-fit:cover;object-position:top;border:3px solid var(--bg);border-radius:14px}
-.mesa-glow{position:absolute;inset:10% 6% 18%;border-radius:40px;background:var(--tone);opacity:.16;filter:blur(40px);transition:opacity .4s ease;pointer-events:none}
-.mesa-label{position:absolute;left:0;bottom:-4%;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.mesa-desk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.4vw,24px);align-items:start;margin:clamp(28px,5vw,64px) calc(-1 * clamp(0px,4.4vw,64px)) 0}
+.mesa-pile{display:flex;flex-direction:column;gap:22px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:opacity .4s ease,transform .6s var(--ease-expo)}
+.mesa-pile:nth-child(2){margin-top:-18px}
+.mesa-pile:nth-child(3){margin-top:30px}
+.mesa-pile:nth-child(4){margin-top:6px}
+.mesa-art{position:relative;display:block;width:100%;aspect-ratio:1/.95}
+.mesa-shot{position:absolute;height:auto;object-fit:cover;object-position:top;box-shadow:0 24px 50px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);transition:transform .5s var(--ease-expo);will-change:transform;-webkit-user-drag:none}
+.mesa-shot.wide{left:0;top:6%;width:100%;aspect-ratio:8/5;border-radius:10px}
+.mesa-shot.ph{right:-2%;top:28%;width:35%;aspect-ratio:1/2;border:3px solid var(--bg);border-radius:14px}
+.mesa-glow{position:absolute;inset:8% 6% 14%;border-radius:40px;background:var(--tone);opacity:.16;filter:blur(40px);transition:opacity .4s ease;pointer-events:none}
+.mesa-label{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .mesa-kind{font-size:14px;color:var(--fg-dim)}
-.mesa-name{font-weight:800;font-size:clamp(1.4rem,2.4vw,2.2rem);line-height:1;letter-spacing:-.03em;color:var(--tone)}
+.mesa-name{font-weight:800;font-size:clamp(1.4rem,2.2vw,2.1rem);line-height:1;letter-spacing:-.03em;color:var(--tone)}
 .mesa-desk.has-focus .mesa-pile{opacity:.28;transform:scale(.97)}
-.mesa-desk.has-focus .mesa-pile.is-focus{opacity:1;transform:scale(1.04);z-index:5}
+.mesa-desk.has-focus .mesa-pile.is-focus{opacity:1;transform:scale(1.05);position:relative;z-index:5}
 .mesa-pile.is-focus .mesa-glow{opacity:.34}
 .mesa-pile:focus-visible{outline:2px solid var(--fg);outline-offset:10px;border-radius:20px}
-.mesa-hint{margin-top:clamp(12px,2vw,24px);font-size:14px;color:var(--fg-dim)}
+.mesa-hint{margin-top:clamp(28px,4vw,48px);font-size:14px;color:var(--fg-dim)}
+@media (max-width:1100px){
+  .mesa-desk{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 28px;margin-inline:0}
+  .mesa-pile:nth-child(n){margin-top:0}
+}
 @media (max-width:760px){
-  .mesa-desk{height:auto;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gutter-l)) calc(-1 * var(--gutter-r));padding:10px var(--gutter-r) 56px var(--gutter-l);scrollbar-width:none}
+  .mesa-desk{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gutter-l)) calc(-1 * var(--gutter-r));padding:10px var(--gutter-r) 24px var(--gutter-l);scroll-padding-inline:var(--gutter-l);scrollbar-width:none}
   .mesa-desk::-webkit-scrollbar{display:none}
-  .mesa-pile,.mesa-pile:nth-child(n){position:relative;left:auto;top:auto;flex:0 0 84%;height:auto;aspect-ratio:84/110;scroll-snap-align:center}
+  .mesa-pile{flex:0 0 86%;scroll-snap-align:center}
   .mesa-desk.has-focus .mesa-pile,.mesa-desk.has-focus .mesa-pile.is-focus{opacity:1;transform:none}
-  .mesa-hint{margin-top:0;font-size:13px}
+  .mesa-hint{margin-top:8px;font-size:13px}
 }
 
 /* the full project opens over the page */
@@ -597,8 +600,6 @@ html.motion-paused .status--live::before,
 .panel-desc{max-width:36ch;font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.45;color:var(--fg)}
 .panel-actions{display:flex;flex-wrap:wrap;gap:12px}
 .btn-visit{min-height:48px;background:var(--tone);color:#0E0E0C}
-.btn-case{min-height:48px;border:1px solid var(--line-2);color:var(--fg)}
-.btn-case:hover{border-color:var(--tone)}
 .how{width:100%;border-top:1px solid var(--line-2)}
 .how summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer;list-style:none;font-weight:600}
 .how summary::-webkit-details-marker{display:none}

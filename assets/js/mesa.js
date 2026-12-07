@@ -1,4 +1,4 @@
-/* Projects table: each project is a small pile of its own screenshots (the site, a detail and the phone),
+/* Projects table: each project shows its site on a computer screen with the phone over it,
    side by side. Pointing at one brings it forward and dims the others; the mouse moves the
    screenshots a little, by depth. A click or tap opens the full project, which is the same <article> as
    without JavaScript, moved into a <dialog> while it is open and put back when it closes.
@@ -20,31 +20,25 @@ function start() {
   const reducedMq = matchMedia('(prefers-reduced-motion: reduce)');
   const still = () => reducedMq.matches || root.classList.contains('motion-paused');
 
-  // where each screenshot sits inside its pile: [kind, left %, top %, turn in degrees, depth for the mouse]
-  const layouts = [
-    [['wide', 0, 10, -3, 0.5], ['det', 46, -2, 5, 0.9], ['ph', 68, 40, 4, 1.2]],
-    [['wide', 4, 18, 2, 0.5], ['det', -4, 0, -6, 0.8], ['ph', 64, 38, -3, 1.2]],
-    [['wide', 2, 12, -2, 0.5], ['det', 44, 52, 6, 0.9], ['ph', 66, 30, 3, 1.2]],
-    [['wide', 6, 20, 3, 0.5], ['det', -2, 54, -5, 0.9], ['ph', 66, 4, -4, 1.2]],
-  ];
+  // how each pile is tilted: [turn of the desktop screen, turn of the phone] in degrees
+  const tilts = [[-2, 3], [1.5, -3], [-1.5, 3], [2, -3]];
 
   const kindOf = (panel) => { const top = $('.panel-top', panel); return top ? Array.from(top.children).map((c) => c.textContent.trim()).join(' · ') : ''; };
 
   const piles = panels.map((panel, pi) => {
-    const shots = panel.dataset.shots.trim().split(/\s+/).map((s) => { const i = s.indexOf(':'); return [s.slice(0, i), s.slice(i + 1)]; });
-    const wides = shots.filter(([k]) => k === 'w').map(([, src]) => src);
-    const phone = (shots.find(([k]) => k === 'p') || [])[1];
-    const src = { wide: wides[0], det: wides[1] || wides[0], ph: phone };
+    // data-shots: "w:desktop-screen p:phone-screen"
+    const src = Object.fromEntries(panel.dataset.shots.trim().split(/\s+/).map((v) => { const i = v.indexOf(':'); return [v.slice(0, i), v.slice(i + 1)]; }));
+    const [turnW, turnP] = tilts[pi % tilts.length];
+    const shot = (cls, url, turn, depth) => `<img class="mesa-shot ${cls}" src="${url}" alt="" loading="lazy" decoding="async" draggable="false" data-d="${depth}" data-r="${turn}" style="transform:rotate(${turn}deg)">`;
     const tone = panel.style.getPropertyValue('--tone').trim();
 
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'mesa-pile';
     b.style.setProperty('--tone', tone);
-    b.innerHTML = '<span class="mesa-glow" aria-hidden="true"></span>'
-      + layouts[pi % layouts.length].filter(([k]) => src[k]).map(([k, x, y, r, d]) =>
-        `<img class="mesa-shot ${k}" src="${src[k]}" alt="" loading="lazy" decoding="async" draggable="false" data-d="${d}" data-r="${r}" style="left:${x}%;top:${y}%;transform:rotate(${r}deg)">`).join('')
-      + `<span class="mesa-label"><span class="mesa-kind"></span><span class="mesa-name"></span></span>`;
+    b.innerHTML = '<span class="mesa-art"><span class="mesa-glow" aria-hidden="true"></span>'
+      + shot('wide', src.w, turnW, 0.5) + shot('ph', src.p, turnP, 1.1)
+      + '</span><span class="mesa-label"><span class="mesa-kind"></span><span class="mesa-name"></span></span>';
     $('.mesa-name', b).textContent = $('.panel-name', panel).textContent;
     $('.mesa-kind', b).textContent = kindOf(panel);
     desk.appendChild(b);
