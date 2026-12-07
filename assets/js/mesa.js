@@ -1,5 +1,5 @@
 /* Projects table: each project is a small pile of its own screenshots (the site, a detail and the phone),
-   the three side by side. Pointing at one brings it forward and dims the others; the mouse moves the
+   side by side. Pointing at one brings it forward and dims the others; the mouse moves the
    screenshots a little, by depth. A click or tap opens the full project, which is the same <article> as
    without JavaScript, moved into a <dialog> while it is open and put back when it closes.
    On narrow screens the piles become a row you swipe through. */
@@ -25,6 +25,7 @@ function start() {
     [['wide', 0, 10, -3, 0.5], ['det', 46, -2, 5, 0.9], ['ph', 68, 40, 4, 1.2]],
     [['wide', 4, 18, 2, 0.5], ['det', -4, 0, -6, 0.8], ['ph', 64, 38, -3, 1.2]],
     [['wide', 2, 12, -2, 0.5], ['det', 44, 52, 6, 0.9], ['ph', 66, 30, 3, 1.2]],
+    [['wide', 6, 20, 3, 0.5], ['det', -2, 54, -5, 0.9], ['ph', 66, 4, -4, 1.2]],
   ];
 
   const kindOf = (panel) => { const top = $('.panel-top', panel); return top ? Array.from(top.children).map((c) => c.textContent.trim()).join(' · ') : ''; };

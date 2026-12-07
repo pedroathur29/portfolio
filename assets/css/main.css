@@ -522,11 +522,12 @@ html.motion-paused .status--live::before,
 /* projects table: each project is a pile of its own screenshots; pointing at one brings it forward and a click opens
    the full project in a dialog. Without JavaScript the table stays hidden and the projects are the plain list below it. */
 .work.has-mesa .work-panels{display:none}
-.mesa-desk{position:relative;height:min(72vh,660px);max-width:1400px;margin:clamp(8px,2vw,24px) auto 0}
-.mesa-pile{position:absolute;top:8%;width:30%;height:78%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:opacity .4s ease,transform .6s var(--ease-expo)}
-.mesa-pile:nth-child(1){left:3%}
-.mesa-pile:nth-child(2){left:35%;top:2%}
-.mesa-pile:nth-child(3){left:67%;top:10%}
+.mesa-desk{position:relative;height:min(64vh,580px);max-width:1400px;margin:clamp(8px,2vw,24px) auto 0}
+.mesa-pile{position:absolute;top:8%;width:23%;height:74%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:opacity .4s ease,transform .6s var(--ease-expo)}
+.mesa-pile:nth-child(1){left:1%}
+.mesa-pile:nth-child(2){left:26%;top:3%}
+.mesa-pile:nth-child(3){left:51%;top:11%}
+.mesa-pile:nth-child(4){left:76%;top:5%}
 .mesa-shot{position:absolute;height:auto;border-radius:10px;box-shadow:0 24px 50px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);transition:transform .5s var(--ease-expo);will-change:transform;-webkit-user-drag:none}
 .mesa-shot.wide{width:92%;aspect-ratio:8/5;object-fit:cover;object-position:top}
 .mesa-shot.det{width:54%;aspect-ratio:8/5;object-fit:cover}
