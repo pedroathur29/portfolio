@@ -87,6 +87,16 @@ ul,ol{padding:0;list-style:none}
   border-bottom-color:var(--line);
 }
 .site-header.is-hidden{transform:translateY(-100%)}
+/* at the very top the bar has no box of its own: a soft shade keeps it readable
+   when the pointer light shows the wall of screens in full colour behind it */
+.site-header::before{
+  content:"";position:absolute;inset:0 0 -36px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 94%,transparent),color-mix(in srgb,var(--bg) 86%,transparent) 55%,transparent);
+  transition:opacity .3s ease;
+}
+.site-header.is-scrolled::before{opacity:0}
+.site-header:not(.is-scrolled) .site-nav a{color:color-mix(in srgb,var(--fg) 75%,var(--fg-dim))}
+.site-header:not(.is-scrolled) .site-nav a:is(:hover,.is-active){color:var(--fg)}
 
 /* desktop: after the first scroll the bar becomes a floating pill (same links, same tools) */
 @media (min-width:901px){
