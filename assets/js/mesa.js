@@ -43,6 +43,7 @@ function start() {
     b.type = 'button';
     b.className = 'mesa-pile';
     b.style.setProperty('--tone', tone);
+    b.dataset.id = panel.dataset.id;
     b.innerHTML = '<span class="mesa-art"><span class="mesa-glow" aria-hidden="true"></span>'
       + wide + shot('ph', src.p, turnP, 1.1)
       + '</span><span class="mesa-label"><span class="mesa-kind"></span><span class="mesa-name"></span></span>';

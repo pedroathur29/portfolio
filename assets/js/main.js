@@ -66,7 +66,7 @@ function applyLang(l) {
 function lockLangSizes() {
   if (!dict) return;
   const boxes = texts
-    .filter(({ el }) => !el.closest('.marquee, .mobile-menu, head, .contact-title, .section-title, .skill-list, .hero-offer, .site-nav, .faq, .demo-chat')) // headings and list rows would keep an empty line
+    .filter(({ el }) => !el.closest('.marquee, .mobile-menu, head, .contact-title, .section-title, .skill-list, .hero-offer, .site-nav, .faq, .demo-chat, .svc-list')) // headings and list rows would keep an empty line
     .map(({ el, key, pt }) => ({ el, key, pt, box: el.parentElement.classList.contains('roll') ? el.parentElement : el, w: 0, h: 0 }));
   boxes.forEach((b) => {
     b.box.style.minWidth = '';

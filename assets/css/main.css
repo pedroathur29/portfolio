@@ -563,6 +563,8 @@ html.motion-paused .status--live::before,
 .mesa-bar i{position:absolute;inset:0 0 auto;border-radius:3px;background:var(--tone);transition:transform .9s cubic-bezier(.65,0,.35,1)}
 .mesa-pile.is-playing .mesa-bar{opacity:1}
 .mesa-shot.ph{right:-2%;top:48%;width:27%;aspect-ratio:1/2;border:3px solid var(--bg);border-radius:14px}
+/* AURELLE's name runs across its screen: its phone sits lower and narrower so it does not cover it */
+.mesa-pile[data-id="aurelle"] .mesa-shot.ph{top:63%;right:-4%;width:22%}
 .mesa-glow{position:absolute;inset:8% 6% 14%;border-radius:40px;background:var(--tone);opacity:.16;filter:blur(40px);transition:opacity .4s ease;pointer-events:none}
 .mesa-label{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .mesa-kind{font-size:14px;color:var(--fg-dim)}
