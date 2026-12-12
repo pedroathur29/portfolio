@@ -229,10 +229,10 @@ if (introBox && root.classList.contains('intro')) {
     lit.classList.add('is-split');
   }
   const letters = $$('.ch', introBox);
-  const HOLD = 3050; // ms, the same as --intro-hold in the CSS
+  const HOLD = 1830; // ms, the same as --intro-hold in the CSS
   // The flight is a Web Animation built from measured positions: the group shrinks until its name sits exactly on
   // the hero's name, and stays there. It is synced to the CSS timeline of the overlay, which started with the page.
-  const FLY_AT = 2750; const FLY_MS = 1000;
+  const FLY_AT = 1650; const FLY_MS = 600;
   let fly = null;
   // the group is sized from the length of the name so a short brand is as bold as a long one, and the light's
   // sweep ends exactly at the end of the name
@@ -243,12 +243,12 @@ if (introBox && root.classList.contains('intro')) {
     lockup.style.fontSize = fz.toFixed(1) + 'px';
     const sw = lockup.offsetWidth / fz - 2.4;
     introBox.style.setProperty('--sw', sw.toFixed(2));
-    // the light travels (linearly) from the symbol to the end of the name between 1.375 s and 2.125 s
+    // the light travels (linearly) from the symbol to the end of the name between .825 s and 1.275 s
     const x0 = 0.55; const x1 = sw + 2.5;
     letters.forEach((ch) => {
       const cx = (title.offsetLeft + ch.offsetLeft + ch.offsetWidth / 2) / fz;
       const p = Math.min(1, Math.max(0, (cx - x0) / (x1 - x0)));
-      ch.style.setProperty('--d', (1.375 + p * 0.75 + 0.02).toFixed(3) + 's');
+      ch.style.setProperty('--d', (0.825 + p * 0.45 + 0.012).toFixed(3) + 's');
     });
   };
   // Where the hero's name is right now, as a transform for the group. It uses layout sizes only (not the group's

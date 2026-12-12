@@ -47,7 +47,7 @@
     if (!calm && !location.hash && navType !== 'back_forward' && !sessionStorage.getItem('intro')) {
       sessionStorage.setItem('intro', '1');
       document.documentElement.classList.add('intro', 'intro-lock');
-      setTimeout(function () { document.documentElement.classList.remove('intro-lock'); }, 4200);
+      setTimeout(function () { document.documentElement.classList.remove('intro-lock'); }, 2700);
     }
   } catch (e) {}
   setTimeout(function () { if (!window.__mainReady) document.documentElement.classList.add('reveal-all'); document.documentElement.classList.remove('lang-pending'); }, 2500);
@@ -63,11 +63,11 @@
     <span class="intro-glow"></span>
     <span class="intro-pulse"></span>
     <span class="intro-streak" style="--a:-35deg;--d:15em;--t:0s"></span>
-    <span class="intro-streak" style="--a:-58deg;--d:15em;--t:.1s"></span>
-    <span class="intro-streak intro-streak--l" style="--a:-24deg;--d:-15em;--t:.05s"></span>
-    <span class="intro-streak" style="--a:30deg;--d:15em;--t:.15s"></span>
-    <span class="intro-streak intro-streak--l" style="--a:36deg;--d:-15em;--t:.2s"></span>
-    <span class="intro-streak intro-streak--l" style="--a:62deg;--d:-15em;--t:.28s"></span>
+    <span class="intro-streak" style="--a:-58deg;--d:15em;--t:.06s"></span>
+    <span class="intro-streak intro-streak--l" style="--a:-24deg;--d:-15em;--t:.03s"></span>
+    <span class="intro-streak" style="--a:30deg;--d:15em;--t:.09s"></span>
+    <span class="intro-streak intro-streak--l" style="--a:36deg;--d:-15em;--t:.12s"></span>
+    <span class="intro-streak intro-streak--l" style="--a:62deg;--d:-15em;--t:.168s"></span>
     <svg class="intro-mark" viewBox="0 0 48 48" focusable="false">
       <circle class="mk-out" cx="24" cy="24" r="21" pathLength="100"/>
       <circle class="mk-in" cx="24" cy="24" r="11.5" pathLength="100"/>
