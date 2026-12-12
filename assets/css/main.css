@@ -929,9 +929,10 @@ html.motion-paused .status--live::before,
 @keyframes intro-bg{to{opacity:0}}
 @keyframes intro-in{to{opacity:1}}
 @keyframes intro-fade{to{opacity:0}}
+@keyframes intro-slide{from{translate:var(--mx,0px) 0}}
 @keyframes intro-lit{from{opacity:0}}
-@keyframes intro-ch{from{opacity:0;text-shadow:0 0 .4em rgba(138,214,193,.95)}to{text-shadow:0 0 0 transparent}}
-@keyframes intro-resolve{from{opacity:0;filter:blur(6px);transform:scale(1.9)}60%{opacity:1}}
+@keyframes intro-ch{from{opacity:0;color:var(--accent);transform:translate3d(0,.45em,0) rotate(8deg)}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes intro-resolve{from{opacity:0;transform:scale(.7)}60%{opacity:1}}
 @keyframes intro-orbit-out{from{transform:rotate(-250deg)}to{transform:rotate(-30deg)}}
 @keyframes intro-orbit-in{from{transform:rotate(300deg)}to{transform:rotate(110deg)}}
 @keyframes intro-streak{
@@ -947,7 +948,7 @@ html.motion-paused .status--live::before,
   76%{opacity:0;transform:translate3d(calc(var(--sw,5.7) * 1em),0,0) scale(.9)}
   100%{opacity:0;transform:translate3d(calc(var(--sw,5.7) * 1em),0,0) scale(.9)}
 }
-@keyframes intro-flare{0%{opacity:0}15%{opacity:.75}56%{opacity:.75}64%{opacity:0}100%{opacity:0}}
+@keyframes intro-flare{0%{opacity:0}15%{opacity:.28}50%{opacity:.28}60%{opacity:0}100%{opacity:0}}
 @keyframes intro-ignite{0%{opacity:.1;transform:scale(.4)}55%{opacity:1;transform:scale(1.4)}100%{opacity:1;transform:none}}
 @keyframes intro-breathe{50%{transform:scale(1.18);opacity:.65}}
 @keyframes mural{to{transform:translate3d(0,-50%,0)}}
@@ -971,22 +972,23 @@ html.motion-paused .status--live::before,
 /* ---------- intro: light streaks converge, the symbol comes out of the blur, the name is revealed and shrinks into the hero ----------
    First visit of the session only: the inline script in <head> sets html.intro. The whole sequence is one CSS
    timeline that starts with the page, so it keeps moving while scripts load; main.js only measures where the
-   name lands in the hero (and flies it there) and handles Skip. Seconds: streaks arrive 0 to .76, the symbol comes
-   out of a big blur and its two arcs settle .48 to 1.36, the light sweeps the name 1.1 to 1.7, the finished
-   name holds until 2.2, then shrinks into the hero and stays there (it becomes the hero's own name) 2.2 to
-   3.0 while the dark fades out and the hero text rises through it (from --intro-hold minus .32). */
+   name lands in the hero (and flies it there) and handles Skip. Seconds: streaks arrive 0 to .86, the symbol comes
+   in sharp at the centre of the screen and its two arcs settle .54 to 1.4, it slides left to its place beside the
+   name 1.3 to 1.8, the light sweeps the name 1.6 to 2.28 and each letter is built as it passes, the finished name
+   holds until 2.85, then shrinks into the hero and stays there (it becomes the hero's own name) 2.85 to 3.6 while
+   the dark fades out and the hero text rises through it (from --intro-hold minus .36). Ends at 3.85. */
 .intro-box{display:none}
-html.intro{--intro-hold:2.76s}
+html.intro{--intro-hold:3.4s}
 html.intro-lock{overflow:hidden;scrollbar-gutter:stable}
 html.intro .intro-box{
   display:block;position:fixed;inset:0;z-index:200;overflow:hidden;touch-action:none;overscroll-behavior:contain;
-  animation:intro-end 3.24s linear forwards;
+  animation:intro-end 3.85s linear forwards;
 }
 /* the site's own dark, lifted in the middle where the symbol sits and a little deeper toward the edges, with a soft
    light behind it that breathes */
 .intro-bg{
   position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 70% 62% at 50% 48%,#1a2644,var(--bg) 62%,#0a101d);
-  animation:intro-bg .72s ease 2.2s forwards;
+  animation:intro-bg .75s ease 2.85s forwards;
 }
 .intro-bg::after{
   content:"";position:absolute;left:50%;top:48%;width:70vmax;height:70vmax;margin:-35vmax 0 0 -35vmax;border-radius:50%;
@@ -997,57 +999,57 @@ html.intro .intro-box{
 .intro-lockup{
   position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:.32em;width:max-content;
   font-size:clamp(30px,min(7.4vw,13vh),104px);transform-origin:0 0;
-  animation:intro-fade .2s ease 3s forwards;
+  animation:intro-fade .25s ease 3.6s forwards;
 }
 .intro-streak{
   position:absolute;left:.6em;top:50%;width:7em;height:max(1.5px,.04em);margin-top:max(-.75px,-.02em);opacity:0;pointer-events:none;
   transform-origin:0 50%;background:linear-gradient(90deg,#E8FFF9,rgba(138,214,193,.5) 25%,transparent);
-  animation:intro-streak .52s cubic-bezier(.45,0,.9,.45) var(--t) forwards;
+  translate:var(--mx,0px) 0;animation:intro-streak .585s cubic-bezier(.45,0,.9,.45) var(--t) forwards;
 }
 .intro-streak--l{margin-left:-7em;transform-origin:100% 50%;background:linear-gradient(270deg,#E8FFF9,rgba(138,214,193,.5) 25%,transparent)}
 .intro-glow{
   position:absolute;left:0;top:50%;width:5em;height:5em;margin-top:-2.5em;border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(226,255,247,.5),rgba(138,214,193,.34) 20%,rgba(138,214,193,.12) 55%,transparent);
-  will-change:transform,opacity;opacity:0;animation:intro-glow 1.2s linear .92s forwards;
+  will-change:transform,opacity;opacity:0;animation:intro-glow 1.35s linear 1.4s forwards;
 }
 /* the light drags a thin horizontal flare with it */
 .intro-glow::after{
   content:"";position:absolute;left:-60%;width:220%;top:50%;height:max(1.5px,.02em);margin-top:max(-.75px,-.01em);
-  background:linear-gradient(90deg,transparent,rgba(232,255,249,.8) 50%,transparent);opacity:0;
-  animation:intro-flare 1.2s linear .92s forwards;
+  background:linear-gradient(90deg,transparent,rgba(232,255,249,.6) 50%,transparent);filter:blur(1px);opacity:0;
+  animation:intro-flare 1.35s linear 1.4s forwards;
 }
-/* the symbol: two arcs that spin in out of a big blur and settle, around a bright dot */
-.intro-mark{position:relative;flex:none;width:1.2em;height:1.2em;overflow:visible;animation:intro-resolve .88s cubic-bezier(.2,.8,.2,1) .48s backwards,intro-fade .2s ease 2.2s forwards}
+/* the symbol: two arcs that spin in, already sharp, and settle around a bright dot */
+.intro-mark{position:relative;flex:none;width:1.2em;height:1.2em;overflow:visible;animation:intro-resolve .99s cubic-bezier(.2,.8,.2,1) .54s backwards,intro-slide .5s cubic-bezier(.65,0,.35,1) 1.3s backwards,intro-fade .25s ease 2.85s forwards}
 .intro-mark circle{fill:none;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
-.mk-out{stroke:var(--accent);stroke-width:2.6;stroke-dasharray:64 36;transform:rotate(-30deg);animation:intro-orbit-out .96s cubic-bezier(.2,.8,.2,1) .48s backwards}
-.mk-in{stroke:#E8FFF9;stroke-width:5.2;stroke-dasharray:46 54;transform:rotate(110deg);animation:intro-orbit-in .96s cubic-bezier(.2,.8,.2,1) .48s backwards}
-.intro-mark .mk-dot{fill:#E8FFF9;stroke:none;opacity:.1;animation:intro-ignite .48s cubic-bezier(.3,1.5,.5,1) .84s forwards}
+.mk-out{stroke:var(--accent);stroke-width:2.6;stroke-dasharray:64 36;transform:rotate(-30deg);animation:intro-orbit-out 1.08s cubic-bezier(.2,.8,.2,1) .54s backwards}
+.mk-in{stroke:#E8FFF9;stroke-width:5.2;stroke-dasharray:46 54;transform:rotate(110deg);animation:intro-orbit-in 1.08s cubic-bezier(.2,.8,.2,1) .54s backwards}
+.intro-mark .mk-dot{fill:#E8FFF9;stroke:none;opacity:.1;animation:intro-ignite .54s cubic-bezier(.3,1.5,.5,1) .945s forwards}
 .intro-title{position:relative;margin:0;display:grid;font-weight:700;font-size:1em;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .intro-title>span{grid-area:1 / 1;padding-bottom:.08em}
-.intro-ghost{color:rgba(227,233,245,.08)}
+.intro-ghost{color:transparent}
 /* each letter switches on as the light passes over it (main.js sets --d per letter from where the light is then) */
-.intro-lit{color:var(--fg);opacity:0;animation:intro-in .32s ease 1.12s forwards}
+.intro-lit{color:var(--fg);opacity:0;animation:intro-in .36s ease 1.6s forwards}
 .intro-lit.is-split{opacity:1;animation:none}
-.intro-lit .ch{animation:intro-ch .4s ease var(--d,1.12s) backwards}
+.intro-lit .ch{display:inline-block;transform-origin:0 100%;animation:intro-ch .5s cubic-bezier(.2,.8,.2,1) var(--d,1.6s) backwards}
 .intro-skip{
   position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));
   min-width:44px;min-height:44px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;
-  font-size:14px;color:var(--fg-dim);opacity:0;transition:color .16s ease,border-color .16s ease;
-  animation:intro-in .32s ease .4s forwards,intro-fade .2s ease 2.2s forwards;
+  font-size:14px;color:var(--fg-dim);opacity:0;transition:color .18s ease,border-color .18s ease;
+  animation:intro-in .36s ease .45s forwards,intro-fade .25s ease 2.85s forwards;
 }
 .intro-skip:hover{color:var(--fg);border-color:var(--fg-dim)}
 html.intro-done .intro-box{animation:intro-quick .3s ease forwards}
 /* the hero text waits for the name to arrive; skipping early puts the delays back to normal */
 /* the name arrives on the spot where this line sits, so this line only fades in (no vertical movement to match) */
 /* the hero's own name switches on only once the flying one has landed (3.75), and the flying one fades after it */
-html.intro:not(.intro-skipped) .hero-kicker{animation:intro-lit .24s ease both calc(var(--intro-hold) + .12s)}
-html.intro:not(.intro-skipped) .hero-offer{animation-delay:calc(var(--intro-hold) - .32s)}
-html.intro:not(.intro-skipped) .demo-phone{animation-delay:calc(var(--intro-hold) - .12s)}
-html.intro:not(.intro-skipped) .flow{animation-delay:calc(var(--intro-hold) - .04s)}
-html.intro:not(.intro-skipped) .hero-ctas{animation-delay:calc(var(--intro-hold) + .36s)}
+html.intro:not(.intro-skipped) .hero-kicker{animation:intro-lit .27s ease both calc(var(--intro-hold) + .135s)}
+html.intro:not(.intro-skipped) .hero-offer{animation-delay:calc(var(--intro-hold) - .36s)}
+html.intro:not(.intro-skipped) .demo-phone{animation-delay:calc(var(--intro-hold) - .135s)}
+html.intro:not(.intro-skipped) .flow{animation-delay:calc(var(--intro-hold) - .045s)}
+html.intro:not(.intro-skipped) .hero-ctas{animation-delay:calc(var(--intro-hold) + .405s)}
 /* the lit wall comes up where the light lands */
-html.intro:not(.intro-skipped) .mural-color{animation:intro-lit .88s ease 2.28s both}
-@media (hover:none),(pointer:coarse){ html.intro:not(.intro-skipped) .mural-color{animation:drift 14s ease-in-out infinite alternate,intro-lit .88s ease 2.28s both} }
+html.intro:not(.intro-skipped) .mural-color{animation:intro-lit .99s ease 2.95s both}
+@media (hover:none),(pointer:coarse){ html.intro:not(.intro-skipped) .mural-color{animation:drift 14s ease-in-out infinite alternate,intro-lit .99s ease 2.95s both} }
 
 /* ---------- touch targets ---------- */
 .site-footer a{display:inline-block;padding-block:13px;text-decoration:none}
