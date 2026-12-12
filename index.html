@@ -39,6 +39,17 @@
       scrollTo(0, 0);
     }
   } catch (e) {}
+  // Opening (see "intro" in main.css): first visit of the session only, never with reduced motion or paused
+  // animations, and not when a link points at a section. The timer frees the scroll even if main.js never arrives.
+  try {
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || localStorage.getItem('motion') === 'paused';
+    var navType = (performance.getEntriesByType('navigation')[0] || {}).type;
+    if (!calm && !location.hash && navType !== 'back_forward' && !sessionStorage.getItem('intro')) {
+      sessionStorage.setItem('intro', '1');
+      document.documentElement.classList.add('intro', 'intro-lock');
+      setTimeout(function () { document.documentElement.classList.remove('intro-lock'); }, 4200);
+    }
+  } catch (e) {}
   setTimeout(function () { if (!window.__mainReady) document.documentElement.classList.add('reveal-all'); document.documentElement.classList.remove('lang-pending'); }, 2500);
 </script>
 <link rel="modulepreload" href="assets/js/work.js">
@@ -46,6 +57,26 @@
 <script type="module" src="assets/js/mesa.js"></script>
 </head>
 <body>
+<div class="intro-box" data-intro>
+  <div class="intro-bg"></div>
+  <div class="intro-lockup" aria-hidden="true">
+    <span class="intro-glow"></span>
+    <span class="intro-pulse"></span>
+    <span class="intro-streak" style="--a:-35deg;--d:15em;--t:0s"></span>
+    <span class="intro-streak" style="--a:-58deg;--d:15em;--t:.1s"></span>
+    <span class="intro-streak intro-streak--l" style="--a:-24deg;--d:-15em;--t:.05s"></span>
+    <span class="intro-streak" style="--a:30deg;--d:15em;--t:.15s"></span>
+    <span class="intro-streak intro-streak--l" style="--a:36deg;--d:-15em;--t:.2s"></span>
+    <span class="intro-streak intro-streak--l" style="--a:62deg;--d:-15em;--t:.28s"></span>
+    <svg class="intro-mark" viewBox="0 0 48 48" focusable="false">
+      <circle class="mk-out" cx="24" cy="24" r="21" pathLength="100"/>
+      <circle class="mk-in" cx="24" cy="24" r="11.5" pathLength="100"/>
+      <circle class="mk-dot" cx="24" cy="24" r="3.4"/>
+    </svg>
+    <p class="intro-title"><span class="intro-ghost">Arthur Souza</span><span class="intro-lit">Arthur Souza</span></p>
+  </div>
+  <button type="button" class="intro-skip"><span data-t>Pular abertura</span></button>
+</div>
 <a class="skip" href="#conteudo" data-t>Pular para o conteúdo</a>
 <div class="spotlight" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span></span></div>

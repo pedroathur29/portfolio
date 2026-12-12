@@ -3,7 +3,7 @@
      demos.js  the three small demos in "Diferenciais"
      skills.js project/technology links in "Habilidades"
      i18n/en.js  English text
-   Sections below: helpers · language · statement · scroll frame · opening · marquee · reveal ·
+   Sections below: helpers · language · statement · scroll frame · opening · intro · marquee · reveal ·
    pause · contact · menu · spotlight · lazy parts · start. */
 
 import initWork from './work.js';
@@ -201,6 +201,127 @@ if (pinEl && lightEl && finePointer && !reduced) {
     y = lerp(y, ty, 0.14);
     lightEl.style.clipPath = `circle(${clamp(innerWidth * 0.15, 130, 230)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
     return Math.abs(x - tx) > 0.3 || Math.abs(y - ty) > 0.3;
+  });
+}
+
+/* ---------- intro: where the name lands, and how to skip ----------
+   The sequence itself is CSS (section "intro" in main.css) and starts with the page. This part measures where the
+   name ends up in the hero and handles Skip (the button, Esc, or a click). Only runs when the inline script in the
+   page's <head> switched the intro on. */
+const introBox = $('[data-intro]');
+if (introBox && root.classList.contains('intro')) {
+  const lockup = $('.intro-lockup', introBox);
+  const title = $('.intro-title', introBox);
+  const kicker = $('.hero-kicker');
+  const nameEl = kicker && kicker.firstElementChild;
+  // the revealed name is split into letters, so each one can light up at the moment the light passes it
+  const lit = $('.intro-lit', introBox);
+  if (lit) {
+    const txt = lit.textContent;
+    lit.textContent = '';
+    for (const c of txt) {
+      if (c === ' ') { lit.append(' '); continue; }
+      const sp = document.createElement('span');
+      sp.className = 'ch';
+      sp.textContent = c;
+      lit.append(sp);
+    }
+    lit.classList.add('is-split');
+  }
+  const letters = $$('.ch', introBox);
+  const HOLD = 3050; // ms, the same as --intro-hold in the CSS
+  // The flight is a Web Animation built from measured positions: the group shrinks until its name sits exactly on
+  // the hero's name, and stays there. It is synced to the CSS timeline of the overlay, which started with the page.
+  const FLY_AT = 2750; const FLY_MS = 1000;
+  let fly = null;
+  // the group is sized from the length of the name so a short brand is as bold as a long one, and the light's
+  // sweep ends exactly at the end of the name
+  const fit = () => {
+    const L = $('.intro-ghost', introBox).textContent.trim().length;
+    const target = Math.min(innerWidth * 0.8, 1040);
+    const fz = Math.max(30, Math.min(target / (0.6 * L + 1.55), 150, innerHeight * 0.2));
+    lockup.style.fontSize = fz.toFixed(1) + 'px';
+    const sw = lockup.offsetWidth / fz - 2.4;
+    introBox.style.setProperty('--sw', sw.toFixed(2));
+    // the light travels (linearly) from the symbol to the end of the name between 1.375 s and 2.125 s
+    const x0 = 0.55; const x1 = sw + 2.5;
+    letters.forEach((ch) => {
+      const cx = (title.offsetLeft + ch.offsetLeft + ch.offsetWidth / 2) / fz;
+      const p = Math.min(1, Math.max(0, (cx - x0) / (x1 - x0)));
+      ch.style.setProperty('--d', (1.375 + p * 0.75 + 0.02).toFixed(3) + 's');
+    });
+  };
+  // Where the hero's name is right now, as a transform for the group. It uses layout sizes only (not the group's
+  // own, moving rectangle), so it gives the same answer at rest and in flight.
+  const aim = () => {
+    const left = introBox.clientWidth / 2 - lockup.offsetWidth / 2;
+    const top = introBox.clientHeight / 2 - lockup.offsetHeight / 2;
+    // the flying name's text, measured the same way as the hero's (the text itself, not the box around it), and
+    // brought back to unscaled pixels so it reads the same at rest and in flight
+    const ghost = $('.intro-ghost', introBox);
+    const mine = document.createRange();
+    mine.selectNodeContents(ghost);
+    const m = mine.getBoundingClientRect(); const box = title.getBoundingClientRect();
+    const k = box.width / title.offsetWidth || 1;
+    const mx = (m.left - box.left) / k; const my = (m.top + m.height / 2 - box.top) / k; const mw = m.width / k;
+    const range = document.createRange();
+    range.selectNodeContents(nameEl);
+    const t = range.getBoundingClientRect();
+    const rise = new DOMMatrixReadOnly(getComputedStyle(kicker).transform).m42; // the hero's own entrance offset
+    const s = t.width / mw;
+    const dx = t.left - left - (title.offsetLeft + mx) * s;
+    const dy = t.top - rise + t.height / 2 - top - (title.offsetTop + my) * s;
+    return `translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${s.toFixed(5)})`;
+  };
+  const place = () => {
+    if (!lockup || !title || !nameEl) return;
+    fit();
+    if (fly) fly.cancel();
+    fly = lockup.animate(
+      [{ transform: 'none' }, { transform: aim() }],
+      { delay: FLY_AT, duration: FLY_MS, easing: 'cubic-bezier(.45,0,.15,1)', fill: 'forwards' }
+    );
+    const base = introBox.getAnimations()[0];
+    if (base && base.startTime != null) fly.startTime = base.startTime;
+  };
+  // The hero can still shift while the intro plays (images and fonts settling, language sizes), so during the flight
+  // the destination is re-read every frame and the animation keeps aiming at where the name really is.
+  const track = () => {
+    if (over) return;
+    try { if (fly) fly.effect.setKeyframes([{ transform: 'none' }, { transform: aim() }]); } catch (e) { return; }
+    if (performance.now() < FLY_AT + FLY_MS + 600) requestAnimationFrame(track);
+  };
+  setTimeout(() => requestAnimationFrame(track), Math.max(0, FLY_AT - 500 - performance.now()));
+  place();
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(place);
+  addEventListener('resize', place);
+
+  let over = false;
+  const end = () => {
+    over = true;
+    root.classList.remove('intro-lock');
+    removeEventListener('resize', place);
+    introBox.remove();
+  };
+  const skip = () => {
+    if (over) return;
+    over = true;
+    root.classList.add('intro-done');
+    // before the hero text has started, skipping puts its entrance back to normal timing and replays it
+    if (performance.now() < HOLD) {
+      root.classList.add('intro-skipped');
+      $$('.hero-kicker, .hero-offer, .flow, .hero-ctas, .demo-phone').forEach((el) => {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      });
+    }
+    root.classList.remove('intro-lock');
+  };
+  introBox.addEventListener('click', skip);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') skip(); });
+  introBox.addEventListener('animationend', (e) => {
+    if (e.target === introBox && (e.animationName === 'intro-end' || e.animationName === 'intro-quick')) end();
   });
 }
 

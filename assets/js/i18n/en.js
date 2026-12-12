@@ -4,6 +4,7 @@ export default {
   "Diferenciais (título da seção)": "Why it works",
   "Um site tem *segundos* para convencer. Os detalhes certos fazem o visitante *ficar,* explorar e chamar você.": "A website has *seconds* to convince. The right details make visitors *stay,* explore and get in touch.",
   "Pular para o conteúdo": "Skip to content",
+  "Pular abertura": "Skip intro",
   "Diferenciais": "Why",
   "Projetos": "Work",
   "Habilidades": "Skills",
