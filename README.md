@@ -1,4 +1,4 @@
-# Portfólio — Arthur Souza
+# Portfólio — Motyon (Arthur Souza)
 
 Site pessoal de página única, bilíngue (PT/EN), em HTML, CSS e JavaScript — sem framework, sem etapa de compilação e sem dependências.
 
