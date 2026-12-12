@@ -1,4 +1,4 @@
-# Portfólio — Motyon (Arthur Souza)
+# Motyon — Independent Digital Studio
 
 Site pessoal de página única, bilíngue (PT/EN), em HTML, CSS e JavaScript — sem framework, sem etapa de compilação e sem dependências.
 

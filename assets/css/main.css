@@ -114,10 +114,7 @@ ul,ol{padding:0;list-style:none}
 
 .brand{position:relative;display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand::after,.site-nav a::before{content:"";position:absolute;inset:-9px -6px}
-.brand-mark{
-  font-family:var(--font-display);font-weight:600;font-size:14px;
-  background:var(--accent);color:var(--ink);padding:7px 9px;border-radius:6px;line-height:1;
-}
+.brand-mark{display:block;flex:none;width:30px;height:30px;overflow:visible;fill:none;stroke-linecap:round}
 .brand-name{font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
 
 .site-nav ul{display:flex;gap:clamp(18px,2.6vw,36px)}
