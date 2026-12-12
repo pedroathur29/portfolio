@@ -245,12 +245,12 @@ if (introBox && root.classList.contains('intro')) {
     introBox.style.setProperty('--sw', sw.toFixed(2));
     // the symbol first shows at the centre of the screen, then slides left to its place beside the name
     introBox.style.setProperty('--mx', (lockup.offsetWidth / 2 - 0.6 * fz).toFixed(1) + 'px');
-    // the light travels (linearly) from the symbol to the end of the name between 1.6 s and 2.28 s
+    // the light travels (linearly) from the symbol to the end of the name between 1.73 s and 2.33 s
     const x0 = 0.55; const x1 = sw + 2.5;
     letters.forEach((ch) => {
       const cx = (title.offsetLeft + ch.offsetLeft + ch.offsetWidth / 2) / fz;
       const p = Math.min(1, Math.max(0, (cx - x0) / (x1 - x0)));
-      ch.style.setProperty('--d', (1.6 + p * 0.675 - 0.14).toFixed(3) + 's');
+      ch.style.setProperty('--d', (1.73 + p * 0.6 - 0.12).toFixed(3) + 's');
     });
   };
   // Where the hero's name is right now, as a transform for the group. It uses layout sizes only (not the group's

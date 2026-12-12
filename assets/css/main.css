@@ -974,7 +974,7 @@ html.motion-paused .status--live::before,
    timeline that starts with the page, so it keeps moving while scripts load; main.js only measures where the
    name lands in the hero (and flies it there) and handles Skip. Seconds: streaks arrive 0 to .86, the symbol comes
    in sharp at the centre of the screen and its two arcs settle .54 to 1.4, it slides left to its place beside the
-   name 1.3 to 1.8, the light sweeps the name 1.6 to 2.28 and each letter is built as it passes, the finished name
+   name 1.2 to 1.65, the light appears once it has arrived and sweeps the name 1.73 to 2.33 and each letter is built as it passes, the finished name
    holds until 2.85, then shrinks into the hero and stays there (it becomes the hero's own name) 2.85 to 3.6 while
    the dark fades out and the hero text rises through it (from --intro-hold minus .36). Ends at 3.85. */
 .intro-box{display:none}
@@ -1010,16 +1010,16 @@ html.intro .intro-box{
 .intro-glow{
   position:absolute;left:0;top:50%;width:5em;height:5em;margin-top:-2.5em;border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(226,255,247,.5),rgba(138,214,193,.34) 20%,rgba(138,214,193,.12) 55%,transparent);
-  will-change:transform,opacity;opacity:0;animation:intro-glow 1.35s linear 1.4s forwards;
+  will-change:transform,opacity;opacity:0;animation:intro-glow 1.2s linear 1.55s forwards;
 }
 /* the light drags a thin horizontal flare with it */
 .intro-glow::after{
   content:"";position:absolute;left:-60%;width:220%;top:50%;height:max(1.5px,.02em);margin-top:max(-.75px,-.01em);
   background:linear-gradient(90deg,transparent,rgba(232,255,249,.6) 50%,transparent);filter:blur(1px);opacity:0;
-  animation:intro-flare 1.35s linear 1.4s forwards;
+  animation:intro-flare 1.2s linear 1.55s forwards;
 }
 /* the symbol: two arcs that spin in, already sharp, and settle around a bright dot */
-.intro-mark{position:relative;flex:none;width:1.2em;height:1.2em;overflow:visible;animation:intro-resolve .99s cubic-bezier(.2,.8,.2,1) .54s backwards,intro-slide .5s cubic-bezier(.65,0,.35,1) 1.3s backwards,intro-fade .25s ease 2.85s forwards}
+.intro-mark{position:relative;flex:none;width:1.2em;height:1.2em;overflow:visible;animation:intro-resolve .99s cubic-bezier(.2,.8,.2,1) .54s backwards,intro-slide .45s cubic-bezier(.65,0,.35,1) 1.2s backwards,intro-fade .25s ease 2.85s forwards}
 .intro-mark circle{fill:none;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
 .mk-out{stroke:var(--accent);stroke-width:2.6;stroke-dasharray:64 36;transform:rotate(-30deg);animation:intro-orbit-out 1.08s cubic-bezier(.2,.8,.2,1) .54s backwards}
 .mk-in{stroke:#E8FFF9;stroke-width:5.2;stroke-dasharray:46 54;transform:rotate(110deg);animation:intro-orbit-in 1.08s cubic-bezier(.2,.8,.2,1) .54s backwards}
@@ -1028,9 +1028,9 @@ html.intro .intro-box{
 .intro-title>span{grid-area:1 / 1;padding-bottom:.08em}
 .intro-ghost{color:transparent}
 /* each letter switches on as the light passes over it (main.js sets --d per letter from where the light is then) */
-.intro-lit{color:var(--fg);opacity:0;animation:intro-in .36s ease 1.6s forwards}
+.intro-lit{color:var(--fg);opacity:0;animation:intro-in .36s ease 1.73s forwards}
 .intro-lit.is-split{opacity:1;animation:none}
-.intro-lit .ch{display:inline-block;transform-origin:0 100%;animation:intro-ch .5s cubic-bezier(.2,.8,.2,1) var(--d,1.6s) backwards}
+.intro-lit .ch{display:inline-block;transform-origin:0 100%;animation:intro-ch .5s cubic-bezier(.2,.8,.2,1) var(--d,1.73s) backwards}
 .intro-skip{
   position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));
   min-width:44px;min-height:44px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;
