@@ -295,6 +295,11 @@ if (introBox && root.classList.contains('intro')) {
   };
   setTimeout(() => requestAnimationFrame(track), Math.max(0, FLY_AT - 500 - performance.now()));
   place();
+  // Just before the flight the letter-by-letter name hands over to the same name as plain text: split letters lose
+  // the font's spacing between them, so only the plain text lands exactly on the hero's name.
+  const base0 = introBox.getAnimations()[0];
+  const elapsed = base0 && base0.startTime != null ? document.timeline.currentTime - base0.startTime : performance.now();
+  setTimeout(() => introBox.classList.add('is-set'), Math.max(0, FLY_AT - 80 - elapsed));
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(place);
   addEventListener('resize', place);
 

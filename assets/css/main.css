@@ -929,6 +929,7 @@ html.motion-paused .status--live::before,
 @keyframes intro-bg{to{opacity:0}}
 @keyframes intro-in{to{opacity:1}}
 @keyframes intro-fade{to{opacity:0}}
+@keyframes intro-swap{from{opacity:0}}
 @keyframes intro-slide{from{translate:var(--mx,0px) 0}}
 @keyframes intro-lit{from{opacity:0}}
 @keyframes intro-ch{from{opacity:0;color:var(--accent);transform:translate3d(0,.45em,0) rotate(8deg)}55%{opacity:1}to{opacity:1;transform:none}}
@@ -999,7 +1000,7 @@ html.intro .intro-box{
 .intro-lockup{
   position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:.32em;width:max-content;
   font-size:clamp(30px,min(7.4vw,13vh),104px);transform-origin:0 0;
-  animation:intro-fade .25s ease 3.6s forwards;
+  animation:intro-fade 1ms step-start 3.6s forwards;
 }
 .intro-streak{
   position:absolute;left:.6em;top:50%;width:7em;height:max(1.5px,.04em);margin-top:max(-.75px,-.02em);opacity:0;pointer-events:none;
@@ -1027,6 +1028,8 @@ html.intro .intro-box{
 .intro-title{position:relative;margin:0;display:grid;font-weight:700;font-size:1em;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .intro-title>span{grid-area:1 / 1;padding-bottom:.08em}
 .intro-ghost{color:transparent}
+.intro-box.is-set .intro-ghost{color:var(--fg)}
+.intro-box.is-set .intro-lit{visibility:hidden}
 /* each letter switches on as the light passes over it (main.js sets --d per letter from where the light is then) */
 .intro-lit{color:var(--fg);opacity:0;animation:intro-in .36s ease 1.73s forwards}
 .intro-lit.is-split{opacity:1;animation:none}
@@ -1042,7 +1045,8 @@ html.intro-done .intro-box{animation:intro-quick .3s ease forwards}
 /* the hero text waits for the name to arrive; skipping early puts the delays back to normal */
 /* the name arrives on the spot where this line sits, so this line only fades in (no vertical movement to match) */
 /* the hero's own name switches on only once the flying one has landed (3.75), and the flying one fades after it */
-html.intro:not(.intro-skipped) .hero-kicker{animation:intro-lit .27s ease both calc(var(--intro-hold) + .135s)}
+html.intro:not(.intro-skipped) .hero-kicker{animation:intro-lit .27s ease both 3.25s}
+html.intro:not(.intro-skipped) .hero-kicker span:first-child{animation:intro-swap 3.6s step-end both}
 html.intro:not(.intro-skipped) .hero-offer{animation-delay:calc(var(--intro-hold) - .36s)}
 html.intro:not(.intro-skipped) .demo-phone{animation-delay:calc(var(--intro-hold) - .135s)}
 html.intro:not(.intro-skipped) .flow{animation-delay:calc(var(--intro-hold) - .045s)}
