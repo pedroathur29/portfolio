@@ -942,14 +942,6 @@ html.motion-paused .status--live::before,
   85%{opacity:1}
   100%{opacity:0;transform:rotate(var(--a)) translateX(0) scaleX(1)}
 }
-@keyframes intro-glow{
-  0%{opacity:0;transform:translate3d(-1.95em,0,0) scale(.5);animation-timing-function:cubic-bezier(.3,0,.3,1)}
-  15%{opacity:1;transform:translate3d(-1.95em,0,0) scale(.9);animation-timing-function:linear}
-  65%{opacity:1;transform:translate3d(calc(var(--sw,5.7) * 1em),0,0) scale(.8)}
-  76%{opacity:0;transform:translate3d(calc(var(--sw,5.7) * 1em),0,0) scale(.9)}
-  100%{opacity:0;transform:translate3d(calc(var(--sw,5.7) * 1em),0,0) scale(.9)}
-}
-@keyframes intro-flare{0%{opacity:0}15%{opacity:.28}50%{opacity:.28}60%{opacity:0}100%{opacity:0}}
 @keyframes intro-ignite{0%{opacity:.1;transform:scale(.4)}55%{opacity:1;transform:scale(1.4)}100%{opacity:1;transform:none}}
 @keyframes intro-breathe{50%{transform:scale(1.18);opacity:.65}}
 @keyframes mural{to{transform:translate3d(0,-50%,0)}}
@@ -975,7 +967,7 @@ html.motion-paused .status--live::before,
    timeline that starts with the page, so it keeps moving while scripts load; main.js only measures where the
    name lands in the hero (and flies it there) and handles Skip. Seconds: streaks arrive 0 to .86, the symbol comes
    in sharp at the centre of the screen and its two arcs settle .54 to 1.4, it slides left to its place beside the
-   name 1.2 to 1.65, the light appears once it has arrived and sweeps the name 1.73 to 2.33 and each letter is built as it passes, the finished name
+   name 1.2 to 1.65, then, a beat later, the name is built letter by letter 1.68 to 2.38, the finished name
    holds until 2.85, then shrinks into the hero and stays there (it becomes the hero's own name) 2.85 to 3.6 while
    the dark fades out and the hero text rises through it (from --intro-hold minus .36). Ends at 3.85. */
 .intro-box{display:none}
@@ -1008,17 +1000,6 @@ html.intro .intro-box{
   translate:var(--mx,0px) 0;animation:intro-streak .585s cubic-bezier(.45,0,.9,.45) var(--t) forwards;
 }
 .intro-streak--l{margin-left:-7em;transform-origin:100% 50%;background:linear-gradient(270deg,#E8FFF9,rgba(138,214,193,.5) 25%,transparent)}
-.intro-glow{
-  position:absolute;left:0;top:50%;width:5em;height:5em;margin-top:-2.5em;border-radius:50%;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(226,255,247,.5),rgba(138,214,193,.34) 20%,rgba(138,214,193,.12) 55%,transparent);
-  will-change:transform,opacity;opacity:0;animation:intro-glow 1.2s linear 1.55s forwards;
-}
-/* the light drags a thin horizontal flare with it */
-.intro-glow::after{
-  content:"";position:absolute;left:-60%;width:220%;top:50%;height:max(1.5px,.02em);margin-top:max(-.75px,-.01em);
-  background:linear-gradient(90deg,transparent,rgba(232,255,249,.6) 50%,transparent);filter:blur(1px);opacity:0;
-  animation:intro-flare 1.2s linear 1.55s forwards;
-}
 /* the symbol: two arcs that spin in, already sharp, and settle around a bright dot */
 .intro-mark{position:relative;flex:none;width:1.2em;height:1.2em;overflow:visible;animation:intro-resolve .99s cubic-bezier(.2,.8,.2,1) .54s backwards,intro-slide .45s cubic-bezier(.65,0,.35,1) 1.2s backwards,intro-fade .25s ease 2.85s forwards}
 .intro-mark circle{fill:none;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
@@ -1030,10 +1011,10 @@ html.intro .intro-box{
 .intro-ghost{color:transparent}
 .intro-box.is-set .intro-ghost{color:var(--fg)}
 .intro-box.is-set .intro-lit{visibility:hidden}
-/* each letter switches on as the light passes over it (main.js sets --d per letter from where the light is then) */
-.intro-lit{color:var(--fg);opacity:0;animation:intro-in .36s ease 1.73s forwards}
+/* the name is built letter by letter, left to right (main.js sets --d per letter from its position) */
+.intro-lit{color:var(--fg);opacity:0;animation:intro-in .36s ease 1.68s forwards}
 .intro-lit.is-split{opacity:1;animation:none}
-.intro-lit .ch{display:inline-block;transform-origin:0 100%;animation:intro-ch .5s cubic-bezier(.2,.8,.2,1) var(--d,1.73s) backwards}
+.intro-lit .ch{display:inline-block;transform-origin:0 100%;animation:intro-ch .4s cubic-bezier(.2,.8,.2,1) var(--d,1.68s) backwards}
 .intro-skip{
   position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));
   min-width:44px;min-height:44px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;

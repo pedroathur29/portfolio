@@ -234,23 +234,19 @@ if (introBox && root.classList.contains('intro')) {
   // the hero's name, and stays there. It is synced to the CSS timeline of the overlay, which started with the page.
   const FLY_AT = 2850; const FLY_MS = 750;
   let fly = null;
-  // the group is sized from the length of the name so a short brand is as bold as a long one, and the light's
-  // sweep ends exactly at the end of the name
+  // the group is sized from the length of the name so a short brand is as bold as a long one
   const fit = () => {
     const L = $('.intro-ghost', introBox).textContent.trim().length;
     const target = Math.min(innerWidth * 0.8, 1040);
     const fz = Math.max(30, Math.min(target / (0.6 * L + 1.55), 150, innerHeight * 0.2));
     lockup.style.fontSize = fz.toFixed(1) + 'px';
-    const sw = lockup.offsetWidth / fz - 2.4;
-    introBox.style.setProperty('--sw', sw.toFixed(2));
     // the symbol first shows at the centre of the screen, then slides left to its place beside the name
     introBox.style.setProperty('--mx', (lockup.offsetWidth / 2 - 0.6 * fz).toFixed(1) + 'px');
-    // the light travels (linearly) from the symbol to the end of the name between 1.73 s and 2.33 s
-    const x0 = 0.55; const x1 = sw + 2.5;
-    letters.forEach((ch) => {
-      const cx = (title.offsetLeft + ch.offsetLeft + ch.offsetWidth / 2) / fz;
-      const p = Math.min(1, Math.max(0, (cx - x0) / (x1 - x0)));
-      ch.style.setProperty('--d', (1.73 + p * 0.6 - 0.12).toFixed(3) + 's');
+    // the letters are built one after another, left to right, starting a beat after the symbol has arrived on the
+    // left (1.65 s): first letter at 1.68 s, last at 1.98 s, each taking .4 s, all done before the flight
+    letters.forEach((ch, i) => {
+      const p = letters.length > 1 ? i / (letters.length - 1) : 0;
+      ch.style.setProperty('--d', (1.68 + p * 0.3).toFixed(3) + 's');
     });
   };
   // Where the hero's name is right now, as a transform for the group. It uses layout sizes only (not the group's
