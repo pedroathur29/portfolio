@@ -79,7 +79,7 @@ export default {
   "Tela inicial do Arena Pass com o estádio em 3D": "Arena Pass home screen with the 3D stadium",
   "Tela inicial da DGL Telhadista: Telhados no prazo": "DGL Telhadista home screen: roofs on schedule",
   "Tela inicial da Ella’s & Co. com as peças da boutique": "Ella’s & Co. home screen with the boutique pieces",
-  "Motyon — Sites para negócios | Independent Digital Studio": "Motyon — Websites for businesses | Independent Digital Studio",
+  "Motyon - Sites para negócios": "Motyon - Websites for businesses",
   "Sites para o seu cliente ver fotos, serviços e área de atendimento antes de chamar no WhatsApp. Estúdio digital independente em Nova Odessa, SP, com atendimento online.": "Websites that let your customers see photos, services and your area before they message you on WhatsApp. Independent digital studio based in Nova Odessa, SP, Brazil, working online.",
   "Motyon: sites para negócios, com telas dos projetos": "Motyon: websites for businesses, with screens from the projects",
   "E-mail copiado": "Email copied",
