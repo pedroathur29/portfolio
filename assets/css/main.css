@@ -770,6 +770,7 @@ html.motion-paused .status--live::before,
 .marks i[data-project="estadio"],.stack-chip[data-project="estadio"]::before{border-radius:50%}
 .marks i[data-project="ella"],.stack-chip[data-project="ella"]::before{border-radius:1px;transform:rotate(45deg) scale(.82)}
 .marks i[data-project="northbound"],.stack-chip[data-project="northbound"]::before{border-radius:0;clip-path:polygon(25% 6%,75% 6%,100% 50%,75% 94%,25% 94%,0 50%)}
+.marks i[data-project="motiontheory"],.stack-chip[data-project="motiontheory"]::before{border-radius:0;clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
 .marks i[data-project="site"],.stack-chip[data-project="site"]::before{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .is-picking .skill-list li{color:var(--fg-dim)}
 .is-picking .skill-list li.is-on{color:var(--fg);border-bottom-color:var(--accent)}
