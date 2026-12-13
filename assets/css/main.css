@@ -550,6 +550,8 @@ html.motion-paused .status--live::before,
 .mesa-desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,5vw,72px) clamp(28px,5vw,80px);align-items:start;max-width:1000px;margin:clamp(28px,5vw,64px) auto 0}
 .mesa-pile{display:flex;flex-direction:column;gap:22px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:opacity .4s ease,transform .6s var(--ease-expo)}
 .mesa-pile:nth-child(even){margin-top:28px}
+/* a last project left alone on its row sits in the middle */
+@media (min-width:761px){.mesa-pile:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - clamp(28px,5vw,80px) / 2)}}
 .mesa-art{position:relative;display:block;width:100%;aspect-ratio:1/.95}
 .mesa-shot{position:absolute;height:auto;object-fit:cover;object-position:top;box-shadow:0 24px 50px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);transition:transform .5s var(--ease-expo);will-change:transform;-webkit-user-drag:none}
 .mesa-shot.wide{left:0;top:6%;width:100%;aspect-ratio:8/5;border-radius:10px;display:block;overflow:hidden}
@@ -767,6 +769,7 @@ html.motion-paused .status--live::before,
 /* each project has its own shape, so the link does not depend on colour alone */
 .marks i[data-project="estadio"],.stack-chip[data-project="estadio"]::before{border-radius:50%}
 .marks i[data-project="ella"],.stack-chip[data-project="ella"]::before{border-radius:1px;transform:rotate(45deg) scale(.82)}
+.marks i[data-project="northbound"],.stack-chip[data-project="northbound"]::before{border-radius:0;clip-path:polygon(25% 6%,75% 6%,100% 50%,75% 94%,25% 94%,0 50%)}
 .marks i[data-project="site"],.stack-chip[data-project="site"]::before{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .is-picking .skill-list li{color:var(--fg-dim)}
 .is-picking .skill-list li.is-on{color:var(--fg);border-bottom-color:var(--accent)}
