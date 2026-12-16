@@ -3,7 +3,7 @@
      demos.js  the three small demos in "Diferenciais"
      skills.js project/technology links in "Habilidades"
      i18n/en.js  English text
-   Sections below: helpers · language · statement · scroll frame · opening · intro · marquee · reveal ·
+   Sections below: helpers · language · statement · scroll frame · opening · intro · reveal ·
    pause · contact · menu · spotlight · lazy parts · start. */
 
 import initWork from './work.js';
@@ -66,7 +66,7 @@ function applyLang(l) {
 function lockLangSizes() {
   if (!dict) return;
   const boxes = texts
-    .filter(({ el }) => !el.closest('.marquee, .mobile-menu, head, .contact-title, .section-title, .skill-list, .hero-offer, .site-nav, .faq, .demo-chat, .svc-list')) // headings and list rows would keep an empty line
+    .filter(({ el }) => !el.closest('.mobile-menu, head, .contact-title, .section-title, .skill-list, .hero-offer, .site-nav, .faq, .demo-chat, .demo-search, .svc-list')) // headings and list rows would keep an empty line
     .map(({ el, key, pt }) => ({ el, key, pt, box: el.parentElement.classList.contains('roll') ? el.parentElement : el, w: 0, h: 0 }));
   boxes.forEach((b) => {
     b.box.style.minWidth = '';
@@ -134,7 +134,6 @@ const contact = $('.contact');
 const contactBg = $('.contact-bg');
 const workSurface = $('.work-bg');
 let lastY = scrollY;
-let dir = 1;
 let scrollQueued = false;
 let menuOpen = false;
 
@@ -164,7 +163,6 @@ function onScrollFrame() {
       else if (dy < -4 || y <= innerHeight * 0.5) header.classList.remove('is-hidden');
     }
   }
-  if (dy !== 0) { dir = dy > 0 ? 1 : -1; marqueeKick(dy); }
   if (statementRect) fillStatement(statementRect);
   if (contactRect && contactBg) {
     // the contact block opens up as it arrives
@@ -313,7 +311,7 @@ if (introBox && root.classList.contains('intro')) {
     // before the hero text has started, skipping puts its entrance back to normal timing and replays it
     if (performance.now() < HOLD) {
       root.classList.add('intro-skipped');
-      $$('.hero-kicker, .hero-offer, .flow, .hero-ctas, .demo-phone').forEach((el) => {
+      $$('.hero-kicker, .hero-offer, .path, .hero-ctas, .demo-phone').forEach((el) => {
         el.style.animation = 'none';
         void el.offsetWidth;
         el.style.animation = '';
@@ -325,30 +323,6 @@ if (introBox && root.classList.contains('intro')) {
   addEventListener('keydown', (e) => { if (e.key === 'Escape') skip(); });
   introBox.addEventListener('animationend', (e) => {
     if (e.target === introBox && (e.animationName === 'intro-end' || e.animationName === 'intro-quick')) end();
-  });
-}
-
-/* ---------- marquee: speeds up with scroll velocity and follows its direction ---------- */
-const track = $('.marquee-track');
-let mAnim = null;
-let mRate = 1;
-let mBoost = 0;
-if (track && !reduced && track.getAnimations) {
-  mAnim = track.getAnimations()[0] || null;
-  // start deep into the timeline so a negative playbackRate never reaches the start and stops
-  if (mAnim) mAnim.currentTime = 80000 * 500;
-}
-function marqueeKick(dy) {
-  if (!mAnim) return;
-  mBoost = clamp(mBoost + Math.abs(dy) * 0.03, 0, 6);
-  wake();
-}
-if (mAnim) {
-  tickers.add(() => {
-    mBoost = lerp(mBoost, 0, 0.05);
-    mRate = lerp(mRate, dir * (1 + mBoost), 0.12);
-    mAnim.playbackRate = mRate;
-    return mBoost > 0.01 || Math.abs(mRate - dir) > 0.01;
   });
 }
 
@@ -385,7 +359,7 @@ if ('IntersectionObserver' in window) {
   const rest = new IntersectionObserver((entries) => {
     entries.forEach((en) => en.target.classList.toggle('is-offscreen', !en.isIntersecting));
   });
-  $$('.hero, .marquee, .panel').forEach((el) => rest.observe(el));
+  $$('.hero, .panel').forEach((el) => rest.observe(el));
 } else {
   revealTargets.forEach((el) => el.classList.add('is-in'));
 }

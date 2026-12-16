@@ -156,10 +156,22 @@
             <span data-t>Seu cliente quer ver antes de</span>
             <span class="hl" data-t>chamar.</span>
           </h1>
-          <ol class="flow" role="list">
-            <li data-t>Acessa o seu site</li>
-            <li data-t>Vê fotos, serviços e onde você atende</li>
-            <li data-t>Toca no botão e já chega perguntando</li>
+          <ol class="path" role="list" aria-label="O caminho de quem visita" data-t-attrs="aria-label">
+            <li class="path-step">
+              <span class="path-num" aria-hidden="true">01</span><span class="path-node" aria-hidden="true"></span>
+              <strong data-t>Descobrir</strong>
+              <p data-t>Encontrar o negócio e entender rapidamente o que ele oferece.</p>
+            </li>
+            <li class="path-step">
+              <span class="path-num" aria-hidden="true">02</span><span class="path-node" aria-hidden="true"></span>
+              <strong data-t>Conhecer</strong>
+              <p data-t>Explorar os serviços, diferenciais e informações importantes.</p>
+            </li>
+            <li class="path-step">
+              <span class="path-num" aria-hidden="true">03</span><span class="path-node" aria-hidden="true"></span>
+              <strong data-t>Conversar</strong>
+              <p data-t>Encontrar um caminho claro para entrar em contato.</p>
+            </li>
           </ol>
           <div class="hero-ctas">
             <a class="btn btn-primary" href="#projetos">
@@ -171,6 +183,15 @@
         <figure class="demo-phone">
           <div class="demo-screen" aria-hidden="true">
             <img src="assets/img/projetos/dgl-celular.webp" width="300" height="600" alt="" decoding="async">
+            <div class="demo-search">
+              <div class="demo-sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg><span class="demo-q"><span data-t>telhadista santa bárbara</span></span></div>
+              <div class="demo-results">
+                <div class="demo-res demo-res--hit"><small>dgltelhadista.com.br</small><b>DGL Telhadista: telhados no prazo</b><span data-t>Construção, manutenção e reforma de telhados em Santa Bárbara d'Oeste e região.</span></div>
+                <div class="demo-res"><i></i><i></i><i></i></div>
+                <div class="demo-res"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <span class="demo-tap demo-tap--result"></span>
             <span class="demo-tap"></span>
             <div class="demo-chat">
               <div class="demo-top">
@@ -195,41 +216,6 @@
 
     </div>
   </section>
-
-  <div class="marquee-wrap">
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <div class="marquee-group">
-        <span class="marquee-item" data-t>Lojas</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Restaurantes</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Oficinas</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Boutiques</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Salões</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Prestadores de serviço</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Lojas</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Restaurantes</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Oficinas</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Boutiques</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Salões</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Prestadores de serviço</span><span class="marquee-sep"></span>
-      </div>
-      <div class="marquee-group">
-        <span class="marquee-item" data-t>Lojas</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Restaurantes</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Oficinas</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Boutiques</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Salões</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Prestadores de serviço</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Lojas</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Restaurantes</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Oficinas</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Boutiques</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Salões</span><span class="marquee-sep"></span>
-        <span class="marquee-item" data-t>Prestadores de serviço</span><span class="marquee-sep"></span>
-      </div>
-    </div>
-  </div>
-  </div>
 
   <!-- 02 — Sobre -->
   <section class="section" id="diferenciais" aria-labelledby="about-title">
