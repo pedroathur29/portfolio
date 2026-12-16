@@ -995,6 +995,7 @@ html.motion-paused .status--live::before,
 @keyframes msg-3{0%,77%{opacity:0;transform:translateY(8px) scale(.94)}80%,100%{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes intro-end{to{visibility:hidden}}
+@keyframes intro-hide{from{visibility:hidden}}
 @keyframes intro-quick{to{opacity:0;visibility:hidden}}
 @keyframes intro-bg{to{opacity:0}}
 @keyframes intro-in{to{opacity:1}}
@@ -1002,7 +1003,8 @@ html.motion-paused .status--live::before,
 @keyframes intro-swap{from{opacity:0}}
 @keyframes intro-slide{from{translate:var(--mx,0px) 0}}
 @keyframes intro-lit{from{opacity:0}}
-@keyframes intro-ch{from{opacity:0;color:var(--accent);transform:translate3d(0,.45em,0) rotate(8deg)}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes intro-ch{from{opacity:0;transform:translate3d(0,.45em,0) rotate(8deg)}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes intro-ch-tint{from{color:var(--accent)}}
 @keyframes intro-resolve{from{opacity:0;transform:scale(.7)}60%{opacity:1}}
 @keyframes intro-orbit-out{from{transform:rotate(-250deg)}to{transform:rotate(-30deg)}}
 @keyframes intro-orbit-in{from{transform:rotate(300deg)}to{transform:rotate(110deg)}}
@@ -1069,21 +1071,27 @@ html.intro .intro-box{
   translate:var(--mx,0px) 0;animation:intro-streak .585s cubic-bezier(.45,0,.9,.45) var(--t) forwards;
 }
 .intro-streak--l{margin-left:-7em;transform-origin:100% 50%;background:linear-gradient(270deg,#E8FFF9,rgba(138,214,193,.5) 25%,transparent)}
-/* the symbol: two arcs that spin in, already sharp, and settle around a bright dot */
-.intro-mark{position:relative;flex:none;width:1.2em;height:1.2em;overflow:visible;animation:intro-resolve .99s cubic-bezier(.2,.8,.2,1) .54s backwards,intro-slide .45s cubic-bezier(.65,0,.35,1) 1.2s backwards,intro-fade .25s ease 2.85s forwards}
-.intro-mark circle{fill:none;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
-.mk-out{stroke:var(--accent);stroke-width:2.6;stroke-dasharray:64 36;transform:rotate(-30deg);animation:intro-orbit-out 1.08s cubic-bezier(.2,.8,.2,1) .54s backwards}
-.mk-in{stroke:#E8FFF9;stroke-width:5.2;stroke-dasharray:46 54;transform:rotate(110deg);animation:intro-orbit-in 1.08s cubic-bezier(.2,.8,.2,1) .54s backwards}
-.intro-mark .mk-dot{fill:#E8FFF9;stroke:none;opacity:.1;animation:intro-ignite .54s cubic-bezier(.3,1.5,.5,1) .945s forwards}
+/* the symbol: two arcs that spin in, already sharp, and settle around a bright dot. Each part is its own small svg
+   turned as a whole, so the spins run on the compositor instead of repainting the drawing every frame. */
+.intro-mark{position:relative;display:block;flex:none;width:1.2em;height:1.2em;animation:intro-resolve .99s cubic-bezier(.2,.8,.2,1) .54s backwards,intro-slide .45s cubic-bezier(.65,0,.35,1) 1.2s backwards,intro-fade .25s ease 2.85s forwards}
+.intro-mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.intro-mark circle{fill:none;stroke-linecap:round}
+.mk-out{transform:rotate(-30deg);animation:intro-orbit-out 1.08s cubic-bezier(.2,.8,.2,1) .54s backwards}
+.mk-out circle{stroke:var(--accent);stroke-width:2.6;stroke-dasharray:64 36}
+.mk-in{transform:rotate(110deg);animation:intro-orbit-in 1.08s cubic-bezier(.2,.8,.2,1) .54s backwards}
+.mk-in circle{stroke:#E8FFF9;stroke-width:5.2;stroke-dasharray:46 54}
+.mk-dot{opacity:.1;animation:intro-ignite .54s cubic-bezier(.3,1.5,.5,1) .945s forwards}
+.mk-dot circle{fill:#E8FFF9}
 .intro-title{position:relative;margin:0;display:grid;font-weight:700;font-size:1em;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .intro-title>span{grid-area:1 / 1;padding-bottom:.08em}
 .intro-ghost{color:transparent}
 .intro-box.is-set .intro-ghost{color:var(--fg)}
 .intro-box.is-set .intro-lit{visibility:hidden}
-/* the name is built letter by letter, left to right (main.js sets --d per letter from its position) */
+/* the name is built letter by letter, left to right (main.js sets --d per letter from its position). The movement
+   and the colour are two animations: the movement runs on the compositor and stays smooth while scripts load. */
 .intro-lit{color:var(--fg);opacity:0;animation:intro-in .36s ease 1.68s forwards}
 .intro-lit.is-split{opacity:1;animation:none}
-.intro-lit .ch{display:inline-block;transform-origin:0 100%;animation:intro-ch .4s cubic-bezier(.2,.8,.2,1) var(--d,1.68s) backwards}
+.intro-lit .ch{display:inline-block;transform-origin:0 100%;animation:intro-ch .4s cubic-bezier(.2,.8,.2,1) var(--d,1.68s) backwards,intro-ch-tint .4s cubic-bezier(.2,.8,.2,1) var(--d,1.68s) backwards}
 .intro-skip{
   position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));
   min-width:44px;min-height:44px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;
@@ -1101,9 +1109,16 @@ html.intro:not(.intro-skipped) .hero-offer{animation-delay:calc(var(--intro-hold
 html.intro:not(.intro-skipped) .demo-phone{animation-delay:calc(var(--intro-hold) - .135s)}
 html.intro:not(.intro-skipped) .path{animation-delay:calc(var(--intro-hold) - .045s)}
 html.intro:not(.intro-skipped) .hero-ctas{animation-delay:calc(var(--intro-hold) + .405s)}
+/* While the dark covers the page (until 2.8 s) nothing behind it is drawn: the wall of screens and the pointer light
+   are hidden, and the loops behind it wait. The phone and the three stops start their round as the phone appears,
+   so the first thing seen there is the search. Skipping shows everything at once. */
+html.intro:not(.intro-done) :is(.mural,.spotlight){animation:intro-hide 2.8s step-end both}
+html.intro .mural-col{animation-delay:2.8s}
+html.intro:not(.intro-skipped) :is(.demo-search,.demo-q>span,.demo-results,.demo-res--hit,.demo-tap,.demo-chat,.demo-msg,.demo-typing,.path-step,.path)::after,
+html.intro:not(.intro-skipped) :is(.demo-search,.demo-q>span,.demo-results,.demo-res--hit,.demo-tap,.demo-chat,.demo-msg,.demo-typing,.path-step){animation-delay:calc(var(--intro-hold) - .135s)}
 /* the lit wall comes up where the light lands */
 html.intro:not(.intro-skipped) .mural-color{animation:intro-lit .99s ease 2.95s both}
-@media (hover:none),(pointer:coarse){ html.intro:not(.intro-skipped) .mural-color{animation:drift 14s ease-in-out infinite alternate,intro-lit .99s ease 2.95s both} }
+@media (hover:none),(pointer:coarse){ html.intro:not(.intro-skipped) .mural-color{animation:drift 14s ease-in-out 2.8s infinite alternate,intro-lit .99s ease 2.95s both} }
 
 /* ---------- touch targets ---------- */
 .site-footer a{display:inline-block;padding-block:13px;text-decoration:none}

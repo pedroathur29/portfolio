@@ -232,6 +232,7 @@ if (introBox && root.classList.contains('intro')) {
   // the hero's name, and stays there. It is synced to the CSS timeline of the overlay, which started with the page.
   const FLY_AT = 2850; const FLY_MS = 750;
   let fly = null;
+  let aimed = '';
   // the group is sized from the length of the name so a short brand is as bold as a long one
   const fit = () => {
     const L = $('.intro-ghost', introBox).textContent.trim().length;
@@ -273,19 +274,24 @@ if (introBox && root.classList.contains('intro')) {
     if (!lockup || !title || !nameEl) return;
     fit();
     if (fly) fly.cancel();
+    aimed = aim();
     fly = lockup.animate(
-      [{ transform: 'none' }, { transform: aim() }],
+      [{ transform: 'none' }, { transform: aimed }],
       { delay: FLY_AT, duration: FLY_MS, easing: 'cubic-bezier(.45,0,.15,1)', fill: 'forwards' }
     );
     const base = introBox.getAnimations()[0];
     if (base && base.startTime != null) fly.startTime = base.startTime;
   };
   // The hero can still shift while the intro plays (images and fonts settling, language sizes), so during the flight
-  // the destination is re-read every frame and the animation keeps aiming at where the name really is.
+  // the destination is re-read every frame and the animation keeps aiming at where the name really is. Reading is
+  // cheap; the animation is only handed new keyframes when the target has actually moved.
   const track = () => {
-    if (over) return;
-    try { if (fly) fly.effect.setKeyframes([{ transform: 'none' }, { transform: aim() }]); } catch (e) { return; }
-    if (performance.now() < FLY_AT + FLY_MS + 600) requestAnimationFrame(track);
+    if (over || !fly || fly.playState === 'finished') return;
+    try {
+      const a = aim();
+      if (a !== aimed) { aimed = a; fly.effect.setKeyframes([{ transform: 'none' }, { transform: a }]); }
+    } catch (e) { return; }
+    requestAnimationFrame(track);
   };
   setTimeout(() => requestAnimationFrame(track), Math.max(0, FLY_AT - 500 - performance.now()));
   place();
@@ -294,7 +300,8 @@ if (introBox && root.classList.contains('intro')) {
   const base0 = introBox.getAnimations()[0];
   const elapsed = base0 && base0.startTime != null ? document.timeline.currentTime - base0.startTime : performance.now();
   setTimeout(() => introBox.classList.add('is-set'), Math.max(0, FLY_AT - 80 - elapsed));
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(place);
+  // if the font was still on its way, measure again once it is in (usually it is already there: it is preloaded)
+  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(place);
   addEventListener('resize', place);
 
   let over = false;
