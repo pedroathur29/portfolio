@@ -281,7 +281,13 @@ ul,ol{padding:0;list-style:none}
 .demo-phone{flex:none;width:min(290px,34vh);margin:0;animation:rise 1s var(--ease-expo) both .5s}
 .demo-screen{position:relative;overflow:hidden;aspect-ratio:1 / 2;border:3px solid rgba(227,233,245,.28);border-radius:34px;background:var(--bg-2);box-shadow:0 30px 70px rgba(0,0,0,.55);container-type:inline-size}
 .demo-screen img{width:100%;height:100%;object-fit:cover}
-.demo-tap{position:absolute;left:36%;top:92%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.35);opacity:0;animation:tap 15s ease infinite}
+/* the second third of the round: the site is scrolled, two screens down, and the WhatsApp button shows up */
+.demo-page{height:100%;animation:page-scroll 15s cubic-bezier(.6,0,.3,1) infinite both}
+.demo-page img{display:block}
+.demo-page img+img{height:200%}
+.demo-fab{position:absolute;right:6%;bottom:4%;display:grid;place-items:center;width:15cqw;height:15cqw;border-radius:50%;background:#2A8A57;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;animation:fab 15s ease infinite}
+.demo-fab svg{width:56%;height:56%}
+.demo-tap{position:absolute;left:86%;top:92%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.35);opacity:0;animation:tap 15s ease infinite}
 /* first third of the round: the visitor searches, finds the business and taps the result, and the site opens */
 .demo-search{position:absolute;inset:0;display:flex;flex-direction:column;gap:1em;padding:2.4em 1em 1em;background:#F6F7F9;color:#202124;font-size:clamp(9px,4.9cqw,14px);line-height:1.35;animation:search 15s linear infinite both}
 .demo-sbar{display:flex;align-items:center;gap:.6em;padding:.75em 1em;border-radius:999px;background:#fff;box-shadow:0 1px 6px rgba(32,33,36,.18)}
@@ -988,6 +994,8 @@ html.motion-paused .status--live::before,
 /* ---------- keyframes ---------- */
 /* one 15s round of the phone on the opening screen, 5s for each stop of the path: the search and the site opening (0-33%),
    a look around the site, ending on the WhatsApp tap (33-66%), then the conversation (66-100%) */
+@keyframes page-scroll{0%,37%{transform:none}44%,50%{transform:translateY(-100%)}57%,80%{transform:translateY(-200%)}81%,100%{transform:none}}
+@keyframes fab{0%,41%{opacity:0;transform:scale(.6)}45%,67%{opacity:1;transform:none}70%,100%{opacity:0;transform:scale(.6)}}
 @keyframes tap{0%,58%{opacity:0;transform:scale(1.6)}61%{opacity:1;transform:scale(1)}64%{opacity:1;transform:scale(.8)}67%,100%{opacity:0;transform:scale(1.4)}}
 @keyframes chat{0%,63%{transform:translateY(101%)}67%,97%{transform:none}100%{transform:translateY(101%)}}
 @keyframes msg-1{0%,69%{opacity:0;transform:translateY(8px) scale(.94)}72%,100%{opacity:1;transform:none}}
@@ -1088,10 +1096,10 @@ html.intro .intro-box{
 .intro-ghost{color:transparent}
 .intro-box.is-set .intro-ghost{color:var(--fg)}
 .intro-box.is-set .intro-lit{visibility:hidden}
-/* the name is built letter by letter, left to right (main.js sets --d per letter from its position). The movement
+/* the name is built letter by letter, left to right (each letter has its --d in index.html, so it starts on time even
+   when the scripts are still loading). The movement
    and the colour are two animations: the movement runs on the compositor and stays smooth while scripts load. */
-.intro-lit{color:var(--fg);opacity:0;animation:intro-in .36s ease 1.68s forwards}
-.intro-lit.is-split{opacity:1;animation:none}
+.intro-lit{color:var(--fg)}
 .intro-lit .ch{display:inline-block;transform-origin:0 100%;animation:intro-ch .4s cubic-bezier(.2,.8,.2,1) var(--d,1.68s) backwards,intro-ch-tint .4s cubic-bezier(.2,.8,.2,1) var(--d,1.68s) backwards}
 .intro-skip{
   position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));
@@ -1115,8 +1123,8 @@ html.intro:not(.intro-skipped) .hero-ctas{animation-delay:calc(var(--intro-hold)
    so the first thing seen there is the search. Skipping shows everything at once. */
 html.intro:not(.intro-done) :is(.mural,.spotlight){animation:intro-hide 2.8s step-end both}
 html.intro .mural-col{animation-delay:2.8s}
-html.intro:not(.intro-skipped) :is(.demo-search,.demo-q>span,.demo-results,.demo-res--hit,.demo-tap,.demo-chat,.demo-msg,.demo-typing,.path-step,.path)::after,
-html.intro:not(.intro-skipped) :is(.demo-search,.demo-q>span,.demo-results,.demo-res--hit,.demo-tap,.demo-chat,.demo-msg,.demo-typing,.path-step){animation-delay:calc(var(--intro-hold) - .135s)}
+html.intro:not(.intro-skipped) :is(.demo-search,.demo-q>span,.demo-results,.demo-res--hit,.demo-tap,.demo-page,.demo-fab,.demo-chat,.demo-msg,.demo-typing,.path-step,.path)::after,
+html.intro:not(.intro-skipped) :is(.demo-search,.demo-q>span,.demo-results,.demo-res--hit,.demo-tap,.demo-page,.demo-fab,.demo-chat,.demo-msg,.demo-typing,.path-step){animation-delay:calc(var(--intro-hold) - .135s)}
 /* the lit wall comes up where the light lands */
 html.intro:not(.intro-skipped) .mural-color{animation:intro-lit .99s ease 2.95s both}
 @media (hover:none),(pointer:coarse){ html.intro:not(.intro-skipped) .mural-color{animation:drift 14s ease-in-out 2.8s infinite alternate,intro-lit .99s ease 2.95s both} }
@@ -1153,7 +1161,7 @@ html.intro:not(.intro-skipped) .mural-color{animation:intro-lit .99s ease 2.95s 
     transition-duration:.001ms!important;transition-delay:0s!important;
   }
   .status--live::before{animation:none!important}
-  .demo-search,.demo-tap{display:none}
+  .demo-search,.demo-tap,.demo-fab{display:none}
   .motion-toggle{display:none}
   .js [data-reveal]{opacity:1;transform:none}
   .js [data-inview] .mask>span{transform:none}

@@ -212,42 +212,12 @@ if (introBox && root.classList.contains('intro')) {
   const title = $('.intro-title', introBox);
   const kicker = $('.hero-kicker');
   const nameEl = kicker && kicker.firstElementChild;
-  // the revealed name is split into letters, so each one can light up at the moment the light passes it
-  const lit = $('.intro-lit', introBox);
-  if (lit) {
-    const txt = lit.textContent;
-    lit.textContent = '';
-    for (const c of txt) {
-      if (c === ' ') { lit.append(' '); continue; }
-      const sp = document.createElement('span');
-      sp.className = 'ch';
-      sp.textContent = c;
-      lit.append(sp);
-    }
-    lit.classList.add('is-split');
-  }
-  const letters = $$('.ch', introBox);
   const HOLD = 3040; // ms, the same as --intro-hold in the CSS
   // The flight is a Web Animation built from measured positions: the group shrinks until its name sits exactly on
   // the hero's name, and stays there. It is synced to the CSS timeline of the overlay, which started with the page.
   const FLY_AT = 2850; const FLY_MS = 750;
   let fly = null;
   let aimed = '';
-  // the group is sized from the length of the name so a short brand is as bold as a long one
-  const fit = () => {
-    const L = $('.intro-ghost', introBox).textContent.trim().length;
-    const target = Math.min(innerWidth * 0.8, 1040);
-    const fz = Math.max(30, Math.min(target / (0.6 * L + 1.55), 150, innerHeight * 0.2));
-    lockup.style.fontSize = fz.toFixed(1) + 'px';
-    // the symbol first shows at the centre of the screen, then slides left to its place beside the name
-    introBox.style.setProperty('--mx', (lockup.offsetWidth / 2 - 0.6 * fz).toFixed(1) + 'px');
-    // the letters are built one after another, left to right, starting a beat after the symbol has arrived on the
-    // left (1.65 s): first letter at 1.68 s, last at 1.98 s, each taking .4 s, all done before the flight
-    letters.forEach((ch, i) => {
-      const p = letters.length > 1 ? i / (letters.length - 1) : 0;
-      ch.style.setProperty('--d', (1.68 + p * 0.3).toFixed(3) + 's');
-    });
-  };
   // Where the hero's name is right now, as a transform for the group. It uses layout sizes only (not the group's
   // own, moving rectangle), so it gives the same answer at rest and in flight.
   const aim = () => {
@@ -272,7 +242,7 @@ if (introBox && root.classList.contains('intro')) {
   };
   const place = () => {
     if (!lockup || !title || !nameEl) return;
-    fit();
+    window.__introFit();
     if (fly) fly.cancel();
     aimed = aim();
     fly = lockup.animate(

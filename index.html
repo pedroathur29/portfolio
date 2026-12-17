@@ -71,10 +71,29 @@
       <svg class="mk-in" viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="11.5" pathLength="100"/></svg>
       <svg class="mk-dot" viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="3.4"/></svg>
     </span>
-    <p class="intro-title"><span class="intro-ghost">Motyon</span><span class="intro-lit">Motyon</span></p>
+    <p class="intro-title"><span class="intro-ghost">Motyon</span><span class="intro-lit"><span class="ch" style="--d:1.68s">M</span><span class="ch" style="--d:1.74s">o</span><span class="ch" style="--d:1.80s">t</span><span class="ch" style="--d:1.86s">y</span><span class="ch" style="--d:1.92s">o</span><span class="ch" style="--d:1.98s">n</span></span></p>
   </div>
   <button type="button" class="intro-skip"><span data-t>Pular abertura</span></button>
 </div>
+<script>
+  // The opening's size and the symbol's starting spot are set here, before the first paint, so nothing moves or waits
+  // when the scripts arrive late on a slower machine. main.js calls it again on resize.
+  (function () {
+    var box = document.querySelector('.intro-box');
+    if (!document.documentElement.classList.contains('intro')) return;
+    var lockup = box.querySelector('.intro-lockup');
+    // the group is sized from the length of the name so a short brand is as bold as a long one
+    window.__introFit = function () {
+      var len = box.querySelector('.intro-ghost').textContent.trim().length;
+      var fz = Math.max(30, Math.min(Math.min(innerWidth * 0.8, 1040) / (0.6 * len + 1.55), 150, innerHeight * 0.2));
+      lockup.style.fontSize = fz.toFixed(1) + 'px';
+      // the symbol first shows at the centre of the screen, then slides left to its place beside the name
+      box.style.setProperty('--mx', (lockup.offsetWidth / 2 - 0.6 * fz).toFixed(1) + 'px');
+    };
+    window.__introFit();
+    if (document.fonts) document.fonts.ready.then(window.__introFit);
+  })();
+</script>
 <a class="skip" href="#conteudo" data-t>Pular para o conteúdo</a>
 <div class="spotlight" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span></span></div>
@@ -182,7 +201,11 @@
         </div>
         <figure class="demo-phone">
           <div class="demo-screen" aria-hidden="true">
-            <img src="assets/img/projetos/dgl-celular.webp" width="300" height="600" alt="" decoding="async">
+            <div class="demo-page">
+              <img src="assets/img/projetos/dgl-celular.webp" width="300" height="600" alt="" decoding="async">
+              <img src="assets/img/projetos/dgl-celular-rolagem.webp" width="300" height="1200" alt="" decoding="async" fetchpriority="low">
+            </div>
+            <span class="demo-fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/></svg></span>
             <div class="demo-search">
               <div class="demo-sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg><span class="demo-q"><span data-t>telhadista santa bárbara</span></span></div>
               <div class="demo-results">
