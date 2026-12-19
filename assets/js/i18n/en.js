@@ -2,7 +2,7 @@
 // To change a Portuguese text, change it in the page and rename its key here; `node tools/check.mjs` lists any mismatch.
 export default {
   "Diferenciais (título da seção)": "Why it works",
-  "Um site tem *segundos* para convencer. Os detalhes certos fazem o visitante *ficar,* explorar e chamar você.": "A website has *seconds* to convince. The right details make visitors *stay,* explore and get in touch.",
+  "Um site tem segundos para convencer. Os detalhes certos fazem o visitante ficar, explorar e chamar você.": "A website has seconds to convince. The right details make visitors stay, explore and get in touch.",
   "Pular para o conteúdo": "Skip to content",
   "Pular abertura": "Skip intro",
   "Diferenciais": "Why",
@@ -56,7 +56,7 @@ export default {
   "Tecnologia": "Tech",
   "Visitar o site": "Visit the site",
   "Site institucional": "Business website",
-  "Um telhado em 3D logo de cara e o orçamento a um toque no WhatsApp. Feito para uma empresa real de telhados.": "A 3D roof up front and a quote one tap away on WhatsApp. Built for a real roofing company.",
+  "Um telhado em 3D logo de cara e o orçamento a um toque no WhatsApp. Feito para a DGL, de Santa Bárbara d'Oeste.": "A 3D roof up front and a quote one tap away on WhatsApp. Built for DGL, in Santa Bárbara d'Oeste.",
   "Mostrar a casa em 3D sem travar em aparelhos mais simples.": "Showing the 3D house without stalling on modest devices.",
   "O 3D carrega depois da página e ajusta a qualidade ao aparelho. Sem placa de vídeo, entram imagens.": "The 3D loads after the page and adapts its quality to the device. With no graphics card, images step in.",
   "Boutique virtual": "Online boutique",
@@ -133,7 +133,7 @@ export default {
   "A vitrine do que o negócio vende, com fotos e descrições claras e o contato a um toque.": "A showcase of what the business sells, with clear photos and descriptions and contact one tap away.",
   "Cada botão leva ao WhatsApp com a mensagem já escrita, sem a pessoa precisar explicar do zero.": "Every button leads to WhatsApp with the message already written, so nobody has to explain from scratch.",
   "Ajustes por baixo do site para carregar rápido e ser bem lido pelo Google.": "Work under the hood so the site loads fast and is easy for Google to read.",
-  "Conversar sobre isso ↗︎": "Talk about this ↗︎",
+  "Conversar sobre isso": "Talk about this",
   "Conversa": "Talk",
   "Combinado": "Agreement",
   "Criação": "Build",

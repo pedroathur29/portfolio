@@ -304,7 +304,7 @@ if (introBox && root.classList.contains('intro')) {
 }
 
 /* ---------- reveal on scroll + which nav link is current ---------- */
-const revealTargets = $$('[data-reveal], [data-inview]');
+const revealTargets = $$('[data-inview]');
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
